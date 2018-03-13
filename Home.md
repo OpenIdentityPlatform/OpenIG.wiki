@@ -1,1 +1,12 @@
-Welcome to the OpenIG wiki!
+ ### [README](https://github.com/OpenIdentityPlatform/OpenIG/blob/master/README.md)
+* [OpenIG License](https://github.com/OpenIdentityPlatform/OpenIG/blob/master/LICENSE.md)
+* [OpenIG Downloads](https://github.com/OpenIdentityPlatform/OpenIG/releases/latest) 
+* [OpenIG Release stats](http://www.somsubhra.com/github-release-stats/?username=OpenIdentityPlatform&repository=OpenIG)
+* [OpenIG Support](https://github.com/OpenIdentityPlatform/OpenIG/blob/master/README.md#support-and-mailing-list-information)
+* [OpenIG Bug tracking](https://github.com/OpenIdentityPlatform/OpenIG/issues)
+* [OpenIG Contributing](https://github.com/OpenIdentityPlatform/OpenIG/pulls)
+### [[Documentation]]
+
+### [[How-To]]
+* [Build OpenIG from source](https://github.com/OpenIdentityPlatform/OpenIG/blob/master/README.md#how-to-build)
+* [Run OpenIG from Docker](https://hub.docker.com/r/openidentityplatform/openig/)
