@@ -11,3 +11,4 @@
 ### [[How-To]]
 * [Build OpenIG from source](https://github.com/OpenIdentityPlatform/OpenIG/blob/master/README.md#how-to-build)
 * [Run OpenIG from Docker](https://hub.docker.com/r/openidentityplatform/openig/)
+* [How To Protect Web Services with OpenIG] (https://github.com/OpenIdentityPlatform/OpenIG/wiki/How-To-Protect-Web-Services-with-OpenIG)
