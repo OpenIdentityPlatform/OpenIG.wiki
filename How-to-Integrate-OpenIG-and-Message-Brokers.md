@@ -9,11 +9,11 @@
 
 ## Introduction
 
-Open Identity Platform implemented message broker integration in [OpenIG](/openig){:target="_blank"} starting with 5.0.12 version. [Apache Kafka](https://kafka.apache.org){:target="_blank"} and [IBM MQ](https://www.ibm.com/products/mq){:target="_blank"} are supported.
+Open Identity Platform implemented message broker integration in OpenIG starting with 5.0.12 version. [Apache Kafka](https://kafka.apache.org) and [IBM MQ](https://www.ibm.com/products/mq) are supported.
 
-The following article shows an example how to send and receive messages from and to message brokers using [OpenIG](/openig){:target="_blank"}
+The following article shows an example how to send and receive messages from and to message brokers using OpenIG
 
-You can use the following project as a base: [https://github.com/maximthomas/openig-mb-example](https://github.com/maximthomas/openig-mb-example){:target="_blank"}
+You can use the following project as a base: [https://github.com/maximthomas/openig-mb-example](https://github.com/maximthomas/openig-mb-example)
 
 ## Use Cases
 
@@ -355,5 +355,3 @@ In the sample-service log you should see the following record:
 ```
 2022-04-21 08:32:35.007 DEBUG 1 --- [nio-8080-exec-1] o.s.w.f.CommonsRequestLoggingFilter      : After request [POST /mq2http, headers=[jms_ibm_character_set:"UTF-8", jms_ibm_encoding:"273", jms_ibm_format:"MQSTR", jms_ibm_msgtype:"8", jms_ibm_putappltype:"6", jms_ibm_putdate:"20220421", jms_ibm_puttime:"08323434", jmsxappid:"com.ibm.mq.webconsole", jmsxdeliverycount:"1", jmsxuserid:"unknown", content-length:"16", host:"sample-service:8080", connection:"Keep-Alive", user-agent:"Apache-HttpAsyncClient/4.1.4 (Java/1.8.0_212)"], payload={"data": "test"}]
 ```
-
-If you have any additional questions, [feel free to ask us](https://github.com/OpenIdentityPlatform/OpenIG/discussions){:target="_blank"}!
