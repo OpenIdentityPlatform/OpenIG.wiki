@@ -2,12 +2,6 @@
 - [Introduction](#introduction)
 - [Setup Filter](#setup-filter)
 - [Testing Solution](#testing-solution)
-  * [Setup Test ICAP Server](#setup-test-icap-server)
-  * [Getting Test Malicious File](#getting-test-malicious-file)
-  * [Deny Content Mode (-Dicap.rewrite=true)](#deny-content-mode---dicaprewrite-true-)
-    + [Deny Content Notification Mode (-Dicap.rewrite=false)](#deny-content-notification-mode---dicaprewrite-false-)
-    + [ICAP Denial of Service in  -Dicap.rewrite=true Mode](#icap-denial-of-service-in---dicaprewrite-true-mode)
-
 
 # Introduction
 [Internet Content Adaptation Protocol (ICAP)](https://en.wikipedia.org/wiki/Internet_Content_Adaptation_Protocol)  - is a lightweight protocol that is generally used to implement virus scanning and content filtering.
