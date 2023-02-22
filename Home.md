@@ -10,4 +10,8 @@
 ### [[How-To]]
 * [Build OpenIG from source](https://github.com/OpenIdentityPlatform/OpenIG/blob/master/README.md#how-to-build)
 * [Run OpenIG from Docker](https://hub.docker.com/r/openidentityplatform/openig/)
-* [[How To Protect Web Services with OpenIG]]
+* [How to Integrate OpenIG and Message Brokers](https://github.com/OpenIdentityPlatform/OpenIG/wiki/How-to-Integrate-OpenIG-and-Message-Brokers)
+* [How To Protect Kubernetes Services With OpenIG](https://github.com/OpenIdentityPlatform/OpenIG/wiki/How-To-Protect-Kubernetes-Services-With-OpenIG)
+* [How To Protect Web Services with OpenIG](https://github.com/OpenIdentityPlatform/OpenIG/wiki/How-To-Protect-Web-Services-with-OpenIG)
+* [How To Run OpenIG in Kubernetes](https://github.com/OpenIdentityPlatform/OpenIG/wiki/How-To-Run-OpenIG-in-Kubernetes)
+* [How to setup ICAP Filter for DLP and Antivirus protection with OpenIG](https://github.com/OpenIdentityPlatform/OpenIG/wiki/How-to-setup-ICAP-Filter-for-DLP-and-Antivirus-protection-with-OpenIG)
