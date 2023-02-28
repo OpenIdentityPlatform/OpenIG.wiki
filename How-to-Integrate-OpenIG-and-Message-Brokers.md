@@ -1,17 +1,3 @@
----
-layout: home
-title: "How to Integrate OpenIG and Message Brokers"
-landing-title2: "How to Integrate OpenIG and Message Brokers"
-description: "How to send and receive message broker messages to http and backwards"
-keywords: 'apache kafka, ibm mq, message broker, openig, gateway, http'
-share-buttons: true
----
-
-# How to Integrate OpenIG and Message Brokers
-
-Original article: [https://github.com/OpenIdentityPlatform/OpenIG/wiki/How-to-Integrate-OpenIG-and-Message-Brokers](https://github.com/OpenIdentityPlatform/OpenIG/wiki/How-to-Integrate-OpenIG-and-Message-Brokers)
-
-
 - [Introduction](#introduction)
 - [Use Cases](#use-cases)
   * [Send HTTP Requests to Apache Kafka](#send-http-requests-to-apache-kafka)
