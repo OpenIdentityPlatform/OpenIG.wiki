@@ -1,19 +1,33 @@
+---
+layout: home
+title: "How to Integrate OpenIG and Message Brokers"
+landing-title2: "How to Integrate OpenIG and Message Brokers"
+description: "How to send and receive message broker messages to http and backwards"
+keywords: 'apache kafka, ibm mq, message broker, openig, gateway, http'
+share-buttons: true
+---
+
+# How to Integrate OpenIG and Message Brokers
+
+Original article: [https://github.com/OpenIdentityPlatform/OpenIG/wiki/How-to-Integrate-OpenIG-and-Message-Brokers](https://github.com/OpenIdentityPlatform/OpenIG/wiki/How-to-Integrate-OpenIG-and-Message-Brokers)
+
 
 - [Introduction](#introduction)
 - [Use Cases](#use-cases)
   * [Send HTTP Requests to Apache Kafka](#send-http-requests-to-apache-kafka)
   * [Send Apache Kafka Messages to HTTP Endpoint](#send-apache-kafka-messages-to-http-endpoint)
+  * [Embedded Apache Kafka](#embedded-apache-kafka)
   * [Send HTTP Requests to IBM MQ](#send-http-requests-to-ibm-mq)
   * [Send IBM MQ Messages to HTTP Endpoint](#send-ibm-mq-messages-to-http-endpoint)
 
 
 ## Introduction
 
-Open Identity Platform implemented message broker integration in OpenIG starting with 5.0.12 version. [Apache Kafka](https://kafka.apache.org) and [IBM MQ](https://www.ibm.com/products/mq) are supported.
+Open Identity Platform implemented message broker integration in [OpenIG](/openig){:target="_blank"} starting with 5.0.12 version. [Apache Kafka](https://kafka.apache.org){:target="_blank"} and [IBM MQ](https://www.ibm.com/products/mq){:target="_blank"} are supported.
 
-The following article shows an example how to send and receive messages from and to message brokers using OpenIG
+The following article shows an example how to send and receive messages from and to message brokers using [OpenIG](/openig){:target="_blank"}
 
-You can use the following project as a base: [https://github.com/maximthomas/openig-mb-example](https://github.com/maximthomas/openig-mb-example)
+You can use the following project as a base: [https://github.com/maximthomas/openig-mb-example](https://github.com/maximthomas/openig-mb-example){:target="_blank"}
 
 ## Use Cases
 
@@ -187,6 +201,104 @@ There is a new record in the sample service log:
 2022-04-21 07:26:14.645 DEBUG 1 --- [nio-8080-exec-6] o.s.w.f.CommonsRequestLoggingFilter      : After request [POST /kafka2http, headers=[kafka-offset:"29", kafka-topic:"topic2", content-length:"16", host:"sample-service:8080", connection:"Keep-Alive", user-agent:"Apache-HttpAsyncClient/4.1.4 (Java/1.8.0_212)"], payload={"data": "test"}]
 ```
 
+### Embedded Apache Kafka
+
+If there are no message brokers in the infrastructure, but there is a need to receive and redirect Kafka messages, OpenIG offers embedded Apache Kafka.
+To setup embedded kafka, add `EmbeddedKafka` to OpenIG config.json file.
+
+`config.json`
+```json
+{
+  "heap": [
+    ...
+      {
+        "name": "EmbeddedKafka",
+        "type": "EmbeddedKafka",
+        "config": {
+          "zookeper.port": "${system['zookeper.port']}",
+          "security.inter.broker.protocol": "${empty system['keystore.location'] ?'PLAINTEXT':'SSL'}",
+          "listeners": "${system['kafka.bootstrap']}",
+          "advertised.listeners": "${system['kafka.bootstrap']}",
+          "ssl.endpoint.identification.algorithm": "",
+          "ssl.enabled.protocols":"TLSv1.2",
+          "ssl.keystore.location":"${system['keystore.location']}",
+          "ssl.keystore.password":"${empty system['keystore.password']?'changeit':system['keystore.password']}",
+          "ssl.key.password":"${empty system['key.password']?'changeit':system['key.password']}",
+          "ssl.truststore.location":"${system['truststore.location']}",
+          "ssl.truststore.password":"${empty system['truststore.password']?'changeit':system['truststore.password']}"			
+        },
+    ...
+  ]
+}
+```
+
+Some significant **EmbeddedKafka** settings:
+
+|Setting| Name|
+|-|-|
+| `zookeper.port` | Zookeeper port for Embedded Apache Kafka. If not set Kafka won't start  |
+| `listeners` | Port and hosts which Kafka binds to for listening |
+| `advertised.listeners` |Port and hosts which Kafka clients listening |
+
+Add kafka listener to OpenIG heap and create a route that listens Kafka message and redirects it to HTTP endpoint (you can also redirect the message to another message broker).
+
+`config.json`
+```json
+{
+  "heap": [
+    ...
+      {
+      "name": "kafka-consumer",
+      "type": "MQ_Kafka",
+      "config": {
+        "bootstrap.servers": "openig:9092",
+        "topic.consume": "topic1",
+        "method": "POST",
+        "uri": "/kafka2http"
+      }
+    ...
+  ]
+}
+```
+
+`10-kafka2http.json`
+```json
+{
+  "name": "${(request.method == 'POST') and matches(request.uri.path, '^/kafka2http$')}",
+  "condition": "${(request.method == 'POST') and matches(request.uri.path, '^/kafka2http$')}",
+  "monitor": true,
+  "timer": true,
+  "handler": {
+    "type": "Chain",
+    "config": {
+      "filters": [],
+      "handler": {
+      "type": "DispatchHandler",
+        "config": {
+          "bindings": [{
+              "handler": "ClientHandler",
+              "capture": "all",
+              "baseURI": "${system['endpoint.api']}"
+          }]
+        }
+      }
+    }
+  }
+}
+```
+
+Start OpenIG.
+Now you can create a topic in embedded OpenIG Kafka and send messages to the topic.
+
+```bash
+$ kafka-console-producer.sh --topic topic1 --bootstrap-server localhost:9092
+>{"data": "test"}
+```
+
+There is a new record in the sample service log:
+```
+2022-04-21 07:26:14.645 DEBUG 1 --- [nio-8080-exec-6] o.s.w.f.CommonsRequestLoggingFilter      : After request [POST /kafka2http, headers=[kafka-offset:"29", kafka-topic:"topic2", content-length:"16", host:"sample-service:8080", connection:"Keep-Alive", user-agent:"Apache-HttpAsyncClient/4.1.4 (Java/1.8.0_212)"], payload={"data": "test"}]
+```
 
 ### Send HTTP Requests to IBM MQ
 
@@ -283,7 +395,7 @@ $ curl -v -X PUT --data '{"data": "test"}' -H 'Content-Type: application/json' '
 ```
 Open IBM MQ web console [https://localhost:9443/ibmmq/console/](https://localhost:9443/ibmmq/console/#/), in the `DEV.QUEUE.1` you should see new message in the console:
 
-![IBM MQ DEV.QUEUE1](images/openig-message-brokers/ibm-mq-console-queue1.png)
+![IBM MQ DEV.QUEUE1](/assets/img/openig-message-brokers/ibm-mq-console-queue1.png)
 
 ### Send IBM MQ Messages to HTTP Endpoint
 
@@ -348,10 +460,12 @@ Add OpenIG route to `routes` folder to process IBM MQ messages:
 
 Log in to the IBM MQ console, and create a message for DEV.QUEUE.2 topic
 
-![IBM MQ DEV.QUEUE1](images/openig-message-brokers/ibm-mq-console-create-message.png)
+![IBM MQ DEV.QUEUE1](/assets/img/openig-message-brokers/ibm-mq-console-create-message.png)
 
 In the sample-service log you should see the following record:
 
 ```
 2022-04-21 08:32:35.007 DEBUG 1 --- [nio-8080-exec-1] o.s.w.f.CommonsRequestLoggingFilter      : After request [POST /mq2http, headers=[jms_ibm_character_set:"UTF-8", jms_ibm_encoding:"273", jms_ibm_format:"MQSTR", jms_ibm_msgtype:"8", jms_ibm_putappltype:"6", jms_ibm_putdate:"20220421", jms_ibm_puttime:"08323434", jmsxappid:"com.ibm.mq.webconsole", jmsxdeliverycount:"1", jmsxuserid:"unknown", content-length:"16", host:"sample-service:8080", connection:"Keep-Alive", user-agent:"Apache-HttpAsyncClient/4.1.4 (Java/1.8.0_212)"], payload={"data": "test"}]
 ```
+
+If you have any additional questions, [feel free to ask us](https://github.com/OpenIdentityPlatform/OpenIG/discussions){:target="_blank"}!
