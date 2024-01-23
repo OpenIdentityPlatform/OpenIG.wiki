@@ -7,7 +7,7 @@
 ### [[Documentation]]
 * [[Gateway Guide]] ([previous](https://github.com/OpenIdentityPlatform/OpenIG/wiki/old/OpenIG-4.5-Gateway-Guide.pdf))
 * [[Reference Guide]] ([previous](https://github.com/OpenIdentityPlatform/OpenIG/wiki/old/OpenIG-4.5-Reference.pdf))
-### [[How-To]]
+### [[How To Guides]]
 * [Build OpenIG from source](https://github.com/OpenIdentityPlatform/OpenIG/blob/master/README.md#how-to-build)
 * [Run OpenIG from Docker](https://hub.docker.com/r/openidentityplatform/openig/)
 * [How to Integrate OpenIG and Message Brokers](https://github.com/OpenIdentityPlatform/OpenIG/wiki/How-to-Integrate-OpenIG-and-Message-Brokers)
