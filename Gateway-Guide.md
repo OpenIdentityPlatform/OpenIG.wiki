@@ -1,0 +1,1 @@
+OpenIG 4.5 Gateway Guide https://github.com/OpenIdentityPlatform/OpenIG/wiki/old/OpenIG-4.5-Gateway-Guide.pdf
