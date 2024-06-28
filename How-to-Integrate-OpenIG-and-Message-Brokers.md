@@ -9,11 +9,11 @@
 
 ## Introduction
 
-Open Identity Platform implemented message broker integration in [OpenIG](/openig){:target="_blank"} starting with 5.0.12 version. [Apache Kafka](https://kafka.apache.org){:target="_blank"} and [IBM MQ](https://www.ibm.com/products/mq){:target="_blank"} are supported.
+Open Identity Platform implemented message broker integration in [OpenIG](/openig) starting with 5.0.12 version. [Apache Kafka](https://kafka.apache.org) and [IBM MQ](https://www.ibm.com/products/mq) are supported.
 
-The following article shows an example how to send and receive messages from and to message brokers using [OpenIG](/openig){:target="_blank"}
+The following article shows an example how to send and receive messages from and to message brokers using [OpenIG](/openig)
 
-You can use the following project as a base: [https://github.com/maximthomas/openig-mb-example](https://github.com/maximthomas/openig-mb-example){:target="_blank"}
+You can use the following project as a base: [https://github.com/maximthomas/openig-mb-example](https://github.com/maximthomas/openig-mb-example)
 
 ## Use Cases
 
