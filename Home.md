@@ -6,8 +6,8 @@
 * [OpenIG Contributing](https://github.com/OpenIdentityPlatform/OpenIG/pulls)
 
 ### Documentation
-* [[Gateway Guide]] 
-* [[Reference Guide]] 
+* [[Gateway Guide]] ([pdf](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenIG/docbkx/pdf/OpenIG-Gateway-Guide.pdf), [epub](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenIG/docbkx/pdf/OpenIG-Gateway-Guide.epub), [html](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenIG/docbkx/html/gateway-guide.zip), [xhtml](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenIG/docbkx/xhtml/gateway-guide.zip),  [webhelp](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenIG/docbkx/webhelp/gateway-guide.zip))
+* [[Reference Guide]] ([pdf](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenIG/docbkx/pdf/OpenIG-Reference.pdf), [epub](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenIG/docbkx/pdf/OpenIG-Reference.epub), [html](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenIG/docbkx/html/reference.zip), [xhtml](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenIG/docbkx/xhtml/reference.zip),  [webhelp](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenIG/docbkx/webhelp/reference.zip))
 
 ### How To Guides
 * [Build OpenIG from source](https://github.com/OpenIdentityPlatform/OpenIG/blob/master/README.md#how-to-build)
