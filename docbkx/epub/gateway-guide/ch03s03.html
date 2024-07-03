@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>3.3. Configuration Steps</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="d0e527"/>3.3. Configuration Steps</h1></div></div></div><p>So far you have deployed the gateway web application in the root
+  context of Jetty on port 8080. Since the gateway is a reverse proxy you must
+  make sure all traffic from your browser to
+  <code class="literal">http://demo.forgerock.com:8080/wordpress/</code> goes through the
+  gateway. The quickest way to do this is to add an entry to your
+  <code class="filename">/etc/hosts</code> file on UNIX systems or
+  <code class="filename">%SystemRoot%\system32\drivers\etc\hosts</code> on Windows. See
+  <a class="link" href="http://en.wikipedia.org/wiki/Hosts_(file)" target="_blank">Wikipedia</a> for more information on host files. If you are running
+  OpenIG and the browser on the same host, add this entry to the hosts file on
+  the OpenIG host.</p><pre class="programlisting">127.0.0.1 demo.forgerock.com</pre><p>If you are running the browser and OpenIG on separate hosts, you must
+  add the IP address of the host running OpenIG. For example, if OpenIG is
+  running on a host with IP Address of 10.0.1.5:</p><pre class="programlisting">10.0.1.5 demo.forgerock.com</pre><div class="tip" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Tip</h3><p>Some browsers cache IP address resolutions, even after clearing all
+   browsing data. It might be necessary to restart the browser if you are
+   changing IP addresses of named hosts. The simplest way to make sure you have
+   configured your DNS or host settings properly is to stop OpenIG and
+   make sure you cannot reach the target application. If you can still reach
+   it, you should double check your host settings. You should also make sure
+   your name resolution is configured to check your host files before DNS.
+   This configuration can be found in <code class="filename">/etc/nsswitch.conf</code>
+   for most UNIX systems. Make sure <code class="literal">files</code> is listed before
+   <code class="literal">dns</code>.</p></div></div></body></html>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>7.8. Login with Credentials From MySQL</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="d0e1439"/>7.8. Login with Credentials From MySQL</h1></div></div></div><p>This sample fetches the login credentials from MySQL.
+  You must have access to an instance of MySQL in order to execute this sample.
+  If you do not have access or just want to see how the SqlAttributesFilter
+  works, just read the rest of this section.</p><p>For this sample you must configure your container for JNDI and MySQL.
+  See the chapter on <span class="olink"><em class="citetitle">Configuring
+  Deployment Containers</em></span> for instructions on configuring
+  containers for use with JNDI and MySQL. You also must create an entry for a
+  user and create a query which returns a result with user name and password
+  attributes. The query in the sample assumes there is a table named
+  <code class="literal">users</code>, with attributes <code class="literal">username</code> and
+  <code class="literal">password</code>. The parameter passed into the prepared statement
+  is <code class="literal">email=george@seinfeld.com</code>.</p><pre class="screen">$ cp $HOME/forgerock-sample-configs/WordPressLoginSQL.json
+ $HOME/.ForgeRock/OpenIG/config.json
+$ jetty.sh restart</pre><p>To see what is happening behind the scenes, take a look at
+  <code class="filename">$HOME/.ForgeRock/OpenIG/config.json</code>. For this sample, 
+  you replaced the FileAttributesFilter with the SqlAttributesFilter. The only
+  difference between the filters is how they retrieve the attribute value pairs
+  to set in the <span class="olink">Exchange</span>. Once the
+  values are set in the Exchange, the LoginRequestFilter accesses them in the
+  exact same way.</p></div></body></html>

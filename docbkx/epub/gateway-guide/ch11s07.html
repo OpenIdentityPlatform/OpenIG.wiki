@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>11.7. Multiple Applications</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="template-multiple-apps"/>11.7. Multiple Applications</h1></div></div></div><a id="d0e2301" class="indexterm"/><p>Shows how a single OpenIG configuration can proxy to multiple
+  applications on different IPs and ports. This template is setup to proxy to
+  both the WordPress and MediaWiki hosted samples. OpenIG must be setup to
+  listen on both ports 8080 and 8181. The <code class="literal">DispatchHandler</code> is
+  used to route each incoming request to either the WordPress chain or the
+  MediaWiki chain.</p><pre class="programlisting">{
+  "heap": {
+    "objects": [
+    {
+        "name": "HandlerServlet",
+        "type": "HandlerServlet",
+        "config": {
+            "handler": "DispatchHandler"
+        }
+    },
+    {       
+        "name": "DispatchHandler",
+        "type": "DispatchHandler",
+        "config": {
+            "bindings": [   
+                {                       
+                    "condition": "${exchange.request.uri.host == 'demo.forgerock.com'}",
+                    "handler": "WordPressLoginChain",
+                    "baseURI":"http://109.73.67.52:8080",
+                },  
+                {                       
+                    "condition": "${exchange.request.uri.host == 'demo.forgerock.com'}",
+                    "handler": "MediaWikiLoginChain",
+                    "baseURI":"http://109.73.67.52:8181"
+                }
+            ]   
+        }   
+    },
+    {
+        "name": "WordPressLoginChain",
+        "type": "Chain",
+        "config": {
+            "filters": [],
+            "handler": "OutgoingChain"
+        }   
+    },
+    {
+        "name": "MediaWikiLoginChain",
+        "type": "Chain",
+        "config": {
+            "filters": [],
+            "handler": "OutgoingChain"
+        }   
+    },
+    {
+        "name": "OutgoingChain",
+        "type": "Chain",
+        "config": {
+            "filters": ["CaptureFilter"],
+            "handler": "ClientHandler"
+        }   
+    },
+    {   
+        "name": "CaptureFilter",
+        "type": "CaptureFilter",
+        "config": {
+            "captureEntity": false,
+            "file": "/tmp/gateway.log"
+        }       
+    },
+    {
+        "name": "ClientHandler",
+        "comment": "Responsible for sending all requests to remote servers.",
+        "type": "ClientHandler",
+        "config": {
+        }
+    }
+  ]
+},
+  "servletObject": "HandlerServlet",
+}
+</pre></div></body></html>

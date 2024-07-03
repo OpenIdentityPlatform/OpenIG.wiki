@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>7.7. Login with Credentials From a Flat File</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="d0e1368"/>7.7. Login with Credentials From a Flat File</h1></div></div></div><p>Hard coding login credentials is great for a sample, but not realistic
+  when it comes to a production deployment. In this next section you see how
+  OpenIG can be configured to fetch the user's credentials from an external
+  source, such as a directory or a database. For this sample, you use a flat
+  file and the FileAttributesFilter. The key to look up the user in the flat
+  file is hard coded, but you can understand how the key could come from
+  something in the incoming request, such as an HTTP header, a session cookie,
+  or even a SAML assertion.</p><p>For this sample you must modify the file attribute in the
+  <span class="olink">FileAttributesFilter</span>
+  object in <code class="filename">config.json</code> to reflect the location of the
+  sample flat file. The location of the user file shipped with the samples is
+  <code class="filename">forgerock-sample-configs/userfile</code>.</p><pre class="screen">$ cp $HOME/forgerock-sample-configs/WordPressLoginFile.json
+ $HOME/.ForgeRock/OpenIG/config.json
+$ jetty.sh restart</pre><p>After restarting the container, check that you can go to <a class="link" href="http://demo.forgerock.com:8080/wordpress" target="_blank">http://demo.forgerock.com:8080/wordpress</a> and be logged in as the user
+  <code class="literal">george</code> without seeing the login page. To verify the login
+  credentials are being picked up from the flat file, change george's password,
+  restart OpenIG, and try the login page again. You should get a login failed
+  page. If you would like to log in as a different user, look for the value
+  attribute in <code class="filename">config.json</code>, replace
+  <code class="literal">george@seinfeld.com</code> with
+  <code class="literal">kramer@seinfeld.com</code>.  Both <code class="literal">george</code> and
+  <code class="literal">kramer</code> have accounts on the Portal so you can log in with
+  either.</p><p>To see what is happening behind the scenes, take a look at
+  <code class="filename">$HOME/.ForgeRock/OpenIG/config.json</code>. For this sample,
+  you added one additional filter to the LoginChain and made a slight
+  modification to the LoginRequestFilter. Take a look at the LoginChain and you
+  can see the filters attribute now has the value of
+  <code class="literal">["FileAttributesFilter","LoginRequestFilter" ]</code>.  When the
+  LoginChain is executed the FileAttributesFilter will be called prior to the
+  LoginRequestFilter. The FileAttributesFilter sets the results of its lookup
+  in the <span class="olink">Exchange</span> accessible
+  through the <span class="olink">Expressions</span>
+  <code class="literal">${exchange.credentials.<em class="replaceable"><code>xxx</code></em>}</code>
+  where <em class="replaceable"><code>xxx</code></em> is the name of any one of the values
+  from the flat file. Now take a look at the form attribute in the
+  LoginRequestFilter. The hard coded values for log and password have been
+  replaced with <code class="literal">["${exchange.credentials.username}"]</code> and
+  <code class="literal">["${exchange.credentials.password}"]</code>.
+  </p></div></body></html>

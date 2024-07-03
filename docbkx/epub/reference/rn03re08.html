@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>ClientHandler</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="refentry"><a id="ClientHandler"/><div class="titlepage"/><div class="refnamediv"><h2>Name</h2><p>ClientHandler — submit exchange requests to remote servers</p></div><div class="refsect1"><a id="d0e768"/><h2>Description</h2><a id="d0e771" class="indexterm"/><p>Submits exchange requests to remote servers.</p><div class="note" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Note</h3><p>This handler does not verify hostnames for outgoing SSL connections.
+   This is because the gateway usually accesses the SSL endpoint using a raw IP
+   address rather than a fully-qualified hostname.</p></div></div><div class="refsect1"><a id="d0e781"/><h2>Usage</h2><pre class="programlisting">{
+     "name": string,
+     "type": "ClientHandler",
+     "config": {
+         "connections": number
+     }
+}</pre></div><div class="refsect1"><a id="d0e787"/><h2>Properties</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="code">"connections"</code>: <span class="emphasis"><em>number, optional</em></span></span></dt><dd><p>The maximum number of concurrent connections to open. Default:
+     64</p></dd></dl></div></div><div class="refsect1"><a id="d0e801"/><h2>Javadoc</h2><p><a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/handler/ClientHandler.html" target="_blank">org.forgerock.openig.handler.ClientHandler</a></p></div></div></body></html>

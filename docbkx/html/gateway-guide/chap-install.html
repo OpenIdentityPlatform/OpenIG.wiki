@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html><head>
+
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <title>Chapter&nbsp;4.&nbsp;Installing OpenIG</title><link rel="stylesheet" type="text/css" href="coredoc.css"><link rel="stylesheet" type="text/css" href="css/coredoc.css"><link rel="stylesheet" type="text/css" href="sh/css/shCore.css"><link rel="stylesheet" type="text/css" href="sh/css/shCoreEclipse.css"><link rel="stylesheet" type="text/css" href="sh/css/shThemeEclipse.css"><script src="http://code.jquery.com/jquery-1.11.0.min.js" type="text/javascript"></script><script src="uses-jquery.js" type="text/javascript"></script><script src="sh/js/shCore.js" type="text/javascript"></script><script src="sh/js/shBrushAci.js" type="text/javascript"></script><script src="sh/js/shBrushBash.js" type="text/javascript"></script><script src="sh/js/shBrushCsv.js" type="text/javascript"></script><script src="sh/js/shBrushHttp.js" type="text/javascript"></script><script src="sh/js/shBrushJava.js" type="text/javascript"></script><script src="sh/js/shBrushJScript.js" type="text/javascript"></script><script src="sh/js/shBrushLDIF.js" type="text/javascript"></script><script src="sh/js/shBrushPlain.js" type="text/javascript"></script><script src="sh/js/shBrushProperties.js" type="text/javascript"></script><script src="sh/js/shBrushXml.js" type="text/javascript"></script><script src="sh/js/shAll.js" type="text/javascript"></script><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"><link rel="home" href="index.html" title="Guide to OpenIG"><link rel="up" href="index.html" title="Guide to OpenIG"><link rel="prev" href="chap-quickstart.html" title="Chapter&nbsp;3.&nbsp;Getting Started"><link rel="next" href="chap-container.html" title="Chapter&nbsp;5.&nbsp;Configuring Deployment Containers"><link rel="copyright" href="legalnotice.html" title="Legal Notice"><link rel="shortcut icon" href="https://assets-cdn.github.com/favicon.ico">
+</head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="3" align="center">Chapter&nbsp;4.&nbsp;Installing OpenIG</th></tr><tr><td width="20%" align="left"><a accesskey="p" href="chap-quickstart.html">Prev</a>&nbsp;</td><th width="60%" align="center">&nbsp;</th><td width="20%" align="right">&nbsp;<a accesskey="n" href="chap-container.html">Next</a></td></tr></table><hr></div><div lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a name="chap-install"></a>Chapter&nbsp;4.&nbsp;Installing OpenIG</h1></div></div></div><a class="indexterm" name="d0e588"></a><div class="itemizedlist"><p>Before you install OpenIG, make sure you have the right version of Java,
+  and install and configure the web container.</p><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>Make sure you have the correct Java environment installed.</p><div class="screen"><pre>$ java -version
+java version "1.6.0_24"
+Java(TM) SE Runtime Environment (build 1.6.0_24-b07-334-9M3326)
+Java HotSpot(TM) 64-Bit Server VM (build 19.1-b02-334, mixed mode)</pre></div></li><li class="listitem"><p>Refer to the chapter on <a href="../../gateway-guide/index/chap-container.html" class="link"><em class="citetitle">Configuring
+   Deployment Containers</em></a> to ensure you have properly
+   installed and configured your web application container and are running a
+   supported version of Java.</p></li></ul></div><p>For the remainder of this chapter <code class="literal">$HOME</code> refers to
+ the home directory of the user running the web container where you install
+ OpenIG.</p><div class="procedure"><a name="download-install-configure"></a><div class="procedure-title">Procedure&nbsp;4.1.&nbsp;Download, Install, &amp; Configure</div><ol class="procedure" type="1"><li class="step"><p><a class="link" href="http://www.forgerock.org/openig.html" target="_blank">Download</a> and if necessary unpack the gateway
+   .war file.</p></li><li class="step"><p>Deploy the .war to the root context of the web application
+   container.</p></li><li class="step"><p>Copy the <a href="../../gateway-guide/index/chap-gateway-templates.html#template-proxy-capture" class="link">proxy and capture</a>
+   template. You can jump straight to a configuration template that best
+   matches your application, but it is highly recommended you start with the
+   basic proxy template.</p></li><li class="step"><p>Copy the template to
+   <code class="filename">$HOME/.ForgeRock/OpenIG/config.json</code>. Replace the
+   <code class="literal">TARGETIP</code> tag in <code class="filename">config.json</code> with
+   the IP address and port number of your target application.</p></li><li class="step"><p>Modify DNS or host file settings so the name of your target
+   application resolves to the IP address of OpenIG. Be sure to restart your
+   browser after making this change.</p></li><li class="step"><p>Start the web container where OpenIG is deployed and browse to the
+   target application. OpenIG should now proxy all traffic to the
+   application.</p></li><li class="step"><p>To ensure the browser is going through OpenIG, stop the OpenIG web
+   container, and verify you cannot reach the application. You can also look
+   in the OpenIG capture log to verify the traffic is going through OpenIG.
+   The location for this log is set in <code class="filename">config.json</code>, by
+   default <code class="filename">/tmp/gateway.log</code>.
+   </p></li></ol></div></div><div class="navfooter"><hr><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="chap-quickstart.html">Prev</a>&nbsp;</td><td width="20%" align="center">&nbsp;</td><td width="40%" align="right">&nbsp;<a accesskey="n" href="chap-container.html">Next</a></td></tr><tr><td width="40%" align="left" valign="top">Chapter&nbsp;3.&nbsp;Getting Started&nbsp;</td><td width="20%" align="center"><a accesskey="h" href="index.html">Home</a></td><td width="40%" align="right" valign="top">&nbsp;Chapter&nbsp;5.&nbsp;Configuring Deployment Containers</td></tr></table></div>
+</html>

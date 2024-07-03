@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>8.3. Setup Details</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="d0e1540"/>8.3. Setup Details</h1></div></div></div><p>This section assumes you are familiar with the components
+  involved.</p><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="d0e1545"/>8.3.1. OpenAM server</h2></div></div></div><p>Install and configure OpenAM on
+   <code class="literal">http://www.idp.com:8888/openam</code> with the default
+   configuration. You can install OpenAM with your configuration, but
+   be sure to substitute in the tutorial accordingly.</p><p>Create a sample user with user name <code class="literal">george</code>
+   and password <code class="literal">constanza</code>.</p><p>To test, startup OpenAM and make sure you can login with the
+   user name <code class="literal">george</code> and password
+   <code class="literal">constanza</code>.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="d0e1569"/>8.3.2. Tomcat Agent Profile</h2></div></div></div><div class="itemizedlist"><p>Create the J2EE agent profile with the following settings:</p><ul class="itemizedlist"><li class="listitem"><p>Server URL http://www.idp.com:8888/openam</p></li><li class="listitem"><p>Agent URL http://demo.forgerock.com:8080/agentapp</p></li><li class="listitem"><p>Under Global settings change the Agent filter mode from
+     ALL to SSO_ONLY</p></li><li class="listitem"><p>Under Application &gt; Session Attributes Processing change
+     the Session Attribute Fetch Mode from none to HTTP_Header</p></li><li class="listitem"><p>Under Application &gt; Session Attributes Processing &gt;
+     Session Attribute Mappings add UserToken=username and
+     sunIdentityUserPassword=password</p></li><li class="listitem"><p>Under SSO &gt; Cross Domain SSO select the Enabled checkbox.
+     If you have installed OpenAM in the forgerock.com domain you do not
+     need to enable cross domain SSO.</p></li></ul></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="d0e1593"/>8.3.3. Password Capture Configuration</h2></div></div></div><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p>In the OpenAM console under Access Control &gt; Realm &gt;
+      Authentication click "All Core Settings" and add
+      com.sun.identity.authentication.spi.ReplayPasswd to the
+      Authentication Post Processing Classes.</p></li><li class="listitem"><p>Run <span class="command"><strong>java -classpath amserver.jar:opensso-sharedlib.jar
+      com.sun.identity.common.DESGenKey</strong></span>
+      to generate a shared key for the OpenAM Authentication plugin and
+      OpenIG. As an example, if you have OpenAM installed under $HOME on
+      Tomcat you would run the command <span class="command"><strong>java -classpath
+      $HOME/tomcat7/webapps/openam/WEB-INF/lib/amserver.jar:$HOME/tomcat7/webapps/openam/WEB-INF/lib/opensso-sharedlib.jar
+      com.sun.identity.common.DESGenKey</strong></span>.</p></li><li class="listitem"><p>In the OpenAM console under Configuration &gt; Servers and Sites
+      click on your server name, go to Advanced and add
+      com.sun.am.replaypasswd.key with the value of the key generated
+      in the previous step.</p><p>You must restart the OpenAM server after changing Advanced
+      properties.</p></li></ul></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="d0e1614"/>8.3.4. Tomcat Installation</h2></div></div></div><p>Install on OpenIG host listening on port 8080.</p><p><code class="filename">/etc/hosts</code> or equivalent with a
+    mapping of demo.forgerock.com to 127.0.0.1. This example
+    assumes the browser and OpenIG are on the same host. If the
+    browser is on a different host you must create a mapping so that
+    all requests to demo.forgerock.com are resolved to the OpenIG
+    host.</p><p>To test, startup Tomcat and make sure you can browse
+    to http://demo.forgerock.com:8080 and get the Tomcat home page.
+    If you get a different page, then you have not modified your host
+    file settings correctly. demo.forgerock.com should resolve to either
+    localhost or the host OpenIG where is running.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="d0e1625"/>8.3.5. Policy Agent installation</h2></div></div></div><p>Install on the OpenIG host on Tomcat at
+    http://demo.forgerock.com:8080</p><p>OpenSSO server URL: http://www.idp.com:8888/openam</p><p>Install agent filter in global web.xml true</p><p>Agent URL: http://demo.forgerock.com:8080/agentapp</p><p>To test, startup Tomcat and browse to the request headers
+    example at
+    http://demo.forgerock.com:8080/examples/servlets/servlet/RequestHeaderExample.
+    You should be redirected to OpenAM for authentication. Once logged in
+    as user <code class="literal">george</code> with password
+    <code class="literal">constanza</code> you should be redirected back to the
+    examples page and be able to see the user name and replay password
+    headers. The user name header should be george, the password header
+    should be encrypted.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="d0e1644"/>8.3.6. Gateway Configuration</h2></div></div></div><p>See <span class="olink"><em class="citetitle">Installing
+   OpenIG</em></span> for instructions, and have your
+   container listen on port 8080. Install OpenIG in the root context by
+   removing the existing root context directory
+   <code class="filename">$HOME/tomcat/webapps/ROOT/</code> and then renaming the OpenIG
+   .war to <code class="filename">$HOME/tomcat/webapps/ROOT.war</code>.</p><p>Download the <a class="link" href="http://openig.forgerock.org/WordPressDecryptHeaderLogin.json">WordPressDecryptHeaderLogin.json</a> configuration file, and use it to
+   replace <code class="filename">$HOME/.ForgeRock/OpenIG/config.json</code>.</p><p>Search for and replace <code class="literal">DESKEY</code> with the key
+   generated when you enabled the password capture feature in OpenAM.</p><p>Restart OpenIG after making changes to
+   <code class="filename">config.json</code>.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="d0e1677"/>8.3.7. Trying It Out</h2></div></div></div><p>Browse to WordPress. If you are not already logged into OpenAM you
+   should be redirected to the OpenAM login page. You should login with user
+   name <code class="literal">george</code> and password <code class="literal">constanza</code>.
+   After login you should be redirected back to the WordPress portal homepage.
+   Now click on the login link and OpenIG logs you in as George Costanza.</p><p>To see what is happening behind the scenes, take a look at
+   <code class="filename">$HOME/.ForgeRock/OpenIG/config.json</code>. Look for the
+   HandlerServlet. This is the servlet entry point to OpenIG. Notice it is
+   calling the DispatchHandler. The DispatchHandler has a condition which
+   checks for the presence of <code class="filename">wp-login.php</code> (the login
+   page) in the URI path. If the condition is false (no login page), the
+   ClientHandler is called sending the request on to the WordPress. If the
+   condition is true, the Gateway has found the login page, and calls the
+   LoginChain for further processing. The LoginChain calls its filters, the
+   CryptoFilter, which looks for the replay password header and decrypts it,
+   the LoginRequestFilter, which creates the login form, and then calls the
+   ClientHandler to send the form to the WordPress. If you look at the
+   LoginRequestFilter, you notice it defines the method, URI, and form
+   parameters for the request which is sent by the ClientHandler. In the
+   form parameters you see the user name and password retrieved from the user
+   name and replay password headers in the HTTP request. These headers are
+   created by the OpenAM agent from the user's OpenAM session and the replay
+   password header is decrypted by the CryptoFilter prior to the
+   LoginRequestFilter being executed.</p></div></div></body></html>

@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>11.4. Login Form With Extract Filter &amp; Cookie Filter</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="template-login-extract-cookie-filters"/>11.4. Login Form With Extract Filter &amp; Cookie Filter</h1></div></div></div><a id="d0e2211" class="indexterm"/><p>For applications that return the login page when the user tries to
+  access a page without a valid session. This template shows how to use the
+  <code class="literal">ExtractFilter</code> to find the login page on the response and
+  use the <code class="literal">CookieFilter</code> to ensure the cookies from the
+  application are replayed on each request. The sample application in this
+  template is OpenAM. If you change the <code class="literal">TARGETIP:PORT</code> to be
+  the IP address of OpenAM, the <code class="literal">TARGETDN:PORT</code> to be the
+  fully qualified name and port of OpenAM and modify <code class="literal">USERNAME</code>
+  and <code class="literal">PASSWORD</code> in the <code class="literal">LoginRequest</code> you
+  automatically log <code class="literal">USERNAME</code> into OpenAM.</p><div class="note" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Note</h3><p>Without the <code class="literal">CookieFilter</code> in the
+   <code class="literal">OutgoingChain</code> the cookie set in the login page response
+   would not get set in the browser since that request is intercepted before
+   it gets to the browser. The simplest way to deal with this situation is to
+   let OpenIG manage all the cookies by enabling the
+   <code class="literal">CookieFilter</code>. The side effect of OpenIG managing
+   cookies is none of the cookies are sent to the browser, but are managed
+   locally by OpenIG.</p></div><pre class="programlisting">{
+  "heap": {
+    "objects": [
+    {
+        "name": "HandlerServlet",
+        "comment": "Entry point that transforms Servlet request to handler request.",
+        "type": "HandlerServlet",
+        "config": {
+            "handler": "FindLoginPageChain",
+            "baseURI":"http://TARGETIP:PORT"
+        }
+    },
+    {
+        "name": "FindLoginPageChain",
+        "type": "Chain",
+        "config": {
+            "filters": ["IsLoginPage","FindLoginPage"],
+            "handler": "OutgoingChain" 
+        }   
+    },
+    {
+        "name": "FindLoginPage",
+        "type": "EntityExtractFilter",
+        "config": {
+            "messageType": "response",
+            "target": "${exchange.isLoginPage}",
+            "bindings": [
+                 {
+                     "key": "found",
+                     "pattern": "OpenAM\s\(Login\)",
+                     "template": "true"
+                 }
+             ]
+          }
+    },
+    {
+        "name": "IsLoginPage",
+        "type": "SwitchFilter",
+        "config": {
+            "onResponse": [
+                 {
+                    "condition": "${exchange.isLoginPage.found == 'true'}",
+                     "handler": "LoginChain"
+                 }
+             ]
+          }
+    },
+    {
+        "name": "LoginChain",
+        "type": "Chain",
+        "config": {
+            "filters": ["LoginRequest"],
+            "handler": "OutgoingChain"
+        }
+    },
+    {   
+        "name": "LoginRequest",
+        "type": "StaticRequestFilter",
+        "config": {
+            "method": "POST",
+            "uri": "http://TARGETIP:PORT/openam/UI/Login"
+            "form": {
+                "IDToken0":[""]
+                "IDToken1":["USERNAME"]
+                "IDToken2":["PASSWORD"]
+                "IDButton":["Log+In"]
+                "encoded":["false"]
+            },   
+            "headers": {
+                "host":["TARGETFQDN:PORT"]
+            }   
+            
+        }   
+    },
+   {
+        "name": "OutgoingChain",
+        "type": "Chain",
+        "config": {
+            "filters": ["CookieFilter","CaptureFilter"],
+            "handler": "ClientHandler" 
+        }   
+    },
+            {
+                "name": "CookieFilter",
+                "type": "CookieFilter",
+                "config": {
+                }
+         },
+
+    {   
+        "name": "CaptureFilter",
+        "type": "CaptureFilter",
+        "config": {
+            "captureEntity": true,
+            "file": "/tmp/gateway.log",
+        }       
+    },
+    {
+    "name": "LogSink",
+    "comment": "Default sink for logging information.",
+    "type": "ConsoleLogSink",
+    "config": {
+        "level": "DEBUG",
+    }
+}
+    {
+        "name": "ClientHandler",
+        "comment": "Responsible for sending all requests to remote servers.",
+        "type": "ClientHandler",
+        "config": {
+            }
+        }
+    ]
+  },
+  "servletObject": "HandlerServlet",
+}
+</pre></div></body></html>

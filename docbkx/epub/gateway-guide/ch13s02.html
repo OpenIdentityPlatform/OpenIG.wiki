@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>13.2. Could not find local configuration file</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="d0e2546"/>13.2. Could not find local configuration file</h1></div></div></div><pre class="screen">HTTP ERROR 500
+Problem accessing /. Reason:
+
+ could not find local configuration file at
+ /var/root/.ForgeRock/OpenIG/config.json or bootstrap file at
+ /var/root/.ForgeRock/OpenIG/_private_var_folders_...webinf.json</pre><p>OpenIG could not find its configuration file in the home directory of
+  the user running the container where OpenIG is deployed, in this case
+  <code class="filename">/var/root/.ForgeRock/OpenIG/config.json</code>.
+  As you can see from the error message, OpenIG looks in a secondary location
+  determined at runtime by the container. The secondary location is only
+  necessary if you are running more than one OpenIG on a single host and your
+  instances do not share a single configuration.</p></div></body></html>

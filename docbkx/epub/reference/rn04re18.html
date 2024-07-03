@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>HeaderFilter</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="refentry"><a id="HeaderFilter"/><div class="titlepage"/><div class="refnamediv"><h2>Name</h2><p>HeaderFilter — remove and add headers</p></div><div class="refsect1"><a id="d0e1739"/><h2>Description</h2><a id="d0e1742" class="indexterm"/><p>Removes headers from and adds headers to a message. Headers are added
+  to any existing headers in the message. To replace, remove the header and
+  add it.</p></div><div class="refsect1"><a id="d0e1749"/><h2>Usage</h2><pre class="programlisting">{
+     "name": string,
+     "type": "HeaderFilter",
+     "config": {
+         "messageType": string,
+         "remove": [ string, ... ],
+         "add": {
+            name: [ string, ... ], ...
+         }
+     }
+}</pre></div><div class="refsect1"><a id="d0e1755"/><h2>Properties</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="code">"messageType"</code>: <span class="emphasis"><em>string,
+    required</em></span></span></dt><dd><p>Indicates the type of message in the exchange to filter headers for.
+     Must be one of: <code class="literal">"REQUEST"</code>,
+     <code class="literal">"RESPONSE"</code>.</p></dd><dt><span class="term"><code class="code">"remove"</code>: <span class="emphasis"><em>array of strings,
+    optional</em></span></span></dt><dd><p>The names of header fields to remove from the message.</p></dd><dt><span class="term"><code class="code">"add"</code>: <span class="emphasis"><em>object, optional</em></span></span></dt><dd><p>Header fields to add to the message. The <code class="literal">name</code>
+     specifies the header name, with an associated array of string
+     values.</p></dd></dl></div></div><div class="refsect1"><a id="d0e1798"/><h2>Examples</h2><p>Replace the host header on the incoming request with
+  <code class="literal">myhost.com</code>:</p><pre class="programlisting">{
+     "name": "ReplaceHostFilter",
+     "type": "HeaderFilter",
+     "config": {
+         "messageType": "REQUEST",
+         "remove": [ "host" ],
+         "add": {
+             "host": [ "myhost.com" ]
+         }
+     }
+}</pre><p>Add a Set-Cookie header in the response:</p><pre class="programlisting">{
+     "name": "SetCookieFilter",
+     "type": "HeaderFilter",
+     "config": {
+         "messageType": "RESPONSE",
+         "add": {
+             "Set-Cookie": [ "mysession=12345" ]
+         }
+     }
+}</pre><p>Add headers <code class="literal">custom1</code> and <code class="literal">custom2</code>
+  to the request:</p><pre class="programlisting">{
+     "name": "SetCustomHeaders",
+     "type": "HeaderFilter",
+     "config": {
+         "messageType": "RESQUEST",
+         "add": {
+             "custom1": [ "12345", "6789" ],
+             "custom2": [ "abcd" ]
+         }
+     }
+}</pre></div><div class="refsect1"><a id="d0e1825"/><h2>Javadoc</h2><p><a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/filter/HeaderFilter.html" target="_blank">org.forgerock.openig.filter.HeaderFilter</a></p></div></div></body></html>

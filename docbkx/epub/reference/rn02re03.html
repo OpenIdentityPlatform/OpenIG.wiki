@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>DispatchServlet</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="refentry"><a id="DispatchServlet"/><div class="titlepage"/><div class="refnamediv"><h2>Name</h2><p>DispatchServlet — dispatch request based on extra path information</p></div><div class="refsect1"><a id="d0e443"/><h2>Description</h2><a id="d0e446" class="indexterm"/><p>Dispatches requests to mapped filters and servlets based on request’s
+  extra path information. The extra path information is the path that follows
+  the path of the dispatch servlet itself, but precedes the query string. It is
+  guaranteed to be a value that always begins with a "/" character.</p><p>All filters that match the pattern are invoked in the order they are
+  expressed in the <code class="literal">"bindings"</code> list until a matching servlet
+  is encountered. The first matching servlet object in the bindings list is
+  invoked, and terminates any further processing of the request. If no matching
+  servlet is found, an exception is thrown. To avoid this, a final
+  <code class="literal">"catch-all"</code> servlet binding with a pattern of
+  <code class="literal">".*"</code> is recommended.</p></div><div class="refsect1"><a id="d0e464"/><h2>Usage</h2><pre class="programlisting">{
+     "name": string,
+     "type": "DispatchServlet",
+     "config": {
+         "bindings": [
+             {
+                 "pattern": pattern,
+                 "object": string,
+             }, ...
+         ]
+     }
+}</pre></div><div class="refsect1"><a id="d0e470"/><h2>Properties</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="code">"bindings"</code>: <span class="emphasis"><em>array of objects,
+    required</em></span></span></dt><dd><p>A list of bindings of patterns and associated servlets/filters to
+     dispatch to.</p></dd><dt><span class="term"><code class="code">"pattern"</code>: <span class="emphasis"><em><span class="olink">pattern</span>,
+    required</em></span></span></dt><dd><p>The regular expression pattern to match against the incoming request
+     extra path information.</p></dd><dt><span class="term"><code class="code">"object"</code>: <span class="emphasis"><em>string, required</em></span></span></dt><dd><p>The name of the HTTP servlet or servlet filter heap object to
+     dispatch to if the regular expression pattern matches.</p></dd></dl></div></div><div class="refsect1"><a id="d0e506"/><h2>Example</h2><p>Sample from a federation configuration. Federation is implemented as
+  its own servlet which will be dispatched-to based on the incoming URI
+  starting with <code class="literal">"/saml"</code>. All other requests will go through
+  the <code class="literal">HandlerServlet</code>.</p><pre class="programlisting">{
+     "name": "Dispatcher",
+     "type": "DispatchServlet",
+     "config": {
+         "bindings": [
+             {
+                 "pattern":"^/saml",
+                 "object":"FederationServlet" 
+             },
+             {
+                 "pattern":".*",
+                 "object":"HandlerServlet" 
+             }
+         ]
+     }
+}</pre></div><div class="refsect1"><a id="d0e520"/><h2>Javadoc</h2><p><a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/servlet/DispatchServlet.html" target="_blank">org.forgerock.openig.servlet.DispatchServlet</a></p></div></div></body></html>

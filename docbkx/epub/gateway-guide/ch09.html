@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 9. Using the Federation Gateway</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-federation"/>Chapter 9. Using the Federation Gateway</h1></div></div></div><p>The Federation component of OpenIG is a standards based
+ authentication service used by OpenIG to validate a user and retrieve
+ key attributes of the user in order to log them into the target
+ applications.</p><div class="orderedlist"><p>There are two ways the Federation Service can be invoked:</p><ol class="orderedlist"><li class="listitem"><p>IDP initiated SSO, where the remote Identity Provider sends an
+    unsolicited Authentication statement to OpenIG
+   </p></li><li class="listitem"><p>SP initiated SSO where OpenIG calls the Federation Service to
+    initiate Federated SSO with the Identity provider
+   </p></li></ol></div><p>In either case, the job of the Federation Service is to validate the
+ user and pass the required attributes to OpenIG to log the user into
+ target applications.</p><p>See the <span class="olink"><em class="citetitle">Tutorial For the
+ Federation Gateway</em></span> for hands on experience with the
+ Federation Gateway.</p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="federation-installation"/>9.1. Installation Overview</h1></div></div></div><a id="d0e1722" class="indexterm"/><div class="itemizedlist"><p>This section is a summary of the steps needed to prepare OpenIG to
+   act as a Federation endpoint for your target application.</p><ul class="itemizedlist"><li class="listitem"><p>Install the OpenIG Federation .war.</p></li><li class="listitem"><p>Configure OpenIG to log users into the target application.
+    Getting this to work before configuring Federation makes the
+    process much simpler to troubleshoot if anything goes wrong.</p></li><li class="listitem"><p>Add Federation configuration to the OpenIG configuration file.</p></li><li class="listitem"><p>Add the assertion and subject mappings, optional redirect URI and
+    optional logout URI to the Federation configuration.</p></li><li class="listitem"><p>Export the Identity Provider MetaData from the remote Identity
+     Provider or use the meta data from the OpenAM generated fedlet.
+    </p></li><li class="listitem"><p>Import OpenIG metadata to your Identity Provider.</p></li></ul></div></div></div></body></html>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>CaptureFilter</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="refentry"><a id="CaptureFilter"/><div class="titlepage"/><div class="refnamediv"><h2>Name</h2><p>CaptureFilter — capture request and response messages</p></div><div class="refsect1"><a id="d0e1210"/><h2>Description</h2><a id="d0e1213" class="indexterm"/><p>Captures request and response messages for further analysis.</p></div><div class="refsect1"><a id="d0e1220"/><h2>Usage</h2><pre class="programlisting">{
+     "name": string,
+     "type": "CaptureFilter",
+     "config": {
+         "file": string,
+         "charset": string,
+         "condition": expression,
+         "captureEntity": boolean
+     }
+}</pre></div><div class="refsect1"><a id="d0e1226"/><h2>Properties</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="code">"file"</code>: <span class="emphasis"><em>string, required</em></span></span></dt><dd><p>The path of the file where captured output should be written.</p></dd><dt><span class="term"><code class="code">"charset"</code>: <span class="emphasis"><em>string, optional</em></span></span></dt><dd><p>The character set to encode captured output with. Default:
+     <code class="literal">"UTF-8"</code>.</p></dd><dt><span class="term"><code class="code">"condition"</code>: <span class="emphasis"><em><span class="olink">expression</span>,
+    optional</em></span></span></dt><dd><p>The condition to evaluate to determine whether to capture an
+     exchange. Default: unconditional.</p></dd><dt><span class="term"><code class="code">"captureEntity"</code>: <span class="emphasis"><em>boolean,
+    optional</em></span></span></dt><dd><p>Indicates that message entity should be captured. Default:
+     <code class="literal">true</code>.</p></dd></dl></div></div><div class="refsect1"><a id="d0e1278"/><h2>Examples</h2><p>Log the entire request and response:</p><pre class="programlisting">{
+     "name": "LogToTemporaryFile",
+     "type": "CaptureFilter",
+     "config": {
+         "file": "/tmp/gateway.log",
+     }
+}</pre><p>Log the request and response. Do not log the entity:</p><pre class="programlisting">{
+     "name": "LogToTemporaryFile",
+     "type": "CaptureFilter",
+     "config": {
+         "file": "/tmp/gateway.log" 
+         "captureEntity": false,
+     }
+}</pre><p>Normal usage of the CaptureFilter is to create an OutgoingChain.
+  This enables you to call filters like the CaptureFilter, before sending out
+  the request:</p><pre class="programlisting">{
+     "name": "OutgoingChain",
+     "type": "Chain",
+     "config": {
+         "filters": [ "LogToTemporaryFile" ],
+         "handler": "ClientHandler" 
+     }   
+ },
+ {   
+     "name": "LogToTemporaryFile",
+     "type": "CaptureFilter",
+     "config": {
+         "captureEntity": false,
+         "file": "/tmp/gateway.log",
+     }
+}</pre></div><div class="refsect1"><a id="d0e1296"/><h2>Javadoc</h2><p><a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/filter/CaptureFilter.html" target="_blank">org.forgerock.openig.filter.CaptureFilter</a></p></div></div></body></html>

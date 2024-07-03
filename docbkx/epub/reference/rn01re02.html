@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Heap Objects</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="refentry"><a id="heap-objects"/><div class="titlepage"/><div class="refnamediv"><h2>Name</h2><p>Heap Objects — configure and initialize objects, with dependency injection</p></div><div class="refsect1"><a id="d0e305"/><h2>Description</h2><a id="d0e308" class="indexterm"/><p>A heap is a collection of associated objects, initialized from
+  declarative configuration artifacts. All configurable objects in the gateway
+  are heap objects. Heap objects are created and initialized by associated
+  "heaplets", which retrieve any objects an object depends on from the heap.
+  The heap configuration is included as an object in the <span class="olink">gateway servlet</span>
+  configuration, and has the following format.</p></div><div class="refsect1"><a id="d0e318"/><h2>Usage</h2><pre class="programlisting">{
+     "objects": [
+         {
+             "name": string,
+             "type": string,
+             "config": { <em class="replaceable"><code>object-specific configuration</code></em> }
+         }, ...
+     ]  
+}</pre></div><div class="refsect1"><a id="d0e327"/><h2>Properties</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="code">"name"</code>: <span class="emphasis"><em>string, required</em></span></span></dt><dd><p>The unique name to give the heap object in the heap. This name is
+     used to resolve the heap object, for example when another heap object
+     names a heap object dependency.</p></dd><dt><span class="term"><code class="code">"type"</code>: <span class="emphasis"><em>string, required</em></span></span></dt><dd><p>The class name of the object to be created. Example:
+     <code class="literal">"HandlerServlet"</code>. To determine the type name, see
+     the specific object documentation in this reference.</p></dd><dt><span class="term"><code class="code">"config"</code>: <span class="emphasis"><em>object, required</em></span></span></dt><dd><p>The configuration that is specific to the heap object being created.
+     For an example, see the <span class="olink">HandlerServlet</span>
+     reference.</p></dd></dl></div></div><div class="refsect1"><a id="d0e367"/><h2>Automatically Created Objects</h2><div class="variablelist"><p>When a heap is first created, it is automatically populated with some
+   objects, without required configuration. An automatically created object can
+   be overridden by creating a heap object with the same name.</p><dl class="variablelist"><dt><span class="term"><code class="code">"LogSink"</code></span></dt><dd><p>The default object to use for writing all audit and performance
+     logging. Default: a <span class="olink">ConsoleLogSink</span>
+     object with default values.</p></dd><dt><span class="term"><code class="code">"TemporaryStorage"</code></span></dt><dd><p>The default object to use for managing temporary buffers. Default: a
+     <span class="olink">TemporaryStorage</span>
+     object with default values.</p></dd></dl></div></div><div class="refsect1"><a id="d0e393"/><h2>Implicit Properties</h2><div class="variablelist"><p>Every heap object has a set of implicit properties, which can be
+   overridden on an object-by-object basis:</p><dl class="variablelist"><dt><span class="term"><code class="code">"logSink"</code>: <span class="emphasis"><em>string</em></span></span></dt><dd><p>Specifies the heap object that should be used for audit and
+     performance logging. Default: <code class="literal">"LogSink"</code>.</p></dd><dt><span class="term"><code class="code">"temporaryStorage"</code>: <span class="emphasis"><em>string</em></span></span></dt><dd><p>Specifies the heap object that should be used for temporary buffer
+     storage. Default: <code class="literal">"TemporaryStorage"</code>.</p></dd></dl></div></div></div></body></html>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>7.5. Configuring OpenIG &amp; Trying It Out</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="d0e1301"/>7.5. Configuring OpenIG &amp; Trying It Out</h1></div></div></div><p>For the remainder of this document, <code class="literal">$HOME</code> refers to
+  the location where you unzipped your sample configuration files.</p><p>Download and unzip the <a class="link" href="http://openig.forgerock.org/forgerock-sample-configs.zip">sample
+  configuration files</a>. If you installed through quick start you already
+  have the configuration files downloaded and installed.</p><p>Copy <code class="filename">WordPressProxyOnly.json</code> to
+  <code class="filename">$HOME/.ForgeRock/OpenIG/config.json</code>. By default, OpenIG
+  looks for <code class="filename">$HOME/.ForgeRock/OpenIG/config.json</code> for its
+  configuration. You must restart the OpenIG container when making any change
+  to the configuration file.</p><pre class="screen">$ cp $HOME/forgerock-sample-configs/WordPressProxyOnly.json
+ $HOME/.ForgeRock/OpenIG/config.json
+$ jetty.sh restart</pre><p>To try out the first sample browse to <a class="link" href="http://demo.forgerock.com:8080/wordpress" target="_blank">http://demo.forgerock.com:8080/wordpress</a>. You should see the WordPress
+  Portal home page. If you click on the login link you should be prompted to
+  login to the application as if you were accessing it directly. To verify you
+  are actually going through OpenIG, stop the OpenIG container, refresh your
+  browser and try to access the application again. If you still see the
+  application, make sure your DNS or host files are configured to point to
+  OpenIG instead of the Portal. You can login to the Portal with user name
+  <code class="literal">george</code> and password <code class="literal">costanza</code>. The next
+  section shows how to configure OpenIG to intercept the login page and
+  automatically log you in when it sees that you have clicked the login
+  link.</p><p>To see what is happening behind the scenes, take a look at
+  <code class="filename">$HOME/.ForgeRock/OpenIG/config.json</code>. Look for the
+  HandlerServlet. This is the servlet entry point to OpenIG. The HandlerServlet
+  passes the request off to another handler which may be a chain of filters
+  and handlers. In the pure proxy case there is no special logic to execute so
+  it hands off to the ClientHandler. The job of the ClientHandler is to send
+  the request on to the target. Since there are no chains called before the
+  ClientHandler, the request passes through to the target untouched.</p></div></body></html>

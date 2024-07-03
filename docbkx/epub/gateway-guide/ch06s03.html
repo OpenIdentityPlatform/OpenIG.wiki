@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>6.3. Federation Gateway SP Initiated SAML2 SSO</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="sp-initiated-sso"/>6.3. Federation Gateway SP Initiated SAML2 SSO</h1></div></div></div><a id="d0e1044" class="indexterm"/><p>The figure below illustrates the OpenIG Federation Gateway providing
+  SAML2 endpoint features acting as Service Provider in an SP initiated single
+  sign-on configuration. In this sample, company myHR is an outsourced provider
+  of HR services and has started seeing increased demand for SAML2 support in
+  their core application. The companies to which they outsource are refusing
+  proprietary means of authentication and demanding the widely accepted SAML2
+  standard. myHR is not in a position to modify their application to support
+  SAML2 nor do they have the time or money to integrate and deploy all of
+  OpenAM. With OpenIG Federation Gateway, myHR deploys OpenIG in front of their
+  HR application, configures it as a SAML2 endpoint for SP initiated SSO,
+  and configures it to log users into the HR application upon successful
+  verification of the SAML2 assertion from their customers.</p><div class="mediaobject" style="text-align: center"><a id="figure-sp-initiated-sso"/><img src="images/sp-initiated-sso.png" style="text-align: middle" height="360" alt="Federation Gateway SP Initiated SAML2 SSO"/></div><div class="orderedlist"><ol class="orderedlist"><li class="listitem"><p>The user accesses the HR application through a bookmark in the
+    browser.</p></li><li class="listitem"><p>Federation Gateway inspects the request, no match is found for the
+    HR application's login page so the request goes through.</p></li><li class="listitem"><p>HR application finds no HR session, sends a redirect to its login
+    page.</p></li><li class="listitem"><p>Federation Gateway intercepts the redirect, finds a match for the
+    login page, issues an SP initiated SSO SAML2 request to Company.com's
+    IDP.</p></li><li class="listitem"><p>The IDP at Company.com receives the SAML2 AuthN request and
+    authenticates the user.</p></li><li class="listitem"><p>After authenticating the user the IDP sends a SAML2 POST to
+    OpenIG.</p></li><li class="listitem"><p>Federation Gateway validates the assertion and makes the assertion
+    attributes available to the OpenIG login chain.</p></li><li class="listitem"><p>OpenIG login chain gets the user credentials and POSTs the login form
+    to the application.</p></li><li class="listitem"><p>The HR application verifies the credentials and redirects to its
+    home page.</p></li></ol></div></div></body></html>

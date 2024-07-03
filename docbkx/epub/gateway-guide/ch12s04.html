@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>12.4. Heap Object Configuration</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="custom-heap-config"/>12.4. Heap Object Configuration</h1></div></div></div><a id="d0e2468" class="indexterm"/><p>Objects are added to the heap and supplied with configuration artifacts
+  at initialization time. To be integrated with the configuration, a class must
+  have an accompanying implementation of the <a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/heap/Heaplet.html" target="_blank">Heaplet</a> interface. The easiest and most common way of exposing the
+  heaplet is to extend the <a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/heap/NestedHeaplet.html" target="_blank">NestedHeaplet</a> class in a nested class in the class you want to create
+  and initialize and implementing its <a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/heap/GenericHeaplet.html#create()" target="_blank">create</a> method.</p><p>Within the <code class="literal">create</code> method, you can access the
+  object's configuration through the <a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/heap/GenericHeaplet.html#config" target="_blank">config</a> field.</p></div></body></html>

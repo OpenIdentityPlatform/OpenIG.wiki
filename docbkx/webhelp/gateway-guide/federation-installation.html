@@ -1,0 +1,382 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+   <head>
+
+      
+      <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+      
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+      
+      <title>9.1. Installation Overview -  - Guide to OpenIG</title>
+      <meta name="generator" content="DocBook XSL Stylesheets V1.79.1" />
+      <link rel="home" href="index.html" title="Guide to OpenIG" />
+      <link rel="up" href="chap-federation.html" title="Chapter 9. Using the Federation Gateway" />
+      <link rel="prev" href="chap-federation.html" title="Chapter 9. Using the Federation Gateway" />
+      <link rel="next" href="federation-configuration-files.html" title="9.2. Configuration File Overview" />
+      <link rel="copyright" href="legalnotice.html" title="Legal Notice" />
+      <meta xmlns="" name="Section-title" content="9.1. Installation Overview" /><script xmlns="" type="text/javascript">
+   //The id for tree cookie
+   var treeCookieId = "treeview-2607";
+   var language = "en";
+   var w = new Object();
+   //Localization
+   txt_filesfound = 'Results';
+   txt_enter_at_least_1_char = "You must enter at least one character.";
+   txt_browser_not_supported = "JavaScript is disabled on your browser. Please enable JavaScript to enjoy all the features of this site.";
+   txt_please_wait = "Please wait. Search in progress...";
+   txt_results_for = "Results for: ";
+  </script><link xmlns="" rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/css/positioning.css" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/jquery/theme-redmond/jquery-ui-1.8.2.custom.css" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/jquery/treeview/jquery.treeview.css" /><style xmlns="" type="text/css">
+
+   #noscript{
+   font-weight:bold;
+   background-color: #55AA55;
+   font-weight: bold;
+   height: 25spx;
+   z-index: 3000;
+   top:0px;
+   width:100%;
+   position: relative;
+   border-bottom: solid 5px black;
+   text-align:center;
+   color: white;
+   }
+
+   input {
+   margin-bottom: 5px;
+   margin-top: 2px;
+   }
+   .folder {
+   display: block;
+   height: 22px;
+   padding-left: 20px;
+   background: transparent url(common/jquery/treeview/images/folder.gif) 0 0px no-repeat;
+   }
+   span.contentsTab {
+   padding-left: 20px;
+   background: url(common/images/toc-icon.png) no-repeat 0 center;
+   }
+   span.searchTab {
+   padding-left: 20px;
+   background: url(common/images/search-icon.png) no-repeat 0 center;
+   }
+
+   /* Overide jquery treeview's defaults for ul. */
+   .treeview ul {
+   background-color: transparent;
+   margin-top: 4px;
+   }
+   #webhelp-currentid {
+   background-color: #D8D8D8 !important;
+   }
+   .treeview .hover { color: black; }
+   .filetree li span a { text-decoration: none; font-size: 12px; color: #517291; }
+
+   /* Override jquery-ui's default css customizations. These are supposed to take precedence over those.*/
+   .ui-widget-content {
+   border: 0px;
+   background: none;
+   color: none;
+   }
+   .ui-widget-header {
+   color: #e9e8e9;
+   border-left: 1px solid #e5e5e5;
+   border-right: 1px solid #e5e5e5;
+   border-bottom: 1px solid #bbc4c5;
+   border-top: 4px solid #e5e5e5;
+   border: medium none;
+   background: #F4F4F4; /* old browsers */
+   background: -moz-linear-gradient(top, #F4F4F4 0%, #E6E4E5 100%); /* firefox */
+   background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#F4F4F4), color-stop(100%,#E6E4E5)); /* webkit */
+   font-weight: none;
+   }
+   .ui-widget-header a { color: none; }
+   .ui-state-default, .ui-widget-content .ui-state-default, .ui-widget-header .ui-state-default {
+   border: none; background: none; font-weight: none; color: none; }
+   .ui-state-default a, .ui-state-default a:link, .ui-state-default a:visited { color: black; text-decoration: none; }
+   .ui-state-hover, .ui-widget-content .ui-state-hover, .ui-widget-header .ui-state-hover, .ui-state-focus, .ui-widget-content .ui-state-focus, .ui-widget-header .ui-state-focus { border: none; background: none; font-weight: none; color: none; }
+
+   .ui-state-active, .ui-widget-content .ui-state-active, .ui-widget-header .ui-state-active { border: none; background: none; font-weight: none; color: none; }
+   .ui-state-active a, .ui-state-active a:link, .ui-state-active a:visited {
+   color: black; text-decoration: none;
+   background: #C6C6C6; /* old browsers */
+   background: -moz-linear-gradient(top, #C6C6C6 0%, #D8D8D8 100%); /* firefox */
+   background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#C6C6C6), color-stop(100%,#D8D8D8)); /* webkit */
+   -webkit-border-radius:15px; -moz-border-radius:10px;
+   border: 1px solid #f1f1f1;
+   }
+   .ui-corner-all { border-radius: 0 0 0 0; }
+
+   .ui-tabs { padding: .2em;}
+   .ui-tabs .ui-tabs-nav li { top: 0px; margin: -2px 0 1px; text-transform: uppercase; font-size: 10.5px;}
+   .ui-tabs .ui-tabs-nav li a { padding: .25em 2em .25em 1em; margin: .5em; text-shadow: 0 1px 0 rgba(255,255,255,.5); }
+   /**
+   *	Basic Layout Theme
+   *
+   *	This theme uses the default layout class-names for all classes
+   *	Add any 'custom class-names', from options: paneClass, resizerClass, togglerClass
+   */
+
+   .ui-layout-pane { /* all 'panes' */
+   background: transparent;
+   border: 1px solid #BBB;
+   padding: 05x;
+   overflow: auto;
+   }
+
+   .ui-layout-resizer { /* all 'resizer-bars' */
+   background: #DDD;
+   top:100px
+   }
+
+   .ui-layout-toggler { /* all 'toggler-buttons' */
+   background: #AAA;
+   }
+
+  </style>
+      <!--[if IE]>
+	<link rel="stylesheet" type="text/css" href="../common/css/ie.css"/>
+	<![endif]--><script xmlns="" type="text/javascript" src="common/browserDetect.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery-1.7.2.min.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery.ui.all.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery.cookie.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/treeview/jquery.treeview.min.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/layout/jquery.layout.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/l10n.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/htmlFileInfoList.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/nwSearchFnt.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/stemmers/en_stemmer.js">
+         <!--//make this scalable to other languages as well.--></script><script xmlns="" type="text/javascript" src="search/index-1.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/index-2.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/index-3.js">
+         <!----></script></head>
+   <body>
+      <noscript>
+         <div id="noscript">JavaScript is disabled on your browser. Please enable JavaScript to enjoy all the features of this site.</div>
+      </noscript>
+      <div id="header"><a href="index.html"><img style="margin-right: 2px; height: 59px; padding-right: 25px; padding-top: 8px" align="right" src="common/images/logo.png" alt=" Documentation" /></a><h1>Guide to OpenIG <br />Chapter 9. Using the Federation Gateway
+         </h1>
+         <div id="navheader">
+            <!---->
+            <table class="navLinks">
+               <tr>
+                  <td><a id="showHideButton" href="#" onclick="myLayout.toggle('west')" class="pointLeft" tabindex="5" title="Hide TOC tree">Sidebar
+                                                    </a></td>
+                  <td><a accesskey="p" class="navLinkPrevious" tabindex="5" href="chap-federation.html">Prev</a>
+                                                             |
+                                                             <a accesskey="u" class="navLinkUp" tabindex="5" href="chap-federation.html">Up</a>
+                                                         |
+                                                         <a accesskey="n" class="navLinkNext" tabindex="5" href="federation-configuration-files.html">Next</a></td>
+               </tr>
+            </table>
+         </div>
+      </div>
+      <div id="content">
+         <!---->
+         <div class="section">
+            <div class="titlepage">
+               <div>
+                  <div>
+                     <h2 class="title" style="clear: both"><a id="federation-installation"></a>9.1. Installation Overview
+                     </h2>
+                  </div>
+               </div>
+            </div><a id="d0e1722" class="indexterm"></a><div class="itemizedlist">
+               <p>This section is a summary of the steps needed to prepare OpenIG to
+                     act as a Federation endpoint for your target application.
+               </p>
+               <ul class="itemizedlist" style="list-style-type: disc; ">
+                  <li class="listitem">
+                     <p>Install the OpenIG Federation .war.</p>
+                  </li>
+                  <li class="listitem">
+                     <p>Configure OpenIG to log users into the target application.
+                            Getting this to work before configuring Federation makes the
+                            process much simpler to troubleshoot if anything goes wrong.
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p>Add Federation configuration to the OpenIG configuration file.</p>
+                  </li>
+                  <li class="listitem">
+                     <p>Add the assertion and subject mappings, optional redirect URI and
+                            optional logout URI to the Federation configuration.
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p>Export the Identity Provider MetaData from the remote Identity
+                             Provider or use the meta data from the OpenAM generated fedlet.
+                            
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p>Import OpenIG metadata to your Identity Provider.</p>
+                  </li>
+               </ul>
+            </div>
+         </div><script type="text/javascript" src="common/main.js">
+            <!----></script><script type="text/javascript" src="common/splitterInit.js">
+            <!----></script></div>
+      <div id="sidebar">
+         <div id="leftnavigation" style="padding-top:3px;">
+            <div id="tabs">
+               <ul>
+                  <li><a href="#treeDiv" style="outline:0;" tabindex="1"><span class="contentsTab">Contents</span></a></li>
+                  <li><a href="#searchDiv" style="outline:0;" tabindex="1" onclick="doSearch()"><span class="searchTab">Search</span></a></li>
+               </ul>
+               <div id="treeDiv"><img src="common/images/loading.gif" alt="loading table of contents..." id="tocLoading" style="display:block;" /><div id="ulTreeDiv" style="display:none">
+                     <ul id="tree" class="filetree">
+                        <li><span class="file"><a href="preface.html" tabindex="1">Preface</a></span><ul>
+                              <li><span class="file"><a href="pr01s01.html" tabindex="1">1. Who Should Use this Guide</a></span></li>
+                              <li><span class="file"><a href="formatting-conventions.html" tabindex="1">2. Formatting Conventions</a></span></li>
+                              <li><span class="file"><a href="accessing-doc-online.html" tabindex="1">3. Accessing Documentation Online</a></span></li>
+                              <li><span class="file"><a href="joining-the-community.html" tabindex="1">4. Joining the ForgeRock Community</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-overview.html" tabindex="1">1. Solutions Overview</a></span><ul>
+                              <li><span class="file"><a href="sso-for-any-app.html" tabindex="1">1.1. Extend SSO To Any Application</a></span></li>
+                              <li><span class="file"><a href="federate-any-app.html" tabindex="1">1.2. Federate Enabling Applications</a></span></li>
+                              <li><span class="file"><a href="standards-based-policy-enforcement.html" tabindex="1">1.3. Implement Standards Based Policy Enforcement</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-howitworks.html" tabindex="1">2. How OpenIG Works</a></span><ul>
+                              <li><span class="file"><a href="how-it-works-short.html" tabindex="1">2.1. How It Works In A Nutshell</a></span></li>
+                              <li><span class="file"><a href="how-it-works-detail.html" tabindex="1">2.2. How It Works In Detail</a></span><ul>
+                                    <li><span class="file"><a href="ch02s02s01.html" tabindex="1">2.2.1. OpenIG Core (Reverse Proxy)</a></span></li>
+                                    <li><span class="file"><a href="ch02s02s02.html" tabindex="1">2.2.2. Exchange</a></span></li>
+                                    <li><span class="file"><a href="ch02s02s03.html" tabindex="1">2.2.3. Dispatcher</a></span></li>
+                                    <li><span class="file"><a href="ch02s02s04.html" tabindex="1">2.2.4. Chain</a></span></li>
+                                    <li><span class="file"><a href="ch02s02s05.html" tabindex="1">2.2.5. Handlers</a></span></li>
+                                    <li><span class="file"><a href="ch02s02s06.html" tabindex="1">2.2.6. Filters</a></span></li>
+                                    <li><span class="file"><a href="ch02s02s07.html" tabindex="1">2.2.7. Configuration</a></span></li>
+                                    <li><span class="file"><a href="ch02s02s08.html" tabindex="1">2.2.8. Heaplets</a></span></li>
+                                    <li><span class="file"><a href="ch02s02s09.html" tabindex="1">2.2.9. Services</a></span></li>
+                                    <li><span class="file"><a href="ch02s02s10.html" tabindex="1">2.2.10. Federation Service (Federation Gateway)</a></span></li>
+                                 </ul>
+                              </li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-quickstart.html" tabindex="1">3. Getting Started</a></span><ul>
+                              <li><span class="file"><a href="ch03s01.html" tabindex="1">3.1. Before You Begin</a></span></li>
+                              <li><span class="file"><a href="ch03s02.html" tabindex="1">3.2. Installation Steps</a></span></li>
+                              <li><span class="file"><a href="ch03s03.html" tabindex="1">3.3. Configuration Steps</a></span></li>
+                              <li><span class="file"><a href="ch03s04.html" tabindex="1">3.4. Try It Out</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-install.html" tabindex="1">4. Installing OpenIG</a></span></li>
+                        <li><span class="file"><a href="chap-container.html" tabindex="1">5. Configuring Deployment Containers</a></span><ul>
+                              <li><span class="file"><a href="tomcat.html" tabindex="1">5.1. Tomcat</a></span><ul>
+                                    <li><span class="file"><a href="ch05s01s01.html" tabindex="1">5.1.1. Tomcat &amp; MySQL/JNDI Configuration</a></span></li>
+                                    <li><span class="file"><a href="ch05s01s02.html" tabindex="1">5.1.2. Tomcat &amp; Cookie Domains</a></span></li>
+                                    <li><span class="file"><a href="ch05s01s03.html" tabindex="1">5.1.3. Tomcat &amp; SSL</a></span></li>
+                                 </ul>
+                              </li>
+                              <li><span class="file"><a href="jetty.html" tabindex="1">5.2. Jetty</a></span></li>
+                              <li><span class="file"><a href="jboss.html" tabindex="1">5.3. JBoss</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-usecases.html" tabindex="1">6. Detailed Use Cases</a></span><ul>
+                              <li><span class="file"><a href="portal-app-login.html" tabindex="1">6.1. Portal Application Login</a></span></li>
+                              <li><span class="file"><a href="am-integration.html" tabindex="1">6.2. OpenAM Integration</a></span></li>
+                              <li><span class="file"><a href="sp-initiated-sso.html" tabindex="1">6.3. Federation Gateway SP Initiated SAML2 SSO</a></span></li>
+                              <li><span class="file"><a href="idp-initiated-sso.html" tabindex="1">6.4. Federation Gateway IDP Initiated SAML2 SSO</a></span></li>
+                              <li><span class="file"><a href="saml2-pep.html" tabindex="1">6.5. Standards Based SAML2 Agent</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-gateway-tutorial.html" tabindex="1">7. Tutorial With WordPress</a></span><ul>
+                              <li><span class="file"><a href="ch07s01.html" tabindex="1">7.1. Detailed Flow</a></span></li>
+                              <li><span class="file"><a href="ch07s02.html" tabindex="1">7.2. Setup Summary</a></span></li>
+                              <li><span class="file"><a href="ch07s03.html" tabindex="1">7.3. Installing OpenIG</a></span></li>
+                              <li><span class="file"><a href="ch07s04.html" tabindex="1">7.4. Configuring the Browser Host</a></span></li>
+                              <li><span class="file"><a href="ch07s05.html" tabindex="1">7.5. Configuring OpenIG &amp; Trying It Out</a></span></li>
+                              <li><span class="file"><a href="ch07s06.html" tabindex="1">7.6. Login with Hard Coded Credentials</a></span></li>
+                              <li><span class="file"><a href="ch07s07.html" tabindex="1">7.7. Login with Credentials From a Flat File</a></span></li>
+                              <li><span class="file"><a href="ch07s08.html" tabindex="1">7.8. Login with Credentials From MySQL</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-password-capture-replay-tutorial.html" tabindex="1">8. Tutorial On OpenAM Password Capture &amp; Replay</a></span><ul>
+                              <li><span class="file"><a href="ch08s01.html" tabindex="1">8.1. Detailed Flow</a></span></li>
+                              <li><span class="file"><a href="ch08s02.html" tabindex="1">8.2. Setup Summary</a></span></li>
+                              <li><span class="file"><a href="ch08s03.html" tabindex="1">8.3. Setup Details</a></span><ul>
+                                    <li><span class="file"><a href="ch08s03s01.html" tabindex="1">8.3.1. OpenAM server</a></span></li>
+                                    <li><span class="file"><a href="ch08s03s02.html" tabindex="1">8.3.2. Tomcat Agent Profile</a></span></li>
+                                    <li><span class="file"><a href="ch08s03s03.html" tabindex="1">8.3.3. Password Capture Configuration</a></span></li>
+                                    <li><span class="file"><a href="ch08s03s04.html" tabindex="1">8.3.4. Tomcat Installation</a></span></li>
+                                    <li><span class="file"><a href="ch08s03s05.html" tabindex="1">8.3.5. Policy Agent installation</a></span></li>
+                                    <li><span class="file"><a href="ch08s03s06.html" tabindex="1">8.3.6. Gateway Configuration</a></span></li>
+                                    <li><span class="file"><a href="ch08s03s07.html" tabindex="1">8.3.7. Trying It Out</a></span></li>
+                                 </ul>
+                              </li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-federation.html" tabindex="1">9. Using the Federation Gateway</a></span><ul>
+                              <li id="webhelp-currentid"><span class="file"><a href="federation-installation.html" tabindex="1">9.1. Installation Overview</a></span></li>
+                              <li><span class="file"><a href="federation-configuration-files.html" tabindex="1">9.2. Configuration File Overview</a></span></li>
+                              <li><span class="file"><a href="federation-configuring.html" tabindex="1">9.3. Configuring the Federation Service</a></span></li>
+                              <li><span class="file"><a href="federation-config-json.html" tabindex="1">9.4. Config.json Sample</a></span></li>
+                              <li><span class="file"><a href="federation-example-settings.html" tabindex="1">9.5. Example Settings</a></span></li>
+                              <li><span class="file"><a href="federation-idp-metadata.html" tabindex="1">9.6. Identity Provider Metadata</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-federation-tutorial.html" tabindex="1">10. Tutorial For the Federation Gateway</a></span><ul>
+                              <li><span class="file"><a href="fed-tutorial-before-you-start.html" tabindex="1">10.1. Before You Start</a></span></li>
+                              <li><span class="file"><a href="fed-tutorial-configure-openam.html" tabindex="1">10.2. Configuring OpenAM</a></span></li>
+                              <li><span class="file"><a href="fed-tutorial-configure-federation.html" tabindex="1">10.3. Configuring OpenIG For Federation</a></span></li>
+                              <li><span class="file"><a href="fed-tutorial-testing.html" tabindex="1">10.4. Trying It Out</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-gateway-templates.html" tabindex="1">11. Configuration Templates</a></span><ul>
+                              <li><span class="file"><a href="template-proxy-capture.html" tabindex="1">11.1. Proxy &amp; Capture</a></span></li>
+                              <li><span class="file"><a href="template-simple-login.html" tabindex="1">11.2. Simple Login Form</a></span></li>
+                              <li><span class="file"><a href="template-login-cookie.html" tabindex="1">11.3. Login Form With Cookie From Login Page</a></span></li>
+                              <li><span class="file"><a href="template-login-extract-cookie-filters.html" tabindex="1">11.4. Login Form With Extract Filter &amp; Cookie Filter</a></span></li>
+                              <li><span class="file"><a href="template-login-hidden-value.html" tabindex="1">11.5. Login Which Requires a Hidden Value From the Login Page</a></span></li>
+                              <li><span class="file"><a href="template-http-and-https.html" tabindex="1">11.6. HTTP &amp; HTTPS Application</a></span></li>
+                              <li><span class="file"><a href="template-multiple-apps.html" tabindex="1">11.7. Multiple Applications</a></span></li>
+                              <li><span class="file"><a href="template-am-integration-headers.html" tabindex="1">11.8. OpenAM Integration With Headers</a></span></li>
+                              <li><span class="file"><a href="template-owa-online.html" tabindex="1">11.9. Microsoft Online Outlook Web Access</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-customizing.html" tabindex="1">12. Customizing OpenIG</a></span><ul>
+                              <li><span class="file"><a href="extension-points.html" tabindex="1">12.1. Key Extension Points</a></span></li>
+                              <li><span class="file"><a href="custom-filter.html" tabindex="1">12.2. Implementing a Filter</a></span></li>
+                              <li><span class="file"><a href="custom-handler.html" tabindex="1">12.3. Implementing a Handler</a></span></li>
+                              <li><span class="file"><a href="custom-heap-config.html" tabindex="1">12.4. Heap Object Configuration</a></span></li>
+                              <li><span class="file"><a href="custom-servlets-filters.html" tabindex="1">12.5. Including Servlets and Servlet Filters</a></span></li>
+                              <li><span class="file"><a href="custom-sample-filter.html" tabindex="1">12.6. Sample Filter</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-troubleshooting.html" tabindex="1">13. Troubleshooting</a></span><ul>
+                              <li><span class="file"><a href="ch13s01.html" tabindex="1">13.1. Object not found in heap</a></span></li>
+                              <li><span class="file"><a href="ch13s02.html" tabindex="1">13.2. Could not find local configuration file</a></span></li>
+                              <li><span class="file"><a href="ch13s03.html" tabindex="1">13.3. Unexpected character (x) at position 1103</a></span></li>
+                              <li><span class="file"><a href="ch13s04.html" tabindex="1">13.4. The values in the flat file are incorrect</a></span></li>
+                              <li><span class="file"><a href="ch13s05.html" tabindex="1">13.5. Problem accessing URL</a></span></li>
+                              <li><span class="file"><a href="ch13s06.html" tabindex="1">13.6. StaticResponseHandler results in a blank page</a></span></li>
+                              <li><span class="file"><a href="ch13s07.html" tabindex="1">13.7. OpenIG is not logging users in</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="ix01.html" tabindex="1">Index</a></span></li>
+                     </ul>
+                  </div>
+               </div>
+               <div id="searchDiv">
+                  <div id="search">
+                     <form onsubmit="Verifie(searchForm);return false" name="searchForm" class="searchForm">
+                        <div><input id="textToSearch" name="textToSearch" type="search" placeholder="Search" class="searchText" tabindex="1" /> &nbsp; <input onclick="Verifie(searchForm)" type="button" class="searchButton" value="Go" id="doSearch" tabindex="1" /></div>
+                     </form>
+                  </div>
+                  <div id="searchResults">
+                     <center></center>
+                  </div>
+                  <p class="searchHighlight"><a href="#" onclick="toggleHighlight()">Search Highlighter (On/Off)</a></p>
+               </div>
+            </div>
+         </div>
+      </div>
+   </body>
+</html>

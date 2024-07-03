@@ -1,0 +1,454 @@
+'\" t
+.\"     Title: Functions
+.\"    Author: Paul Bryan
+.\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
+.\"      Date: Last updated: 
+.\"    Manual: Expressions
+.\"    Source: [FIXME: source]
+.\"  Language: English
+.\"
+.TH "FUNCTIONS" "5" "Last updated:" "[FIXME: source]" "Expressions"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+Functions \- built\-in functions to call within expressions
+.SH "DESCRIPTION"
+.PP
+A set of built\-in functions that can be called from within
+\m[blue]\fBexpressions\fR\m[]\&\s-2\u[1]\d\s+2\&.
+.SH "CONTAINS"
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+contains(object, value)
+.fi
+.if n \{\
+.RE
+.\}
+.PP
+Returns
+true
+if the object contains the specified value\&. If the object is a string, a substring is searched for the value\&. If the object is a collection or array, its elements are searched for the value\&.
+.PP
+\fBParameters\fR
+.PP
+object
+.RS 4
+the object to be searched for the presence of\&.
+.RE
+.PP
+value
+.RS 4
+the value to be searched for\&.
+.RE
+.PP
+\fBReturns\fR
+.PP
+true
+.RS 4
+if the object contains the specified value\&.
+.RE
+.SH "INDEXOF"
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+indexOf(string, substring)
+.fi
+.if n \{\
+.RE
+.\}
+.PP
+Returns the index within a string of the first occurrence of a specified substring\&.
+.PP
+\fBParameters\fR
+.PP
+string
+.RS 4
+the string to be searched\&.
+.RE
+.PP
+substring
+.RS 4
+the value to search for within the string\&.
+.RE
+.PP
+\fBReturns\fR
+.PP
+\ \&
+.RS 4
+the index of the first instance of substring, or \-1 if not found\&.
+.RE
+.SH "JOIN"
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+join(strings, separator)
+.fi
+.if n \{\
+.RE
+.\}
+.PP
+Joins an array of strings into a single string value, with a specified separator\&.
+.PP
+\fBParameters\fR
+.PP
+separator
+.RS 4
+the separator to place between joined elements\&.
+.RE
+.PP
+strings
+.RS 4
+the array of strings to be joined\&.
+.RE
+.PP
+\fBReturns\fR
+.PP
+\ \&
+.RS 4
+the string containing the joined strings\&.
+.RE
+.SH "KEYMATCH"
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+keyMatch(map, pattern)
+.fi
+.if n \{\
+.RE
+.\}
+.PP
+Returns the first key found in a map that matches the specified
+\m[blue]\fBregular expression pattern\fR\m[]\&\s-2\u[1]\d\s+2, or
+null
+if no such match is found\&.
+.PP
+\fBParameters\fR
+.PP
+map
+.RS 4
+the map whose keys are to be searched\&.
+.RE
+.PP
+pattern
+.RS 4
+a string containing the regular expression pattern to match\&.
+.RE
+.PP
+\fBReturns\fR
+.PP
+\ \&
+.RS 4
+the first matching key, or
+null
+if no match found\&.
+.RE
+.SH "LENGTH"
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+length(object)
+.fi
+.if n \{\
+.RE
+.\}
+.PP
+Returns the number of items in a collection, or the number of characters in a string\&.
+.PP
+\fBParameters\fR
+.PP
+object
+.RS 4
+the object whose length is to be determined\&.
+.RE
+.PP
+\fBReturns\fR
+.PP
+\ \&
+.RS 4
+the length of the object, or 0 if length could not be determined\&.
+.RE
+.SH "MATCHES"
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+matches(string, pattern)
+.fi
+.if n \{\
+.RE
+.\}
+.PP
+Returns an array of matching groups for a
+\m[blue]\fBregular expression pattern\fR\m[]\&\s-2\u[1]\d\s+2
+against a string, or
+null
+if no such match is found\&. The first element of the array is the entire match, and each subsequent element correlates to any capture group specified within the regular expression\&.
+.PP
+\fBParameters\fR
+.PP
+string
+.RS 4
+the string to be searched\&.
+.RE
+.PP
+pattern
+.RS 4
+a string containing the regular expression pattern to match\&.
+.RE
+.PP
+\fBReturns\fR
+.PP
+\ \&
+.RS 4
+an array of matching groups, or
+null
+if no such match is found\&.
+.RE
+.SH "SPLIT"
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+split(string, pattern)
+.fi
+.if n \{\
+.RE
+.\}
+.PP
+Splits a string into an array of substrings around matches of the given
+\m[blue]\fBregular expression pattern\fR\m[]\&\s-2\u[1]\d\s+2\&.
+.PP
+\fBParameters\fR
+.PP
+string
+.RS 4
+the string to be split\&.
+.RE
+.PP
+pattern
+.RS 4
+the regular expression to split substrings around\&.
+.RE
+.PP
+\fBReturns\fR
+.PP
+\ \&
+.RS 4
+the resulting array of split substrings\&.
+.RE
+.SH "TOLOWERCASE"
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+toLowerCase(string)
+.fi
+.if n \{\
+.RE
+.\}
+.PP
+Converts all of the characters in a string to lower case\&.
+.PP
+\fBParameters\fR
+.PP
+string
+.RS 4
+the string whose characters are to be converted\&.
+.RE
+.PP
+\fBReturns\fR
+.PP
+\ \&
+.RS 4
+the string with characters converted to lower case\&.
+.RE
+.SH "TOSTRING"
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+toString(object)
+.fi
+.if n \{\
+.RE
+.\}
+.PP
+Returns the string value of an aribtrary object\&.
+.PP
+\fBParameters\fR
+.PP
+object
+.RS 4
+the object whose string value is to be returned\&.
+.RE
+.PP
+\fBReturns\fR
+.PP
+\ \&
+.RS 4
+the string value of the object\&.
+.RE
+.SH "TOUPPERCASE"
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+toUpperCase(string)
+.fi
+.if n \{\
+.RE
+.\}
+.PP
+Converts all of the characters in a string to upper case\&.
+.PP
+\fBParameters\fR
+.PP
+string
+.RS 4
+the string whose characters are to be converted\&.
+.RE
+.PP
+\fBReturns\fR
+.PP
+\ \&
+.RS 4
+the string with characters converted to upper case\&.
+.RE
+.SH "TRIM"
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+trim(string)
+.fi
+.if n \{\
+.RE
+.\}
+.PP
+Returns a copy of a string with leading and trailing whitespace omitted\&.
+.PP
+\fBParameters\fR
+.PP
+string
+.RS 4
+the string whose white space is to be omitted\&.
+.RE
+.PP
+\fBReturns\fR
+.PP
+\ \&
+.RS 4
+the string with leading and trailing white space omitted\&.
+.RE
+.SH "JAVADOC"
+.PP
+\m[blue]\fBorg\&.forgerock\&.openig\&.el\&.Functions\fR\m[]\&\s-2\u[2]\d\s+2
+.SH "COPYRIGHT"
+.br
+Copyright \(co 2011-2012 ForgeRock AS
+.br
+.sp
+.RS 4
+[IMAGE]
+.PP
+This work is licensed under the
+\m[blue]\fBCreative Commons Attribution-NonCommercial-NoDerivs 3.0 Unported License\fR\m[].
+.RE
+.PP
+To view a copy of this license, visit
+\m[blue]\fB\%http://creativecommons.org/licenses/by-nc-nd/3.0/\fR\m[]
+or send a letter to Creative Commons, 444 Castro Street, Suite 900, Mountain View, California, 94041, USA.
+.PP
+ForgeRock(TM)
+is the trademark of ForgeRock Inc. or its subsidiaries in the U.S. and in other countries. Trademarks are the property of their respective owners.
+.PP
+UNLESS OTHERWISE MUTUALLY AGREED BY THE PARTIES IN WRITING, LICENSOR OFFERS THE WORK AS-IS AND MAKES NO REPRESENTATIONS OR WARRANTIES OF ANY KIND CONCERNING THE WORK, EXPRESS, IMPLIED, STATUTORY OR OTHERWISE, INCLUDING, WITHOUT LIMITATION, WARRANTIES OF TITLE, MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, NONINFRINGEMENT, OR THE ABSENCE OF LATENT OR OTHER DEFECTS, ACCURACY, OR THE PRESENCE OF ABSENCE OF ERRORS, WHETHER OR NOT DISCOVERABLE. SOME JURISDICTIONS DO NOT ALLOW THE EXCLUSION OF IMPLIED WARRANTIES, SO SUCH EXCLUSION MAY NOT APPLY TO YOU.
+.PP
+EXCEPT TO THE EXTENT REQUIRED BY APPLICABLE LAW, IN NO EVENT WILL LICENSOR BE LIABLE TO YOU ON ANY LEGAL THEORY FOR ANY SPECIAL, INCIDENTAL, CONSEQUENTIAL, PUNITIVE OR EXEMPLARY DAMAGES ARISING OUT OF THIS LICENSE OR THE USE OF THE WORK, EVEN IF LICENSOR HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+.PP
+DejaVu Fonts
+.PP
+Bitstream Vera Fonts Copyright
+.PP
+Copyright (c) 2003 by Bitstream, Inc. All Rights Reserved. Bitstream Vera is a trademark of Bitstream, Inc.
+.PP
+Permission is hereby granted, free of charge, to any person obtaining a copy of the fonts accompanying this license ("Fonts") and associated documentation files (the "Font Software"), to reproduce and distribute the Font Software, including without limitation the rights to use, copy, merge, publish, distribute, and/or sell copies of the Font Software, and to permit persons to whom the Font Software is furnished to do so, subject to the following conditions:
+.PP
+The above copyright and trademark notices and this permission notice shall be included in all copies of one or more of the Font Software typefaces.
+.PP
+The Font Software may be modified, altered, or added to, and in particular the designs of glyphs or characters in the Fonts may be modified and additional glyphs or characters may be added to the Fonts, only if the fonts are renamed to names not containing either the words "Bitstream" or the word "Vera".
+.PP
+This License becomes null and void to the extent applicable to Fonts or Font Software that has been modified and is distributed under the "Bitstream Vera" names.
+.PP
+The Font Software may be sold as part of a larger software package but no copy of one or more of the Font Software typefaces may be sold by itself.
+.PP
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL BITSTREAM OR THE GNOME FOUNDATION BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.
+.PP
+Except as contained in this notice, the names of Gnome, the Gnome Foundation, and Bitstream Inc., shall not be used in advertising or otherwise to promote the sale, use or other dealings in this Font Software without prior written authorization from the Gnome Foundation or Bitstream Inc., respectively. For further information, contact: fonts at gnome dot org.
+.PP
+Arev Fonts Copyright
+.PP
+Copyright (c) 2006 by Tavmjong Bah. All Rights Reserved.
+.PP
+Permission is hereby granted, free of charge, to any person obtaining a copy of the fonts accompanying this license ("Fonts") and associated documentation files (the "Font Software"), to reproduce and distribute the modifications to the Bitstream Vera Font Software, including without limitation the rights to use, copy, merge, publish, distribute, and/or sell copies of the Font Software, and to permit persons to whom the Font Software is furnished to do so, subject to the following conditions:
+.PP
+The above copyright and trademark notices and this permission notice shall be included in all copies of one or more of the Font Software typefaces.
+.PP
+The Font Software may be modified, altered, or added to, and in particular the designs of glyphs or characters in the Fonts may be modified and additional glyphs or characters may be added to the Fonts, only if the fonts are renamed to names not containing either the words "Tavmjong Bah" or the word "Arev".
+.PP
+This License becomes null and void to the extent applicable to Fonts or Font Software that has been modified and is distributed under the "Tavmjong Bah Arev" names.
+.PP
+The Font Software may be sold as part of a larger software package but no copy of one or more of the Font Software typefaces may be sold by itself.
+.PP
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL TAVMJONG BAH BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.
+.PP
+Except as contained in this notice, the name of Tavmjong Bah shall not be used in advertising or otherwise to promote the sale, use or other dealings in this Font Software without prior written authorization from Tavmjong Bah. For further information, contact: tavmjong @ free . fr.
+.PP
+Admonition graphics by Yannick Lung. Free for commerical use. Available at
+\m[blue]\fBFreecns Cumulus\fR\m[].
+.sp
+.SH "NOTES"
+.IP " 1." 4
+expressions
+.RS 4
+\%[set $man.base.url.for.relative.links]/reference#Expressions
+.RE
+.IP " 2." 4
+org.forgerock.openig.el.Functions
+.RS 4
+\%http://openig.forgerock.org/apidocs/org/forgerock/openig/el/Functions.html
+.RE

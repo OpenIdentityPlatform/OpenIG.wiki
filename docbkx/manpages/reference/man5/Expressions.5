@@ -1,0 +1,334 @@
+'\" t
+.\"     Title: Expressions
+.\"    Author: Paul Bryan
+.\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
+.\"      Date: Last updated: 
+.\"    Manual: Expressions
+.\"    Source: [FIXME: source]
+.\"  Language: English
+.\"
+.TH "EXPRESSIONS" "5" "Last updated:" "[FIXME: source]" "Expressions"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+Expressions \- expression configuration parameter values
+.SH "DESCRIPTION"
+.PP
+Expressions are specified as configuration parameter values for a number of built\-in objects\&. Such expressions conform to the Universal Expression Language as specified in
+\m[blue]\fBJSR\-245\fR\m[]\&\s-2\u[1]\d\s+2\&.
+.SH "GENERAL SYNTAX"
+.PP
+All expressions follow standard Universal Expression Language syntax:
+${expression}\&. The expression can be a simple reference to a value, a function call, and/or arbitrarily complex arithmetic, logical, relational and conditional operations\&. When supplied within a configuration parameter, an expression is always a string enclosed in quotation marks, for example:
+"${exchange\&.request\&.method}"\&.
+.SH "VALUE EXPRESSIONS"
+.PP
+A value expression references a value relative to the scope supplied to the expression\&. In the current version of the gateway, the supplied scope is always the HTTP
+\m[blue]\fBexchange object\fR\m[]\&\s-2\u[2]\d\s+2\&. For example
+"${exchange\&.request\&.method}"
+references the method of an incoming HTTP request in the exchange scope\&. A
+lvalue\-expression
+is a specific type of value expression, which references a value to be written\&. For example,
+"${exchange\&.session\&.gotoURL}"
+specifies a session attribute named
+gotoURL
+to write a value to\&. Attempts to write values to read\-only values are ignored\&.
+.SH "INDEXED PROPERTIES"
+.PP
+Properties of values are accessed using the
+\&.
+and
+[]
+operators, and can be nested arbitrarily\&. The value expressions
+"${exchange\&.request}"
+and
+"${exchange[\*(Aqrequest\*(Aq]}"
+are equivalent\&. In the case of arrays, the index of an element in the array is expressed as a number in brackets, for example
+"${exchange\&.request\&.headers[\*(AqContent\-Type\*(Aq][0]}"
+references the first
+Content\-Type
+header value in a request\&. If a property does not exist, then the index reference yields a
+null
+(empty) value\&.
+.SH "OPERATIONS"
+.PP
+Universal Expression Language supports arbitrarily complex arithmetic, logical, relational and conditional operations\&. They are, in order of precedence:
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+Index property value:
+[],
+\&.
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+Change precedence of operation:
+()
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+Unary negative:
+\-
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+Logical operations:
+not,
+!,
+empty
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+Arithmetic operations:
+*,
+/,
+div,
+%,
+mod
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+Binary arithmetic operations:
++,
+\-
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+Relational operations:
+<,
+>,
+<=,
+>=,
+lt,
+gt,
+le,
+ge,
+==,
+!=,
+eq,
+ne
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+Logical operations:
+&&,
+and,
+||,
+or
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+Conditional operations:
+?,
+:
+.RE
+.SH "FUNCTIONS"
+.PP
+A number of
+\m[blue]\fBbuilt\-in functions\fR\m[]\&\s-2\u[3]\d\s+2
+can be called within an expression\&. Syntax is
+${function(param, \&.\&.\&.)}, where zero or more parameters are supplied to the function\&. For example,
+"${toLowerCase(exchange\&.request\&.method)}"
+yields the method of the request, converted to lower case\&. Functions can be operands for operations, and can yield parameters for other function calls\&.
+.SH "EXAMPLES"
+.PP
+Lines are folded for readability in these example\&. In your JSON, keep the values on one line\&.
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+"${exchange\&.request\&.uri\&.path == \*(Aq/wordpress/wp\-login\&.php\*(Aq and
+ exchange\&.request\&.form[\*(Aqaction\*(Aq][0] != \*(Aqlogout\*(Aq}"
+
+"${exchange\&.request\&.uri\&.host \*(Aqwiki\&.example\&.com\*(Aq}"
+
+"${exchange\&.request\&.cookies[keyMatch(exchange\&.request\&.cookies,\*(Aq^SESS\&.*\*(Aq)][0]
+ \&.value}"
+
+"${toString(exchange\&.request\&.uri)}"
+
+"${exchange\&.request\&.uri\&.value}"
+
+"${exchange\&.request\&.method \*(AqPOST\*(Aq and exchange\&.request\&.uri\&.path
+ \*(Aq/wordpress/wp\-login\&.php\*(Aq}"
+
+"${exchange\&.request\&.method \*(AqGET\*(Aq}"
+
+"${exchange\&.request\&.headers[\*(Aqcookie\*(Aq][0]}"
+
+"${exchange\&.request\&.uri\&.scheme \*(Aqhttp\*(Aq}"
+
+"${not (exchange\&.response\&.status 302 and not empty exchange\&.session\&.gotoURL)}"
+
+"${exchange\&.response\&.headers[\*(AqSet\-Cookie\*(Aq][0]}"
+
+"${exchange\&.request\&.headers[\*(Aqhost\*(Aq][0]}"
+.fi
+.if n \{\
+.RE
+.\}
+.SH "SEE ALSO"
+.PP
+\m[blue]\fBExchange\fR\m[]\&\s-2\u[2]\d\s+2
+.PP
+\m[blue]\fBFunctions\fR\m[]\&\s-2\u[3]\d\s+2
+.SH "COPYRIGHT"
+.br
+Copyright \(co 2011-2012 ForgeRock AS
+.br
+.sp
+.RS 4
+[IMAGE]
+.PP
+This work is licensed under the
+\m[blue]\fBCreative Commons Attribution-NonCommercial-NoDerivs 3.0 Unported License\fR\m[].
+.RE
+.PP
+To view a copy of this license, visit
+\m[blue]\fB\%http://creativecommons.org/licenses/by-nc-nd/3.0/\fR\m[]
+or send a letter to Creative Commons, 444 Castro Street, Suite 900, Mountain View, California, 94041, USA.
+.PP
+ForgeRock(TM)
+is the trademark of ForgeRock Inc. or its subsidiaries in the U.S. and in other countries. Trademarks are the property of their respective owners.
+.PP
+UNLESS OTHERWISE MUTUALLY AGREED BY THE PARTIES IN WRITING, LICENSOR OFFERS THE WORK AS-IS AND MAKES NO REPRESENTATIONS OR WARRANTIES OF ANY KIND CONCERNING THE WORK, EXPRESS, IMPLIED, STATUTORY OR OTHERWISE, INCLUDING, WITHOUT LIMITATION, WARRANTIES OF TITLE, MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, NONINFRINGEMENT, OR THE ABSENCE OF LATENT OR OTHER DEFECTS, ACCURACY, OR THE PRESENCE OF ABSENCE OF ERRORS, WHETHER OR NOT DISCOVERABLE. SOME JURISDICTIONS DO NOT ALLOW THE EXCLUSION OF IMPLIED WARRANTIES, SO SUCH EXCLUSION MAY NOT APPLY TO YOU.
+.PP
+EXCEPT TO THE EXTENT REQUIRED BY APPLICABLE LAW, IN NO EVENT WILL LICENSOR BE LIABLE TO YOU ON ANY LEGAL THEORY FOR ANY SPECIAL, INCIDENTAL, CONSEQUENTIAL, PUNITIVE OR EXEMPLARY DAMAGES ARISING OUT OF THIS LICENSE OR THE USE OF THE WORK, EVEN IF LICENSOR HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+.PP
+DejaVu Fonts
+.PP
+Bitstream Vera Fonts Copyright
+.PP
+Copyright (c) 2003 by Bitstream, Inc. All Rights Reserved. Bitstream Vera is a trademark of Bitstream, Inc.
+.PP
+Permission is hereby granted, free of charge, to any person obtaining a copy of the fonts accompanying this license ("Fonts") and associated documentation files (the "Font Software"), to reproduce and distribute the Font Software, including without limitation the rights to use, copy, merge, publish, distribute, and/or sell copies of the Font Software, and to permit persons to whom the Font Software is furnished to do so, subject to the following conditions:
+.PP
+The above copyright and trademark notices and this permission notice shall be included in all copies of one or more of the Font Software typefaces.
+.PP
+The Font Software may be modified, altered, or added to, and in particular the designs of glyphs or characters in the Fonts may be modified and additional glyphs or characters may be added to the Fonts, only if the fonts are renamed to names not containing either the words "Bitstream" or the word "Vera".
+.PP
+This License becomes null and void to the extent applicable to Fonts or Font Software that has been modified and is distributed under the "Bitstream Vera" names.
+.PP
+The Font Software may be sold as part of a larger software package but no copy of one or more of the Font Software typefaces may be sold by itself.
+.PP
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL BITSTREAM OR THE GNOME FOUNDATION BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.
+.PP
+Except as contained in this notice, the names of Gnome, the Gnome Foundation, and Bitstream Inc., shall not be used in advertising or otherwise to promote the sale, use or other dealings in this Font Software without prior written authorization from the Gnome Foundation or Bitstream Inc., respectively. For further information, contact: fonts at gnome dot org.
+.PP
+Arev Fonts Copyright
+.PP
+Copyright (c) 2006 by Tavmjong Bah. All Rights Reserved.
+.PP
+Permission is hereby granted, free of charge, to any person obtaining a copy of the fonts accompanying this license ("Fonts") and associated documentation files (the "Font Software"), to reproduce and distribute the modifications to the Bitstream Vera Font Software, including without limitation the rights to use, copy, merge, publish, distribute, and/or sell copies of the Font Software, and to permit persons to whom the Font Software is furnished to do so, subject to the following conditions:
+.PP
+The above copyright and trademark notices and this permission notice shall be included in all copies of one or more of the Font Software typefaces.
+.PP
+The Font Software may be modified, altered, or added to, and in particular the designs of glyphs or characters in the Fonts may be modified and additional glyphs or characters may be added to the Fonts, only if the fonts are renamed to names not containing either the words "Tavmjong Bah" or the word "Arev".
+.PP
+This License becomes null and void to the extent applicable to Fonts or Font Software that has been modified and is distributed under the "Tavmjong Bah Arev" names.
+.PP
+The Font Software may be sold as part of a larger software package but no copy of one or more of the Font Software typefaces may be sold by itself.
+.PP
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL TAVMJONG BAH BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.
+.PP
+Except as contained in this notice, the name of Tavmjong Bah shall not be used in advertising or otherwise to promote the sale, use or other dealings in this Font Software without prior written authorization from Tavmjong Bah. For further information, contact: tavmjong @ free . fr.
+.PP
+Admonition graphics by Yannick Lung. Free for commerical use. Available at
+\m[blue]\fBFreecns Cumulus\fR\m[].
+.sp
+.SH "NOTES"
+.IP " 1." 4
+JSR-245
+.RS 4
+\%http://www.jcp.org/en/jsr/detail?id=245
+.RE
+.IP " 2." 4
+exchange object
+.RS 4
+\%[set $man.base.url.for.relative.links]/reference#Exchange
+.RE
+.IP " 3." 4
+built-in functions
+.RS 4
+\%[set $man.base.url.for.relative.links]/reference#Functions
+.RE

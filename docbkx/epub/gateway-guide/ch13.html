@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 13. Troubleshooting</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-troubleshooting"/>Chapter 13. Troubleshooting</h1></div></div></div><a id="d0e2530" class="indexterm"/><p>This chapter covers common problems and their solutions.</p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="d0e2535"/>13.1. Object not found in heap</h1></div></div></div><pre class="screen">HTTP ERROR 500
+org.forgerock.openig.model.NodeException:
+ ['file:/Users/george/.ForgeRock/OpenIG/config.json'].heap.objects[2]
+  .config.filterObjects[0]: object not found in heap
+at org.forgerock.openig.heaplet.HeapUtil.getRequiredObject(HeapUtil.java:54)
+at org.forgerock.openig.filter.Chain$Heaplet.create(Chain.java:49)</pre><p>You have a filter specified in the filterObjects list in the Chain
+  object that is not in <code class="filename">config.json</code>.  Make sure you have
+  added an entry for the Filter and have correctly spelled its name in the
+  filterObjects list.</p></div></div></body></html>

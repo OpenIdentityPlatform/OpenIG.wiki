@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 5. Configuring Deployment Containers</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-container"/>Chapter 5. Configuring Deployment Containers</h1></div></div></div><a id="d0e660" class="indexterm"/><div class="itemizedlist"><p>This section provides installation and configuration tips. The
+  following containers are supported.</p><ul class="itemizedlist"><li class="listitem"><p>Tomcat 6.x and 7.x</p></li><li class="listitem"><p>Jetty 6.x and 7.x</p></li><li class="listitem"><p>Glassfish 2.x and 3.x</p></li><li class="listitem"><p>JBoss 5.x</p></li><li class="listitem"><p>Weblogic 10.x</p></li></ul></div><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="tomcat"/>5.1. Tomcat</h1></div></div></div><a id="d0e686" class="indexterm"/><div class="itemizedlist"><p>Tomcat reference links:</p><ul class="itemizedlist"><li class="listitem"><p><a class="link" href="http://tomcat.apache.org/tomcat-6.0-doc" target="_blank">Tomcat Documentation</a></p></li><li class="listitem"><p><a class="link" href="http://tomcat.apache.org/tomcat-6.0-doc/ssl-howto.html" target="_blank">Configuring Tomcat for HTTPS</a>
+    </p></li><li class="listitem"><p><a class="link" href="http://www.owasp.org/index.php/Securing_tomcat" target="_blank">Hardening Tomcat for production</a></p></li></ul></div><p>Download and install <a class="link" href="http://www.oracle.com/technetwork/java/javase/downloads/jdk6-jsp-136632.html" target="_blank">Sun Java SE JDK 6 Update 21</a> or later. At this time these are the only
+  versions of any JDK supported with OpenIG.</p><p>Download and install <a class="link" href="http://tomcat.apache.org/download-60.cgi" target="_blank">Tomcat 6</a> or
+  <a class="link" href="http://tomcat.apache.org/download-70.cgi" target="_blank">Tomcat 7</a>.</p><p><code class="literal">$TOMCAT_HOME</code> refers to the location where you have
+  installed Tomcat.</p><p>Configure Tomcat to listen on the same port and protocol of the
+  application you are protecting with OpenIG. If your application listens on
+  both an HTTP and an HTTPS port you must configure Tomcat to do so as well.
+  If you are installing to run the samples you do not have to modify the Tomcat
+  port configuration since both the Tomcat default and the samples use port
+  8080.</p><p>To configure Tomcat to use a port other than 8080 modify the defaults
+  in <code class="filename">$TOMCAT_HOME/conf/server.xml</code>. The quickest way to do
+  this is to search for the default value of 8080 and replace it with the new
+  port number.</p><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="d0e731"/>5.1.1. Tomcat &amp; MySQL/JNDI Configuration</h2></div></div></div><p>If OpenIG accesses an SQL database you must <a class="link" href="http://tomcat.apache.org/tomcat-6.0-doc/jndi-resources-howto.html" target="_blank">configure Tomcat for JNDI</a>. Once you have Tomcat configured you must
+   add the jar for the database, and set up a JNDI data source and a reference
+   to that data source in your web application. The following steps are for
+   the MySQL Connector/J.</p><p>Download the 
+    <a class="link" href="http://dev.mysql.com/downloads/connector/j" target="_blank">MySQL JDBC Driver
+    Connector/J</a>. Add it to the class path by copying it to
+    <code class="filename">$TOMCAT_HOME/lib</code>.
+   </p><p>Add a JNDI data source for your MySQL server and database in
+   <code class="filename">$TOMCAT_HOME/conf/context.xml</code>.</p><pre class="programlisting">&lt;Resource name="jdbc/forgerock" auth="Container" type="javax.sql.DataSource"
+ maxActive="100" maxIdle="30" maxWait="10000"
+ username="admin" password="11111111" driverClassName="com.mysql.jdbc.Driver"
+ url="jdbc:mysql://localhost:3306/databasename"/&gt;</pre><p>Add a resource reference to the data source in
+   <code class="filename">$TOMCAT_HOME/conf/web.xml</code>.</p><pre class="programlisting">&lt;resource-ref&gt;
+    &lt;description&gt;MySQL Connection&lt;description&gt;
+    &lt;res-ref-name&gt;jdbc/forgerock&lt;res-ref-name&gt;
+    &lt;res-type&gt;javax.sql.DataSource&lt;res-type&gt;
+    &lt;res-auth&gt;Container&lt;res-auth&gt;
+&lt;resource-ref&gt;</pre></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="d0e763"/>5.1.2. Tomcat &amp; Cookie Domains</h2></div></div></div><p>If you use OpenIG for more than a single application and those
+   applications are on different hosts, you must configure Tomcat to set domain
+   cookies. To do this add the following to your
+   <code class="filename">$TOMCAT_HOME/conf/Catalina/<em class="replaceable"><code>server</code></em>/root.xml</code> file.</p><pre class="programlisting">&lt;Context sessionCookieDomain=".forgerock.com" /&gt;</pre></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="d0e777"/>5.1.3. Tomcat &amp; SSL</h2></div></div></div><p>To get Tomcat up quickly on an SSL port you can add an entry similar
+   to the following in <code class="filename">$TOMCAT_HOME/conf/server.xml</code>.</p><pre class="programlisting">&lt;Connector port="443" protocol="HTTP/1.1" SSLEnabled="true"
+    maxThreads="150" scheme="https" secure="true"
+    address="10.0.1.6"
+    clientAuth="false" sslProtocol="TLS" keystorePass="11111111"/&gt;</pre><p>You must also have to make sure you have create a key store along with
+   a self-signed certificate. You can do that with the following UNIX
+   command:</p><pre class="screen">$ keytool -genkey -alias tomcat -keyalg RSA</pre></div></div></div></body></html>

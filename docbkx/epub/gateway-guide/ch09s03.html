@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>9.3. Configuring the Federation Service</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="federation-configuring"/>9.3. Configuring the Federation Service</h1></div></div></div><a id="d0e1827" class="indexterm"/><p>The simplest way to configure the OpenIG Federation Gateway is to use
+  the OpenAM task wizard to generate a Fedlet and then use the Fedlet
+  configuration files in the Gateway configuration directory. If you use the
+  Fedlet configuration files, simply unpack <code class="filename">Fedlet.war</code>
+  and copy all the files listed above into
+  <code class="filename">$HOME_DIR/.ForgeRock/SAML/</code>. You do not have to modify
+  the files to do basic IDP and SP initiated SSO with OpenIG. Note that the
+  sample Federation Gateway <code class="filename">config.json</code> templates uses
+  <code class="literal">/saml</code> as the URI so your Fedlet endpoint should be
+  specified as <code class="literal"><em class="replaceable"><code>protocol</code></em>://<em class="replaceable"><code>host</code></em>.<em class="replaceable"><code>domain</code></em>:<em class="replaceable"><code>port</code></em>/saml</code>.</p><p>If you do not use the Fedlet wizard, then follow the instructions for
+  the unconfigured Fedlet and then copy the Fedlet configuration files to the
+  <code class="filename">$HOME_DIR/.ForgeRock/SAML/</code> directory. You must also
+  export the metadata from the IDP and copy it to <code class="filename">idp.xml</code>
+  in the same directory.</p></div></body></html>

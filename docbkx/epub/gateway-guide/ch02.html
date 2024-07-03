@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 2. How OpenIG Works</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-howitworks"/>Chapter 2. How OpenIG Works</h1></div></div></div><a id="d0e261" class="indexterm"/><p>This chapter provides a detailed look at OpenIG's components and how
+ they work together.</p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="how-it-works-short"/>2.1. How It Works In A Nutshell</h1></div></div></div><p>The underlying core of ForgeRock Open Identity Gateway is based on a
+  <a class="link" href="http://en.wikipedia.org/wiki/Reverse_proxy" target="_blank">reverse proxy architecture</a>. All HTTP traffic to each protected
+  application is routed through OpenIG, enabling close inspection,
+  transformation and filtering of each request.  By inspecting the traffic,
+  OpenIG is able to intercept requests that would normally require the user to
+  authenticate, obtain the user's login credentials, and send the necessary
+  HTTP request to the target application, thereby logging in the user without
+  modifying or installing anything on the application.  In its simplest form
+  and basic configuration, OpenIG is a Java-based reverse proxy which runs as
+  a web application.  Enable the Form-Filter replay module and OpenIG
+  automatically log users in when a timeout or authentication page is detected.
+  Additionally, enable the SAML2 service and OpenIG becomes a SAML2
+  endpoint. In this mode of operation, OpenIG receives
+  and verifies the SAML2 request and then logs the user directly
+  into the target application.</p></div></div></body></html>

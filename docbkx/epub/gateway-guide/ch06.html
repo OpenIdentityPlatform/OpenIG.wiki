@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 6. Detailed Use Cases</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-usecases"/>Chapter 6. Detailed Use Cases</h1></div></div></div><p>This chapter diagrams and describes common use case request and
+ response flows.</p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="portal-app-login"/>6.1. Portal Application Login</h1></div></div></div><a id="d0e965" class="indexterm"/><p>The figure below illustrates a sample flow with a description of each
+  request from the browser to the back end application. This flow is taken from
+  the <span class="olink"><em class="citetitle">Tutorial With
+  WordPress</em></span>. Try the tutorial yourself to learn how
+  OpenIG works. The Flat-File attribute store contains only one set of
+  credentials. OpenIG makes the assumption this user is logging into the
+  sample application. In a real deployment OpenIG would look up the user
+  credentials using its own session, a SAML2 assertion, or a header from an
+  OpenAM policy agent. Use cases that follow show examples of these types
+  of deployments.</p><div class="mediaobject" style="text-align: center"><a id="figure-portal-app-login"/><img src="images/portal-app-login.png" style="text-align: middle" height="360" alt="Portal Application Login"/></div><div class="orderedlist"><ol class="orderedlist"><li class="listitem"><p>User accesses the Portal.</p></li><li class="listitem"><p>Gateway intercepts request, finds no login page and passes it
+    through.</p></li><li class="listitem"><p>Portal finds no local session and redirects to its login page for
+    authentication.</p></li><li class="listitem"><p>Gateway intercepts the redirect, finds a match for the login page,
+    fetches the credentials from the flat file.</p></li><li class="listitem"><p>Gateway creates the login form and POSTs it to the Portal login
+    page.</p></li><li class="listitem"><p>Portal validates the credentials and redirects to the user's home
+    page.</p></li><li class="listitem"><p>Gateway passes the request through to the browser.</p></li></ol></div></div></div></body></html>

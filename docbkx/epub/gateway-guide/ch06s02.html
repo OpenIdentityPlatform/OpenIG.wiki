@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>6.2. OpenAM Integration</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="am-integration"/>6.2. OpenAM Integration</h1></div></div></div><a id="d0e1005" class="indexterm"/><p>The figure below illustrates OpenIG integrated into an OpenAM
+  deployment. In this deployment OpenIG is running in a container
+  that is protected by an OpenAM policy agent. The agent is configured to
+  forward a header, with the subject (user) of the single sign-on session, to
+  OpenIG. OpenIG then uses the subject as the login credentials, or uses the
+  subject as a reference to look up the login credentials in a database or
+  directory. The HR application is integrated into the SSO deployment without
+  an agent or any modification to the application or its deployment
+  configuration.</p><div class="mediaobject" style="text-align: center"><a id="figure-am-integration"/><img src="images/am-integration.png" style="text-align: middle" height="360" alt="OpenAM Integration"/></div><div class="orderedlist"><ol class="orderedlist"><li class="listitem"><p>User browses to the Portal.</p></li><li class="listitem"><p>OpenAM plugin intercepts the request, finds no valid
+    OpenAM session, redirects the user to the OpenAM login pages.</p></li><li class="listitem"><p>OpenAM logs in the user and redirects back to the Portal.</p></li><li class="listitem"><p>OpenAM plugin finds a valid session, request goes through, OpenIG
+    passes the request through to the Portal.
+    </p></li><li class="listitem"><p>Portal finds no local session, redirects to the Portal login
+    page.</p></li><li class="listitem"><p>OpenIG inspects the redirect, finds a match for the login page,
+    creates the login form, and POSTs it to the Portal.</p></li><li class="listitem"><p>Portal validates the credentials and redirects to the Portal
+    page.</p></li><li class="listitem"><p>Gateway passes the request through to the browser.</p></li></ol></div></div></body></html>

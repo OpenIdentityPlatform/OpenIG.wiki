@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>HttpBasicAuthFilter</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="refentry"><a id="HttpBasicAuthFilter"/><div class="titlepage"/><div class="refnamediv"><h2>Name</h2><p>HttpBasicAuthFilter — perform HTTP Basic authentication</p></div><div class="refsect1"><a id="d0e1949"/><h2>Description</h2><a id="d0e1952" class="indexterm"/><p>Performs authentication through the HTTP Basic authentication scheme.
+  For more information, see <a class="link" href="http://www.ietf.org/rfc/rfc2617.txt" target="_blank">RFC 2617</a>.</p><p>If challenged for authentication via a <code class="literal">401
+  Unauthorized</code> status code by the server, this filter retries the
+  request with credentials attached. Once an HTTP authentication challenge is
+  issued from the remote server, all subsequent requests to that remote server
+  that pass through the filter includes the user credentials.</p><p>If authentication fails (including the case of no credentials yielded
+  from expressions), then the exchange is diverted to the specified
+  authentication failure handler.</p></div><div class="refsect1"><a id="d0e1969"/><h2>Usage</h2><pre class="programlisting">{
+     "name": string,
+     "type": "HttpBasicAuthFilter",
+     "config": {
+         "username": expression,
+         "password": expression,
+         "failureHandler": string
+     }
+}</pre></div><div class="refsect1"><a id="d0e1975"/><h2>Properties</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="code">"username"</code>: <span class="emphasis"><em><span class="olink">expression</span>,
+    required</em></span></span></dt><dd><p>Expression that yields the username to supply during
+     authentication.</p></dd><dt><span class="term"><code class="code">"password"</code>: <span class="emphasis"><em><span class="olink">expression</span>,
+    required</em></span></span></dt><dd><p>Expression that yields the password to supply during
+     authentication.</p></dd><dt><span class="term"><code class="code">"failureHandler"</code>: <span class="emphasis"><em>string,
+    required</em></span></span></dt><dd><p>The name of the handler heap object to dispatch to if authentication
+     fails.</p></dd></dl></div></div><div class="refsect1"><a id="d0e2013"/><h2>Example</h2><pre class="programlisting">{
+     "name": "TomcatAuthenticator",
+     "type": "HttpBasicAuthFilter",
+     "config": {
+         "username": "tomcat",
+         "password": "tomcat",
+         "failureHandler": "TomcatAuthFailureHandler" 
+      }
+}</pre></div><div class="refsect1"><a id="d0e2019"/><h2>Javadoc</h2><p><a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/filter/HttpBasicAuthFilter.html" target="_blank">org.forgerock.openig.filter.HttpBasicAuthFilter</a></p></div></div></body></html>

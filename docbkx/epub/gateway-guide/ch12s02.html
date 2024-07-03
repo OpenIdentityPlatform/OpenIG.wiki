@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>12.2. Implementing a Filter</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="custom-filter"/>12.2. Implementing a Filter</h1></div></div></div><a id="d0e2386" class="indexterm"/><p>The <code class="literal">Filter</code> interface exposes a <a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/filter/Filter.html#filter(org.forgerock.openig.http.Exchange,%20org.forgerock.openig.handler.Handler)" target="_blank">filter</a> method, which takes an <a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/http/Exchange.html" target="_blank">Exchange</a> object and the <a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/filter/Chain.html" target="_blank">Chain</a> of remaining filters and handler to dispatch to. Initially,
+  <a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/http/Exchange.html#request" target="_blank">exchange.request</a> contains the request to be filtered. To pass the
+  request to the next filter or handler in the chain, the filter calls
+  <a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/filter/Chain.html#handle(org.forgerock.openig.http.Exchange)" target="_blank">chain.handle(exchange)</a>. After this call, <a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/http/Exchange.html#response" target="_blank">exchange.response</a> contains the response that can be filtered.</p><p>A filter might elect not to pass the request to the next filter or
+  handler, and instead handle the request itself. It can achieve this by
+  merely avoiding a call to <code class="literal">chain.handle(exchange)</code> and
+  creating its own response object in the exchange. The filter is also at
+  liberty to replace a response with another of its own. A filter can exist in
+  more than one chain, therefore should make no assumptions or correlations
+  using the chain it is supplied. The only valid use of a chain by a filter
+  is to call its <code class="literal">handle</code> method to dispatch the exchange to
+  the rest of the chain.</p><div class="note" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Note</h3><p>If an existing response exists in the exchange object and the filter
+   intends to replace it with its own, it must first check to see if the
+   existing response has an <a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/http/Message.html#entity" target="_blank">entity</a>, and if it does, must call its <a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/io/BranchingInputStream.html#close()" target="_blank">close</a> method in order to signal that the processing of the response
+   from a remote server is complete.</p></div></div></body></html>

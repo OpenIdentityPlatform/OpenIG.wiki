@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>ConsoleLogSink</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="refentry"><a id="ConsoleLogSink"/><div class="titlepage"/><div class="refnamediv"><h2>Name</h2><p>ConsoleLogSink — log to standard error</p></div><div class="refsect1"><a id="d0e2371"/><h2>Description</h2><a id="d0e2374" class="indexterm"/><p>A log sink that writes log entries to the standard error stream.</p></div><div class="refsect1"><a id="d0e2381"/><h2>Usage</h2><pre class="programlisting">{
+     "name": string,
+     "type": "ConsoleLogSink",
+     "config": {
+         "level": string
+     }
+}</pre></div><div class="refsect1"><a id="d0e2387"/><h2>Properties</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="code">"level"</code>: <span class="emphasis"><em>string, optional</em></span></span></dt><dd><p>The level of log entries to display in the console. Must be one of:
+     <code class="literal">OFF</code>, <code class="literal">ERROR</code>,
+     <code class="literal">WARNING</code>, <code class="literal">INFO</code>,
+     <code class="literal">CONFIG</code>, <code class="literal">STAT</code>,
+     <code class="literal">DEBUG</code>, <code class="literal">TRACE</code>, <code class="literal">ALL</code>.
+     Default: <code class="literal">INFO</code>.</p></dd></dl></div></div><div class="refsect1"><a id="d0e2431"/><h2>Example</h2><pre class="programlisting">{
+     "name": "LogSink",
+     "comment": "Default sink for logging information.",
+     "type": "ConsoleLogSink",
+     "config": {
+         "level": "DEBUG" 
+     }
+}</pre></div><div class="refsect1"><a id="d0e2437"/><h2>Javadoc</h2><p><a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/log/ConsoleLogSink.html" target="_blank">org.forgerock.openig.log.ConsoleLogSink</a></p><p><a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/log/LogLevel.html" target="_blank">org.forgerock.openig.log.LogLevel</a></p></div></div></body></html>

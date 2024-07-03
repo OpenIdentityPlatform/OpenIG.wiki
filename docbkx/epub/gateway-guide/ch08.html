@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 8. Tutorial On OpenAM Password Capture &amp; Replay</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-password-capture-replay-tutorial"/>Chapter 8. Tutorial On OpenAM Password Capture &amp; Replay</h1></div></div></div><a id="d0e1477" class="indexterm"/><p>This tutorial walks you through an OpenAM integration with OpenAM's
+ password capture and replay feature. This feature of OpenAM is typically used
+ to integrate with Outlook Web Access or Sharepoint by capturing the password
+ during OpenAM authentication, encrypting it, adding to the session, which is
+ later decrypted and used for Basic Authentication to OWA or Sharepoint.
+ This tutorial shows how you can configure OpenIG to use the user name and
+ password from the OpenAM Authentication to log the user into WordPress.
+ This is also how you would achieve OWA or Sharepoint integration.</p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="d0e1484"/>8.1. Detailed Flow</h1></div></div></div><p>The figure below illustrates the flow of requests for a user logging
+  into OpenAM and then being logged into WordPress with the user name and
+  password from the OpenAM login session.</p><div class="mediaobject" style="text-align: center"><a id="figure-password-capture-replay-tutorial"/><img src="images/password-capture-replay-tutorial.png" style="text-align: middle" height="360" alt="Detailed Flow"/></div><div class="orderedlist"><ol class="orderedlist"><li class="listitem"><p>User authenticates to OpenAM establishing a session, OpenAM is
+    configured to capture the password, encrypt it, and then store it
+    in the user's session.</p></li><li class="listitem"><p>User browses to a WordPress page requiring authentication.</p></li><li class="listitem"><p>OpenAM Agent intercepts the request, validates the user session,
+    and populates HTTP headers with the user name and encrypted password
+    from the session.</p></li><li class="listitem"><p>Agent passes the original request with populated headers to
+    OpenIG.</p></li><li class="listitem"><p>OpenIG inspects the request, does not find a match for the
+    WordPress login page, so forwards the request on.</p></li><li class="listitem"><p>WordPress finds no application session and redirects to its
+    login page.</p></li><li class="listitem"><p>OpenIG intercepts, sees the login page, creates the login form
+    with the user name and decrypted password from the headers inserted by
+    the Agent.</p></li><li class="listitem"><p>WordPress validates the login form, returns an application
+    session and the user's home page.</p></li><li class="listitem"><p>WordPress home page returned to the user.</p></li></ol></div></div></div></body></html>

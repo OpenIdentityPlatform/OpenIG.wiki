@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>9.5. Example Settings</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="federation-example-settings"/>9.5. Example Settings</h1></div></div></div><p>Application myportal requires a form with userName and password for
+  login. The userName for myportal is the mail attribute at the user's Identity
+  Provider. The password for myportal is the mailPassword at the Identity
+  Provider. The incoming SAML2 assertion sent by the Identity Provider contains
+  the mail and mailPassword attributes. The Federation Service validates the
+  incoming assertion, sets the userName and password in the HttpSession to the
+  values of mail and mailPassword from the assertion, and redirects the user
+  to <code class="literal">/myportal/login</code>. The LoginRequest Filter then retrieves
+  the login values from the session and creates the form to log the user into
+  myportal.</p><pre class="programlisting">{
+    "name": "FederationServlet",
+    "type": "org.forgerock.openig.saml.FederationServlet",
+    "config": {
+            "assertionMapping": {
+                 "userName":"mail",
+                 "password":"mailPassword"
+            }
+            "redirectURI":"/myportal/login",
+            "logoutURI":"/myportal/logout" 
+    }
+}</pre><pre class="programlisting">{
+    "name": "LoginRequest",
+    "type": "StaticRequestFilter",
+    "config": {
+        "method": "POST",
+        "uri": "https://10.10.0.5/login",
+        "form": {
+            "userName": [${exchange.session.userName}],
+            "password": [${exchange.session.password}],
+        }   
+    }   
+}</pre></div></body></html>

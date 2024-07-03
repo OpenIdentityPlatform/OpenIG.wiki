@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html><head>
+
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <title>Chapter&nbsp;9.&nbsp;Using the Federation Gateway</title><link rel="stylesheet" type="text/css" href="coredoc.css"><link rel="stylesheet" type="text/css" href="css/coredoc.css"><link rel="stylesheet" type="text/css" href="sh/css/shCore.css"><link rel="stylesheet" type="text/css" href="sh/css/shCoreEclipse.css"><link rel="stylesheet" type="text/css" href="sh/css/shThemeEclipse.css"><script src="http://code.jquery.com/jquery-1.11.0.min.js" type="text/javascript"></script><script src="uses-jquery.js" type="text/javascript"></script><script src="sh/js/shCore.js" type="text/javascript"></script><script src="sh/js/shBrushAci.js" type="text/javascript"></script><script src="sh/js/shBrushBash.js" type="text/javascript"></script><script src="sh/js/shBrushCsv.js" type="text/javascript"></script><script src="sh/js/shBrushHttp.js" type="text/javascript"></script><script src="sh/js/shBrushJava.js" type="text/javascript"></script><script src="sh/js/shBrushJScript.js" type="text/javascript"></script><script src="sh/js/shBrushLDIF.js" type="text/javascript"></script><script src="sh/js/shBrushPlain.js" type="text/javascript"></script><script src="sh/js/shBrushProperties.js" type="text/javascript"></script><script src="sh/js/shBrushXml.js" type="text/javascript"></script><script src="sh/js/shAll.js" type="text/javascript"></script><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"><link rel="home" href="index.html" title="Guide to OpenIG"><link rel="up" href="index.html" title="Guide to OpenIG"><link rel="prev" href="chap-password-capture-replay-tutorial.html" title="Chapter&nbsp;8.&nbsp;Tutorial On OpenAM Password Capture &amp; Replay"><link rel="next" href="chap-federation-tutorial.html" title="Chapter&nbsp;10.&nbsp;Tutorial For the Federation Gateway"><link rel="copyright" href="legalnotice.html" title="Legal Notice"><link rel="shortcut icon" href="https://assets-cdn.github.com/favicon.ico">
+</head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="3" align="center">Chapter&nbsp;9.&nbsp;Using the Federation Gateway</th></tr><tr><td width="20%" align="left"><a accesskey="p" href="chap-password-capture-replay-tutorial.html">Prev</a>&nbsp;</td><th width="60%" align="center">&nbsp;</th><td width="20%" align="right">&nbsp;<a accesskey="n" href="chap-federation-tutorial.html">Next</a></td></tr></table><hr></div><div lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a name="chap-federation"></a>Chapter&nbsp;9.&nbsp;Using the Federation Gateway</h1></div></div></div><div class="toc"><div class="toc-title">Table of Contents</div><dl class="toc"><dt><span class="section"><a href="chap-federation.html#federation-installation">9.1. Installation Overview</a></span></dt><dt><span class="section"><a href="chap-federation.html#federation-configuration-files">9.2. Configuration File Overview</a></span></dt><dt><span class="section"><a href="chap-federation.html#federation-configuring">9.3. Configuring the Federation Service</a></span></dt><dt><span class="section"><a href="chap-federation.html#federation-config-json">9.4. Config.json Sample</a></span></dt><dt><span class="section"><a href="chap-federation.html#federation-example-settings">9.5. Example Settings</a></span></dt><dt><span class="section"><a href="chap-federation.html#federation-idp-metadata">9.6. Identity Provider Metadata</a></span></dt></dl></div><p>The Federation component of OpenIG is a standards based
+ authentication service used by OpenIG to validate a user and retrieve
+ key attributes of the user in order to log them into the target
+ applications.</p><div class="orderedlist"><p>There are two ways the Federation Service can be invoked:</p><ol class="orderedlist" type="1"><li class="listitem"><p>IDP initiated SSO, where the remote Identity Provider sends an
+    unsolicited Authentication statement to OpenIG
+   </p></li><li class="listitem"><p>SP initiated SSO where OpenIG calls the Federation Service to
+    initiate Federated SSO with the Identity provider
+   </p></li></ol></div><p>In either case, the job of the Federation Service is to validate the
+ user and pass the required attributes to OpenIG to log the user into
+ target applications.</p><p>See the <a href="../../gateway-guide/index/chap-federation-tutorial.html" class="link"><em class="citetitle">Tutorial For the
+ Federation Gateway</em></a> for hands on experience with the
+ Federation Gateway.</p><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="federation-installation"></a>9.1.&nbsp;Installation Overview</h2></div></div></div><a class="indexterm" name="d0e1722"></a><div class="itemizedlist"><p>This section is a summary of the steps needed to prepare OpenIG to
+   act as a Federation endpoint for your target application.</p><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>Install the OpenIG Federation .war.</p></li><li class="listitem"><p>Configure OpenIG to log users into the target application.
+    Getting this to work before configuring Federation makes the
+    process much simpler to troubleshoot if anything goes wrong.</p></li><li class="listitem"><p>Add Federation configuration to the OpenIG configuration file.</p></li><li class="listitem"><p>Add the assertion and subject mappings, optional redirect URI and
+    optional logout URI to the Federation configuration.</p></li><li class="listitem"><p>Export the Identity Provider MetaData from the remote Identity
+     Provider or use the meta data from the OpenAM generated fedlet.
+    </p></li><li class="listitem"><p>Import OpenIG metadata to your Identity Provider.</p></li></ul></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="federation-configuration-files"></a>9.2.&nbsp;Configuration File Overview</h2></div></div></div><a class="indexterm" name="d0e1751"></a><p>The Federation service is configured by modifying the OpenIG
+  <code class="filename">config.json</code> and Federation specific XML files located
+  in the home directory of the effective user running the web application
+  container housing OpenIG. The home directory of this user is referred to as
+  <code class="filename">$HOME_DIR</code> in this document. By default, the
+  Federation service looks in <code class="filename">$HOME_DIR/.ForgeRock/OpenIG/</code>
+  for <code class="filename">config.json</code> and
+  <code class="filename">$HOME_DIR/.ForgeRock/SAML/</code> for the Federation XML
+  configuration.</p><div class="variablelist"><p>The following is a description of the files:</p><dl class="variablelist"><dt><span class="term"><code class="filename">$HOME_DIR/.ForgeRock/OpenIG/config.json</code></span></dt><dd><p>This is the core configuration file for OpenIG. You must configure
+     both this file and the XML files specific to the Federation Service.
+     The reason there are two sets of configuration files is the Federation
+     Service is based on the openFed library from the OpenAM open source
+     project. The openFed library and the Federation configuration files are
+     taken directly from the OpenFM release. In order to get the Federation
+     Service configured you must tag swap the XML files. If you are familiar
+     with the workflow in the OpenAM console you can generate a Fedlet and
+     directly copy the configuration files into
+     <code class="filename">$HOME_DIR/.ForgeRock/SAML/</code>.</p></dd><dt><span class="term"><code class="filename">$HOME_DIR/.ForgeRock/SAML/FederationConfig.properties</code></span></dt><dd><p>Advanced features of the openFed library. The defaults suffice in
+     most deployments.</p></dd><dt><span class="term"><code class="filename">$HOME_DIR/.ForgeRock/SAML/gateway.cot</code></span></dt><dd><p>Circle of trust for OpenIG and the Identity Provider.</p></dd><dt><span class="term"><code class="filename">$HOME_DIR/.ForgeRock/SAML/idp.xml</code></span></dt><dd><p>This file is not included with the Federation Service XML. It must
+     be generated by the Identity Provider and copied into the configuration
+     directory.</p></dd><dt><span class="term"><code class="filename">$HOME_DIR/.ForgeRock/SAML/idp-extended.xml</code></span></dt><dd><p>Standard extensions for the Identity Provider.</p></dd><dt><span class="term"><code class="filename">$HOME_DIR/.ForgeRock/SAML/sp.xml</code>, </span><span class="term"><code class="filename">$HOME_DIR/.ForgeRock/SAML/sp-extended.xml</code></span></dt><dd><p>These are the standard metadata and metadata extensions for the
+     OpenIG Federation Service.</p></dd></dl></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="federation-configuring"></a>9.3.&nbsp;Configuring the Federation Service</h2></div></div></div><a class="indexterm" name="d0e1827"></a><p>The simplest way to configure the OpenIG Federation Gateway is to use
+  the OpenAM task wizard to generate a Fedlet and then use the Fedlet
+  configuration files in the Gateway configuration directory. If you use the
+  Fedlet configuration files, simply unpack <code class="filename">Fedlet.war</code>
+  and copy all the files listed above into
+  <code class="filename">$HOME_DIR/.ForgeRock/SAML/</code>. You do not have to modify
+  the files to do basic IDP and SP initiated SSO with OpenIG. Note that the
+  sample Federation Gateway <code class="filename">config.json</code> templates uses
+  <code class="literal">/saml</code> as the URI so your Fedlet endpoint should be
+  specified as <code class="literal"><em class="replaceable"><code>protocol</code></em>://<em class="replaceable"><code>host</code></em>.<em class="replaceable"><code>domain</code></em>:<em class="replaceable"><code>port</code></em>/saml</code>.</p><p>If you do not use the Fedlet wizard, then follow the instructions for
+  the unconfigured Fedlet and then copy the Fedlet configuration files to the
+  <code class="filename">$HOME_DIR/.ForgeRock/SAML/</code> directory. You must also
+  export the metadata from the IDP and copy it to <code class="filename">idp.xml</code>
+  in the same directory.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="federation-config-json"></a>9.4.&nbsp;Config.json Sample</h2></div></div></div><p>The following sample configuration is from the tutorial on federating
+  WordPress. The sample configuration receives a SAML assertion from OpenAM
+  and then logs the user into WordPress using the user name and password from
+  the assertion.</p><p>The following excerpt of the Federation Service JSON is from the OpenIG
+  <code class="filename">config.json</code> file. All fields are mandatory except
+  <code class="literal">logoutURI</code>. The <code class="literal">logoutURI</code> is only
+  necessary if your configuration uses the single logout feature.</p><pre class="brush: plain;">{
+    "name": "FederationServlet",
+    "type": "org.forgerock.openig.saml.FederationServlet",
+    "config": {
+        "assertionMapping": {
+            "userName":"uid",
+            "password":"userPassword" 
+        },
+        "subjectMapping":"subjectName",
+        "sessionIndexMapping":"sessionIndex",
+        "redirectURI":"/login",
+        "logoutURI":"/logout"
+        "assertionConsumerEndpoint":"fedletapplication",
+        "SPinitiatedSSOEndpoint":"SPInitiatedSSO",
+        "singleLogoutEndpoint":"fedletSlo"
+   }
+}</pre><div class="variablelist"><dl class="variablelist"><dt><span class="term">name</span></dt><dd><p>Name of the Federation Service within the OpenIG runtime.
+     This value should not be modified.</p></dd><dt><span class="term">type</span></dt><dd><p>Classname of the Federation Servlet. This value should not be
+     modified.</p></dd><dt><span class="term">asertionMapping</span></dt><dd><p>The <code class="literal">assertionMapping</code> defines how to transform the
+     attributes from the incoming assertion to attribute value pairs in the
+     session. Each entry in the <code class="literal">assertionMapping</code> is of the
+     form <code class="literal"><em class="replaceable"><code>attributeName</code></em>:<em class="replaceable"><code>assertionName</code></em></code>. The
+     <em class="replaceable"><code>attributeName</code></em> represents the name of the
+     attribute set in the session. The <em class="replaceable"><code>assertionName</code></em>
+     is used to fetch the value from the incoming assertion, which becomes the
+     value in the session. The following statements correspond to the sample
+     shown above.</p><p>If the incoming assertion contains the statement:</p><pre class="literallayout">uid = jojo</pre><pre class="literallayout">userPassword = 123456789</pre><p>Then the following values are set in the session:</p><pre class="literallayout">userName = jojo</pre><pre class="literallayout">password = 123456789</pre><p>Notice that you must also modify attributeMap in the
+     <code class="filename">$HOME_DIR/.ForgeRock/SAML/sp-extended.xml</code> to match
+     the assertion mapping configured in the IDP metadata.</p></dd><dt><span class="term">subjectMapping</span></dt><dd><p>The value contained in the assertion subject is set as the value of
+     the attribute <code class="literal">subjectName</code> in the session.</p></dd><dt><span class="term">redirectURI</span></dt><dd><p>The <code class="literal">redirectURI</code> should be set to the page the
+     Form-Filter recognizes as the login page for the target application.
+     This is how OpenIG and the Federation service work together to provide
+     single sign-on. When OpenIG detects the target application's login page,
+     it redirects to the Federation Service. Once the Federation Service
+     validates the SAML exchanges with the IDP and sets the required session
+     attributes, it redirect back to the target application's login page.
+     This allows the Form-Filter to finish the job of logging in the user by
+     retrieving the necessary user data from the session and creating a login
+     form for the application.</p></dd><dt><span class="term">logoutURI</span></dt><dd><p>The <code class="literal">logoutURI</code> should be set to the URI which logs
+     the user out of  the target application. This attribute is only needed if
+     your application uses the single log-out feature of the Identity
+     Provider.</p></dd><dt><span class="term">assertionConsumerEndpoint</span></dt><dd><p>The default value of <code class="literal">fedletapplication</code> is the same
+     as the Fedlet. If you modify this attribute you must change the metadata
+     to match.</p></dd><dt><span class="term">SPinitiatedSSOEndpoint</span></dt><dd><p>The default value is <code class="literal">SPInitiatedSSO</code>. If you
+     modify this attribute you must change the metadata to match.</p></dd><dt><span class="term">singleLogoutEndpoint</span></dt><dd><p>The default value of <code class="literal">fedletSLO</code> is the same as the
+     Fedlet. If you modify this attribute you must change the metadata to
+     match.</p></dd></dl></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="federation-example-settings"></a>9.5.&nbsp;Example Settings</h2></div></div></div><p>Application myportal requires a form with userName and password for
+  login. The userName for myportal is the mail attribute at the user's Identity
+  Provider. The password for myportal is the mailPassword at the Identity
+  Provider. The incoming SAML2 assertion sent by the Identity Provider contains
+  the mail and mailPassword attributes. The Federation Service validates the
+  incoming assertion, sets the userName and password in the HttpSession to the
+  values of mail and mailPassword from the assertion, and redirects the user
+  to <code class="literal">/myportal/login</code>. The LoginRequest Filter then retrieves
+  the login values from the session and creates the form to log the user into
+  myportal.</p><pre class="brush: plain;">{
+    "name": "FederationServlet",
+    "type": "org.forgerock.openig.saml.FederationServlet",
+    "config": {
+            "assertionMapping": {
+                 "userName":"mail",
+                 "password":"mailPassword"
+            }
+            "redirectURI":"/myportal/login",
+            "logoutURI":"/myportal/logout" 
+    }
+}</pre><pre class="brush: plain;">{
+    "name": "LoginRequest",
+    "type": "StaticRequestFilter",
+    "config": {
+        "method": "POST",
+        "uri": "https://10.10.0.5/login",
+        "form": {
+            "userName": [${exchange.session.userName}],
+            "password": [${exchange.session.password}],
+        }   
+    }   
+}</pre></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="federation-idp-metadata"></a>9.6.&nbsp;Identity Provider Metadata</h2></div></div></div><p>The Identity Provider metadata must be in
+  <code class="filename">$HOME_DIR/.ForgeRock/SAML/idp.xml</code> directory. See the 
+  documentation for your Identity Provider for instructions on how to get the
+  metadata.</p><p>To export Identity Provider metadata from OpenAM, run a command such
+  as the following.</p><div class="screen"><pre>$ ssoadm
+ export-entity
+ -u amadmin
+ -f /tmp/pass
+ -y http://www.idp.com:8080/openam
+ -m /tmp/idp.xml</pre></div></div></div><div class="navfooter"><hr><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="chap-password-capture-replay-tutorial.html">Prev</a>&nbsp;</td><td width="20%" align="center">&nbsp;</td><td width="40%" align="right">&nbsp;<a accesskey="n" href="chap-federation-tutorial.html">Next</a></td></tr><tr><td width="40%" align="left" valign="top">Chapter&nbsp;8.&nbsp;Tutorial On OpenAM Password Capture &amp; Replay&nbsp;</td><td width="20%" align="center"><a accesskey="h" href="index.html">Home</a></td><td width="40%" align="right" valign="top">&nbsp;Chapter&nbsp;10.&nbsp;Tutorial For the Federation Gateway</td></tr></table></div>
+</html>

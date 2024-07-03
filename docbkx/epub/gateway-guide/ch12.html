@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 12. Customizing OpenIG</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-customizing"/>Chapter 12. Customizing OpenIG</h1></div></div></div><p>OpenIG includes a complete, stable <a class="link" href="http://openig.forgerock.org/apidocs/index.html" target="_blank">application
+ programming interface</a>, designed to allow you to customize OpenIG
+ as required. Customizing OpenIG can be necessary if you need to perform
+ complex server interactions or intensive data transformations, and stock
+ handlers, filters and <span class="olink">expressions</span> provided
+ by the gateway are too basic to meet the task.</p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="extension-points"/>12.1. Key Extension Points</h1></div></div></div><a id="d0e2356" class="indexterm"/><p>The two primary extension points are the interfaces: <a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/filter/Filter.html" target="_blank">Filter</a> (for processing a request and/or response en
+  route) and <a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/handler/Handler.html" target="_blank">Handler</a> (for generating responses from requests).
+  These interfaces are similar to the Java Enterprise Edition
+  <code class="literal">Filter</code> and <code class="literal">Servlet</code> interfaces, with
+  some differences in the semantics of messages. While you can simply implement
+  these interfaces, there are also included convenience classes: <a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/filter/GenericFilter.html" target="_blank">GenericFilter</a> and <a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/handler/GenericHandler.html" target="_blank">GenericHandler</a> that you can use if you intend to make
+  your extensions configurable through the OpenIG configuration
+  resource.</p><p>OpenIG also allows standard Java Enterprise Edition servlets and
+  servlet filters to be embedded in the gateway, with initialization parameters
+  supplied through through the OpenIG configuration resource.</p></div></div></body></html>

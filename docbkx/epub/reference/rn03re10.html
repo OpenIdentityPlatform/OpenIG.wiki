@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>SequenceHandler</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="refentry"><a id="SequenceHandler"/><div class="titlepage"/><div class="refnamediv"><h2>Name</h2><p>SequenceHandler — process exchange through sequence of handlers</p></div><div class="refsect1"><a id="d0e914"/><h2>Description</h2><a id="d0e917" class="indexterm"/><p>Processes an exchange through a sequence of handlers. This allows
+  multi-request processing such as retrieving a form, extracting form content
+  (for example, nonce) and submitting in a subsequent request. Each
+  <code class="literal">handler</code> in the <code class="literal">bindings</code> is dispatched
+  to in order; the binding <code class="literal">postcondition</code> determines if the
+  sequence should continue.</p></div><div class="refsect1"><a id="d0e933"/><h2>Usage</h2><pre class="programlisting">{
+     "name": string,
+     "type": "SequenceHandler",
+     "config": {
+         "bindings": [
+             {
+                 "handler": string,
+                 "postcondition": expression
+             }
+         ]
+     }
+}</pre></div><div class="refsect1"><a id="d0e939"/><h2>Properties</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="code">"bindings"</code>: <span class="emphasis"><em>array of objects,
+    required</em></span></span></dt><dd><p>A list of bindings of handler and postcondition to determine that
+     sequence continues.</p></dd><dt><span class="term"><code class="code">"handler"</code>: <span class="emphasis"><em>string, required</em></span></span></dt><dd><p>The name of the handler heap object to dispatch to.</p></dd><dt><span class="term"><code class="code">"postcondition"</code>: <span class="emphasis"><em><span class="olink">expression</span>,
+    optional</em></span></span></dt><dd><p>Evaluated to determine if the sequence continues. Default:
+     unconditional.</p></dd></dl></div></div><div class="refsect1"><a id="d0e975"/><h2>Javadoc</h2><p><a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/handler/SequenceHandler.html" target="_blank">org.forgerock.openig.handler.SequenceHandler</a></p></div></div></body></html>

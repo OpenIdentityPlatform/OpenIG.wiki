@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>CryptoHeaderFilter</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="refentry"><a id="CryptoHeaderFilter"/><div class="titlepage"/><div class="refnamediv"><h2>Name</h2><p>CryptoHeaderFilter — encrypt, decrypt headers</p></div><div class="refsect1"><a id="d0e1843"/><h2>Description</h2><a id="d0e1846" class="indexterm"/><p>Encrypts or decrypts headers in a request or response.</p></div><div class="refsect1"><a id="d0e1853"/><h2>Usage</h2><pre class="programlisting">{
+     "name": string,
+     "type": "CryptoHeaderFilter",
+     "config": {
+         "messageType": string,
+         "operation": string,
+         "algorithm": string,
+         "key": string,
+         "keyType": string,
+         "headers": [ string, ... ]
+     }
+}</pre></div><div class="refsect1"><a id="d0e1859"/><h2>Properties</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="code">"messageType"</code>: <span class="emphasis"><em>string,
+    required</em></span></span></dt><dd><p>Indicates the type of message in the exchange to encrypt or decrypt
+     headers, form parameters or cookies. Must be one of:
+     <code class="literal">"REQUEST"</code>, <code class="literal">"RESPONSE"</code>.</p></dd><dt><span class="term"><code class="code">"operation"</code>: <span class="emphasis"><em>string,
+    required</em></span></span></dt><dd><p>Indicates whether to encrypt or decrypt. Must be one of:
+     <code class="literal">"ENCRYPT"</code>, <code class="literal">"DECRYPT"</code>.</p></dd><dt><span class="term"><code class="code">"algorithm"</code>: <span class="emphasis"><em>string, required</em></span></span></dt><dd><p>Algorithm used for encryption and decryption. Defaults to
+     DES/ECB/NoPadding.</p></dd><dt><span class="term"><code class="code">"key"</code>: <span class="emphasis"><em>string, required</em></span></span></dt><dd><p>Base64 encoded key value.</p></dd><dt><span class="term"><code class="code">"headers"</code>: <span class="emphasis"><em>array of strings,
+    optional</em></span></span></dt><dd><p>The names of header fields to encrypt or decrypt.</p></dd></dl></div></div><div class="refsect1"><a id="d0e1925"/><h2>Example</h2><pre class="programlisting">{
+     "name": "DecryptReplayPasswordFilter",
+     "type": "CryptoHeaderFilter",
+     "config": {
+         "messageType": "REQUEST",
+         "operation": "DECRYPT",
+         "algorithm": "DES/ECB/NoPadding",
+         "keyType": "DES",
+         "key": "oqdP3DJdE1Q=",
+         "headers": [ "replaypassword" ]
+}</pre></div><div class="refsect1"><a id="d0e1931"/><h2>Javadoc</h2><p><a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/filter/CryptoHeaderFilter.html" target="_blank">org.forgerock.openig.filter.CryptoHeaderFilter</a></p></div></div></body></html>

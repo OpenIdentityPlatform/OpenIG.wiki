@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 7. Tutorial With WordPress</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-gateway-tutorial"/>Chapter 7. Tutorial With WordPress</h1></div></div></div><a id="d0e1159" class="indexterm"/><div class="itemizedlist"><p>This tutorial gives you hands on experience with the basic features of
+  OpenIG. You install the Gateway in your network and point it to an
+  installation of the WordPress Portal hosted at <a class="link" href="http://demo.forgerock.com:8080/wordpress" target="_blank">http://demo.forgerock.com:8080/wordpress</a>. The tutorial progresses
+  through the following steps and explains what is happening by walking you
+  through OpenIG configuration.</p><ul class="itemizedlist"><li class="listitem"><p>Pure reverse proxy mode to the Portal</p></li><li class="listitem"><p>Login with hard coded credentials</p></li><li class="listitem"><p>Login with credentials from a flat file</p></li><li class="listitem"><p>Login with credentials from MySQL</p></li></ul></div><p>Before you begin the tutorial, read the chapter on <span class="olink"><em class="citetitle">How OpenIG
+ Works</em></span>.</p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="d0e1188"/>7.1. Detailed Flow</h1></div></div></div><p>The figure and the steps below detail the flow between the browser,
+  OpenIG and the portal for a basic login sequence to the portal. The
+  key concept to understand is all requests to the application are routed
+  through OpenIG by modifying the DNS entry for the target application.
+  OpenIG can then be configured to intercept specific pages, such as
+  login pages, and create requests to log the user in.</p><div class="mediaobject" style="text-align: center"><a id="figure-gateway-tutorial"/><img src="images/gateway-tutorial.png" style="text-align: middle" height="360" alt="Detailed Flow"/></div><div class="orderedlist"><ol class="orderedlist"><li class="listitem"><p>User browses to the Portal, browser host makes a DNS request to get
+    the IP address for <code class="literal">demo.forgerock.com</code>, DNS returns the
+    IP address of OpenIG.</p></li><li class="listitem"><p>Browser sends the request to OpenIG.</p></li><li class="listitem"><p>OpenIG inspects the request, finds no login page match.</p></li><li class="listitem"><p>OpenIG forwards the original request to the Portal.</p></li><li class="listitem"><p>Portal finds no local application session and redirects to the Portal
+    login page.</p></li><li class="listitem"><p>OpenIG intercepts the redirect, inspects the request, finds a login
+    page match.</p></li><li class="listitem"><p>OpenIG creates the login form.</p></li><li class="listitem"><p>OpenIG POSTs the login form to the Portal.</p></li><li class="listitem"><p>Portal validates the login and redirects to the Portal end user
+    page.</p></li><li class="listitem"><p>OpenIG receives the final redirect and passes it back to the
+    Browser.</p></li></ol></div></div></div></body></html>

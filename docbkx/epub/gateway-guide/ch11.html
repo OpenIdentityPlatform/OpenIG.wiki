@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 11. Configuration Templates</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-gateway-templates"/>Chapter 11. Configuration Templates</h1></div></div></div><p>This chapter contains templates of common configurations. Start with one
+ of our templates and then modify to suit your deployment. Read the summary of
+ each template to find the right match for your application. If you are not
+ sure about the characteristics of your application, start with the basic
+ Application Capture template. This template allows you to setup basic proxying
+ and capture the traffic of the login sequence in a flat file, which then
+ allows you to analyze the application and subsequently choose the right
+ template or add your own configuration.</p><div class="note" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Note</h3><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p>All templates have the <span class="olink">CaptureFilter</span>
+    enabled by default. Remove the capture filter from the outgoing chain
+    before running the gateway in production. Capturing is typically used only
+    for initial development or debugging and may rapidly fill up your available
+    disk space if left enabled.</p></li><li class="listitem"><p>Substitute the <code class="literal">TARGETIP</code> tag with the IP address of
+    your application.</p></li><li class="listitem"><p>Modify the <code class="literal">LoginRequest</code> filter to match the form
+    required for login by your target application.</p></li></ul></div></div><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="template-proxy-capture"/>11.1. Proxy &amp; Capture</h1></div></div></div><a id="d0e2166" class="indexterm"/><p>Proxies all requests and captures them in a flat file. Use this
+  template if you need to analyze the traffic for your application. Simply
+  change the <code class="literal">baseURI</code> to be that of the target application,
+  restart OpenIG, and login to the application. The entire sequence is logged
+  to the flat file.</p><pre class="programlisting">{
+    "heap": {
+        "objects": [
+            {
+                "name": "HandlerServlet",
+                "comment": "Transforms Servlet request to handler request.",
+                "type": "HandlerServlet",
+                "config": {
+                    "handler": "DispatchHandler"
+                }
+            },
+            {
+                "name": "DispatchHandler",
+                "type": "DispatchHandler",
+                "config": {
+                    "bindings": [
+                        {
+                            "condition": "${exchange.request.uri.scheme == 'http'}",
+                            "handler": "OutgoingChain",
+                            "baseURI": "http://TARGETIP"
+                        },
+                        {
+                            "condition": "${exchange.request.uri.path == '/login'}",
+                            "handler": "LoginChain",
+                            "baseURI": "https://TARGETIP"
+                        },
+                        {
+                            "handler": "OutgoingChain",
+                            "baseURI": "https://TARGETIP"
+                        }
+                    ]
+                }
+            },
+            {
+                "name": "LoginChain",
+                "type": "Chain",
+                "config": {
+                    "filters": [],
+                    "handler": "OutgoingChain"
+                }
+            },
+            {
+                "name": "OutgoingChain",
+                "type": "Chain",
+                "config": {
+                    "filters": [
+                        "CaptureFilter"
+                    ],
+                    "handler": "ClientHandler"
+                }
+            },
+            {
+                "name": "CaptureFilter",
+                "type": "CaptureFilter",
+                "config": {
+                    "captureEntity": false,
+                    "file": "/tmp/gateway.log"
+                }
+            },
+            {
+                "name": "ClientHandler",
+                "comment": "Sends all requests to remote servers.",
+                "type": "ClientHandler",
+                "config": {}
+            }
+        ]
+    },
+    "servletObject": "HandlerServlet"
+}</pre></div></div></body></html>

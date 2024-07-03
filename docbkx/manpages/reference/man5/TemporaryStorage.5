@@ -1,0 +1,150 @@
+'\" t
+.\"     Title: TemporaryStorage
+.\"    Author: Paul Bryan
+.\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
+.\"      Date: Last updated: 
+.\"    Manual: Miscellaneous Heap Objects
+.\"    Source: [FIXME: source]
+.\"  Language: English
+.\"
+.TH "TEMPORARYSTORAGE" "5" "Last updated:" "[FIXME: source]" "Miscellaneous Heap Objects"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+TemporaryStorage \- cache streamed content
+.SH "DESCRIPTION"
+.PP
+Allocates temporary buffers for caching streamed content during request processing\&. Initially uses memory; when the memory limit is exceeded, switches to a temporary file\&.
+.SH "USAGE"
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+{
+     "name": string,
+     "type": "TemporaryStorage",
+     "config": {
+         "initialLength": number,
+         "memoryLimit": number,
+         "fileLimit": number,
+         "directory": string
+     }
+}
+.fi
+.if n \{\
+.RE
+.\}
+.SH "PROPERTIES"
+.PP
+"initialLength": \fInumber, optional\fR
+.RS 4
+The initial length of memory buffer byte array\&. Default: 8192 (8 KiB)\&.
+.RE
+.PP
+"memoryLimit": \fInumber, optional\fR
+.RS 4
+The length limit of the memory buffer\&. Exceeding this limit results in promotion from memory to file\&. Default: 65536 (64 KiB)\&.
+.RE
+.PP
+"fileLimit": \fInumber, optional\fR
+.RS 4
+The length limit of the file buffer\&. Exceeding this limit results in a thrown exception\&. Default: 1048576 (1 MiB)\&.
+.RE
+.PP
+"directory": \fIstring, optional\fR
+.RS 4
+The directory where temporary files are created\&. If omitted, then the system\-dependent default temporary directory is used (typically
+"/tmp"
+on Unix systems)\&. Default: use system\-dependent default\&.
+.RE
+.SH "JAVADOC"
+.PP
+\m[blue]\fBorg\&.forgerock\&.openig\&.io\&.TemporaryStorage\fR\m[]\&\s-2\u[1]\d\s+2
+.SH "COPYRIGHT"
+.br
+Copyright \(co 2011-2012 ForgeRock AS
+.br
+.sp
+.RS 4
+[IMAGE]
+.PP
+This work is licensed under the
+\m[blue]\fBCreative Commons Attribution-NonCommercial-NoDerivs 3.0 Unported License\fR\m[].
+.RE
+.PP
+To view a copy of this license, visit
+\m[blue]\fB\%http://creativecommons.org/licenses/by-nc-nd/3.0/\fR\m[]
+or send a letter to Creative Commons, 444 Castro Street, Suite 900, Mountain View, California, 94041, USA.
+.PP
+ForgeRock(TM)
+is the trademark of ForgeRock Inc. or its subsidiaries in the U.S. and in other countries. Trademarks are the property of their respective owners.
+.PP
+UNLESS OTHERWISE MUTUALLY AGREED BY THE PARTIES IN WRITING, LICENSOR OFFERS THE WORK AS-IS AND MAKES NO REPRESENTATIONS OR WARRANTIES OF ANY KIND CONCERNING THE WORK, EXPRESS, IMPLIED, STATUTORY OR OTHERWISE, INCLUDING, WITHOUT LIMITATION, WARRANTIES OF TITLE, MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, NONINFRINGEMENT, OR THE ABSENCE OF LATENT OR OTHER DEFECTS, ACCURACY, OR THE PRESENCE OF ABSENCE OF ERRORS, WHETHER OR NOT DISCOVERABLE. SOME JURISDICTIONS DO NOT ALLOW THE EXCLUSION OF IMPLIED WARRANTIES, SO SUCH EXCLUSION MAY NOT APPLY TO YOU.
+.PP
+EXCEPT TO THE EXTENT REQUIRED BY APPLICABLE LAW, IN NO EVENT WILL LICENSOR BE LIABLE TO YOU ON ANY LEGAL THEORY FOR ANY SPECIAL, INCIDENTAL, CONSEQUENTIAL, PUNITIVE OR EXEMPLARY DAMAGES ARISING OUT OF THIS LICENSE OR THE USE OF THE WORK, EVEN IF LICENSOR HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+.PP
+DejaVu Fonts
+.PP
+Bitstream Vera Fonts Copyright
+.PP
+Copyright (c) 2003 by Bitstream, Inc. All Rights Reserved. Bitstream Vera is a trademark of Bitstream, Inc.
+.PP
+Permission is hereby granted, free of charge, to any person obtaining a copy of the fonts accompanying this license ("Fonts") and associated documentation files (the "Font Software"), to reproduce and distribute the Font Software, including without limitation the rights to use, copy, merge, publish, distribute, and/or sell copies of the Font Software, and to permit persons to whom the Font Software is furnished to do so, subject to the following conditions:
+.PP
+The above copyright and trademark notices and this permission notice shall be included in all copies of one or more of the Font Software typefaces.
+.PP
+The Font Software may be modified, altered, or added to, and in particular the designs of glyphs or characters in the Fonts may be modified and additional glyphs or characters may be added to the Fonts, only if the fonts are renamed to names not containing either the words "Bitstream" or the word "Vera".
+.PP
+This License becomes null and void to the extent applicable to Fonts or Font Software that has been modified and is distributed under the "Bitstream Vera" names.
+.PP
+The Font Software may be sold as part of a larger software package but no copy of one or more of the Font Software typefaces may be sold by itself.
+.PP
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL BITSTREAM OR THE GNOME FOUNDATION BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.
+.PP
+Except as contained in this notice, the names of Gnome, the Gnome Foundation, and Bitstream Inc., shall not be used in advertising or otherwise to promote the sale, use or other dealings in this Font Software without prior written authorization from the Gnome Foundation or Bitstream Inc., respectively. For further information, contact: fonts at gnome dot org.
+.PP
+Arev Fonts Copyright
+.PP
+Copyright (c) 2006 by Tavmjong Bah. All Rights Reserved.
+.PP
+Permission is hereby granted, free of charge, to any person obtaining a copy of the fonts accompanying this license ("Fonts") and associated documentation files (the "Font Software"), to reproduce and distribute the modifications to the Bitstream Vera Font Software, including without limitation the rights to use, copy, merge, publish, distribute, and/or sell copies of the Font Software, and to permit persons to whom the Font Software is furnished to do so, subject to the following conditions:
+.PP
+The above copyright and trademark notices and this permission notice shall be included in all copies of one or more of the Font Software typefaces.
+.PP
+The Font Software may be modified, altered, or added to, and in particular the designs of glyphs or characters in the Fonts may be modified and additional glyphs or characters may be added to the Fonts, only if the fonts are renamed to names not containing either the words "Tavmjong Bah" or the word "Arev".
+.PP
+This License becomes null and void to the extent applicable to Fonts or Font Software that has been modified and is distributed under the "Tavmjong Bah Arev" names.
+.PP
+The Font Software may be sold as part of a larger software package but no copy of one or more of the Font Software typefaces may be sold by itself.
+.PP
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL TAVMJONG BAH BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.
+.PP
+Except as contained in this notice, the name of Tavmjong Bah shall not be used in advertising or otherwise to promote the sale, use or other dealings in this Font Software without prior written authorization from Tavmjong Bah. For further information, contact: tavmjong @ free . fr.
+.PP
+Admonition graphics by Yannick Lung. Free for commerical use. Available at
+\m[blue]\fBFreecns Cumulus\fR\m[].
+.sp
+.SH "NOTES"
+.IP " 1." 4
+org.forgerock.openig.io.TemporaryStorage
+.RS 4
+\%http://openig.forgerock.org/apidocs/org/forgerock/openig/io/TemporaryStorage.html
+.RE

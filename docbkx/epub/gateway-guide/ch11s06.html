@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>11.6. HTTP &amp; HTTPS Application</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="template-http-and-https"/>11.6. HTTP &amp; HTTPS Application</h1></div></div></div><a id="d0e2275" class="indexterm"/><p>Proxies traffic to an application listening on ports 80 and 443. The
+  assumption is the application uses HTTPS for authentication and HTTP for the
+  general application features. Assuming the login will all take place on
+  port 443, you will need to add the login filters and handlers to the
+  <code class="literal">LoginChain</code>. To get started quickly, modify the
+  <code class="literal">baseURI</code> to be the <code class="literal">IPAddress</code> of your
+  target application. This should allow you to proxy all traffic to the
+  application. Then add the logic for the <code class="literal">LoginChain</code> using
+  the flow from one of the login templates.</p><pre class="programlisting">{
+  "heap": {
+    "objects": [
+    {
+        "name": "HandlerServlet",
+        "comment": "Entry point that transforms Servlet request to handler request.",
+        "type": "HandlerServlet",
+        "config": {
+            "handler": "DispatchHandler",
+        }
+    },
+    {       
+        "name": "DispatchHandler",
+        "type": "DispatchHandler",
+        "config": {
+            "bindings": [   
+                {                       
+                    "condition": "${exchange.request.uri.scheme == 'http'}",
+                    "handler": "OutgoingChain",
+                    "baseURI":"http://TARGETIP"
+                },  
+                {                       
+                    "condition": "${exchange.request.uri.path == '/login'}",
+                    "handler": "LoginChain",
+                    "baseURI":"https://TARGETIP"
+                }, 
+                {                       
+                    "handler": "OutgoingChain",
+                    "baseURI":"https://TARGETIP"
+                }, 
+            ]   
+        }   
+    },
+    {
+        "name": "LoginChain",
+        "type": "Chain",
+        "config": {
+            "filters": [],
+            "handler": "OutgoingChain" 
+        }   
+    },
+    {
+        "name": "OutgoingChain",
+        "type": "Chain",
+        "config": {
+            "filters": ["CaptureFilter"],
+            "handler": "ClientHandler" 
+        }   
+    },
+    {   
+        "name": "CaptureFilter",
+        "type": "CaptureFilter",
+        "config": {
+            "captureEntity": false,
+            "file": "/tmp/gateway.log",
+        }       
+    },
+    {
+        "name": "ClientHandler",
+        "comment": "Responsible for sending all requests to remote servers.",
+        "type": "ClientHandler",
+        "config": {
+            }
+        }
+    ]
+  },
+  "servletObject": "HandlerServlet",
+}
+</pre></div></body></html>

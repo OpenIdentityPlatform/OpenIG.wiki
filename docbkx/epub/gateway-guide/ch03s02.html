@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>3.2. Installation Steps</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="d0e436"/>3.2. Installation Steps</h1></div></div></div><div class="procedure"><ol class="procedure"><li class="step"><p><a class="link" href="http://www.forgerock.org/openig.html" target="_blank">Download</a> and if necessary unpack the gateway
+    .war file.</p></li><li class="step"><p>Download and unzip the <a class="link" href="http://openig.forgerock.org/forgerock-sample-configs.zip" target="_blank">OpenIG
+    sample configuration files</a>.</p></li><li class="step"><p>Download and unzip <a class="link" href="http://dist.codehaus.org/jetty/jetty-hightide-7.1.6/jetty-hightide-7.1.6.v20100715.zip" target="_blank">Jetty 7.1.6 Hightide</a>.</p></li><li class="step"><p>Copy the OpenIG .war file as <code class="filename">root.war</code> to the
+    <code class="filename">webapps/</code> directory in Jetty.</p><p>When copied to this location along with the
+    <code class="filename">root.xml</code> file below, Jetty automatically deploys OpenIG
+    on startup.</p><pre class="screen">$ cp $HOME/gateway-*.war $HOME/jetty-hightide-7.1.6/webapps/root.war</pre></li><li class="step"><p>Copy the <code class="filename">WordPressLogin.json</code> gateway
+    configuration file to
+    <code class="filename">$HOME/.ForgeRock/OpenIG/config.json</code>. By default,
+    OpenIG looks for <code class="filename">config.json</code> in the
+    <code class="filename">$HOME/.ForgeRock/OpenIG/</code> directory.</p><pre class="screen">$ cp $HOME/forgerock-sample-configs/WordPressLogin.json
+ $HOME/.ForgeRock/OpenIG/config.json</pre></li><li class="step"><p>Create
+    <code class="filename">$HOME/jetty-hightide-7.1.6/contexts/root.xml</code> with the
+    following content. This tells Jetty to deploy OpenIG in the root
+    context:</p><pre class="programlisting">&lt;?xml version="1.0" encoding="ISO-8859-1"?&gt;
+&lt;!DOCTYPE Configure PUBLIC "-//Jetty//Configure//EN"
+  "http://www.eclipse.org/jetty/configure.dtd"&gt;
+&lt;Configure class="org.eclipse.jetty.webapp.WebAppContext"&gt;
+    &lt;Set name="contextPath"&gt;/&lt;/Set&gt;
+    &lt;Set name="war"&gt;&lt;SystemProperty name="jetty.home"
+      default="."/&gt;/webapps/root.war&lt;/Set&gt;
+    &lt;Set name="extractWAR"&gt;true&lt;/Set&gt;
+    &lt;Set name="copyWebDir"&gt;false&lt;/Set&gt;
+    &lt;Set name="defaultsDescriptor"&gt;&lt;SystemProperty name="jetty.home"
+      default="."/&gt;/etc/webdefault.xml&lt;/Set&gt;
+&lt;/Configure&gt;</pre></li><li class="step"><p>If you are managing multiple
+    applications in one domain you must turn on domain cookies in Jetty. This
+    can be done by adding the following property to
+    <code class="filename">$JETTY_HOME/contexts/root.xml</code> or to
+    <code class="filename">$JETTY_HOME/etc/jetty.xml</code>. Note that any changes to
+    <code class="filename">jetty.xml</code> impact all web applications running in the
+    container.</p><pre class="programlisting">&lt;Get name="sessionHandler"&gt;
+    &lt;Get name="sessionManager"&gt;
+        &lt;Set name="sessionDomain"&gt;.forgerock.com&lt;Set&gt;
+    &lt;Get&gt;
+&lt;Get&gt;</pre></li><li class="step"><p>Start Jetty in the background:</p><pre class="screen">$ $HOME/jetty-hightide-7.1.6/bin/jetty.sh start</pre><p>Or start Jetty in the foreground:</p><pre class="screen">$ java -jar $HOME/jetty-hightide-7.1.6/start.jar</pre></li></ol></div></div></body></html>

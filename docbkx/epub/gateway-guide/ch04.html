@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 4. Installing OpenIG</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-install"/>Chapter 4. Installing OpenIG</h1></div></div></div><a id="d0e588" class="indexterm"/><div class="itemizedlist"><p>Before you install OpenIG, make sure you have the right version of Java,
+  and install and configure the web container.</p><ul class="itemizedlist"><li class="listitem"><p>Make sure you have the correct Java environment installed.</p><pre class="screen">$ java -version
+java version "1.6.0_24"
+Java(TM) SE Runtime Environment (build 1.6.0_24-b07-334-9M3326)
+Java HotSpot(TM) 64-Bit Server VM (build 19.1-b02-334, mixed mode)</pre></li><li class="listitem"><p>Refer to the chapter on <span class="olink"><em class="citetitle">Configuring
+   Deployment Containers</em></span> to ensure you have properly
+   installed and configured your web application container and are running a
+   supported version of Java.</p></li></ul></div><p>For the remainder of this chapter <code class="literal">$HOME</code> refers to
+ the home directory of the user running the web container where you install
+ OpenIG.</p><div class="procedure"><a id="download-install-configure"/><p class="title"><strong>Procedure 4.1. Download, Install, &amp; Configure</strong></p><ol class="procedure"><li class="step"><p><a class="link" href="http://www.forgerock.org/openig.html" target="_blank">Download</a> and if necessary unpack the gateway
+   .war file.</p></li><li class="step"><p>Deploy the .war to the root context of the web application
+   container.</p></li><li class="step"><p>Copy the <span class="olink">proxy and capture</span>
+   template. You can jump straight to a configuration template that best
+   matches your application, but it is highly recommended you start with the
+   basic proxy template.</p></li><li class="step"><p>Copy the template to
+   <code class="filename">$HOME/.ForgeRock/OpenIG/config.json</code>. Replace the
+   <code class="literal">TARGETIP</code> tag in <code class="filename">config.json</code> with
+   the IP address and port number of your target application.</p></li><li class="step"><p>Modify DNS or host file settings so the name of your target
+   application resolves to the IP address of OpenIG. Be sure to restart your
+   browser after making this change.</p></li><li class="step"><p>Start the web container where OpenIG is deployed and browse to the
+   target application. OpenIG should now proxy all traffic to the
+   application.</p></li><li class="step"><p>To ensure the browser is going through OpenIG, stop the OpenIG web
+   container, and verify you cannot reach the application. You can also look
+   in the OpenIG capture log to verify the traffic is going through OpenIG.
+   The location for this log is set in <code class="filename">config.json</code>, by
+   default <code class="filename">/tmp/gateway.log</code>.
+   </p></li></ol></div></div></body></html>

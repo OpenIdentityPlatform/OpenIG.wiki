@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chain</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="refentry"><a id="Chain"/><div class="titlepage"/><div class="refnamediv"><h2>Name</h2><p>Chain — dispatch exchange to ordered list of filters</p></div><div class="refsect1"><a id="d0e704"/><h2>Description</h2><a id="d0e707" class="indexterm"/><p>A chain is responsible for dispatching an exchange to an ordered list
+  of filters, and finally a handler.</p></div><div class="refsect1"><a id="d0e714"/><h2>Usage</h2><pre class="programlisting">{
+     "name": string,
+     "type": "Chain",
+     "config": {
+         "filters": [ string, ... ],
+         "handler": string
+     }
+}
+</pre></div><div class="refsect1"><a id="d0e720"/><h2>Properties</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="code">"filters"</code>: <span class="emphasis"><em>array of strings, required</em></span></span></dt><dd><p>The names of the filter heap objects to dispatch the exchange to,
+     in order.</p></dd><dt><span class="term"><code class="code">"handler"</code>: <span class="emphasis"><em>string, required</em></span></span></dt><dd><p>The name of the handler object to dispatch to once the exchange has
+     traversed all of the specified filters.</p></dd></dl></div></div><div class="refsect1"><a id="d0e744"/><h2>Example</h2><pre class="programlisting">{
+     "name": "LoginChain",
+     "type": "Chain",
+     "config": {
+         "filters": [ "LoginFilter" ],
+         "handler": "ClientHandler" 
+     }   
+}</pre></div><div class="refsect1"><a id="d0e750"/><h2>Javadoc</h2><p><a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/filter/Chain.html" target="_blank">org.forgerock.openig.filter.Chain</a></p></div></div></body></html>

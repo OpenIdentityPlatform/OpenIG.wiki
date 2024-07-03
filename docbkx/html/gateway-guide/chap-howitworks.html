@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html><head>
+
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <title>Chapter&nbsp;2.&nbsp;How OpenIG Works</title><link rel="stylesheet" type="text/css" href="coredoc.css"><link rel="stylesheet" type="text/css" href="css/coredoc.css"><link rel="stylesheet" type="text/css" href="sh/css/shCore.css"><link rel="stylesheet" type="text/css" href="sh/css/shCoreEclipse.css"><link rel="stylesheet" type="text/css" href="sh/css/shThemeEclipse.css"><script src="http://code.jquery.com/jquery-1.11.0.min.js" type="text/javascript"></script><script src="uses-jquery.js" type="text/javascript"></script><script src="sh/js/shCore.js" type="text/javascript"></script><script src="sh/js/shBrushAci.js" type="text/javascript"></script><script src="sh/js/shBrushBash.js" type="text/javascript"></script><script src="sh/js/shBrushCsv.js" type="text/javascript"></script><script src="sh/js/shBrushHttp.js" type="text/javascript"></script><script src="sh/js/shBrushJava.js" type="text/javascript"></script><script src="sh/js/shBrushJScript.js" type="text/javascript"></script><script src="sh/js/shBrushLDIF.js" type="text/javascript"></script><script src="sh/js/shBrushPlain.js" type="text/javascript"></script><script src="sh/js/shBrushProperties.js" type="text/javascript"></script><script src="sh/js/shBrushXml.js" type="text/javascript"></script><script src="sh/js/shAll.js" type="text/javascript"></script><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"><link rel="home" href="index.html" title="Guide to OpenIG"><link rel="up" href="index.html" title="Guide to OpenIG"><link rel="prev" href="chap-overview.html" title="Chapter&nbsp;1.&nbsp;Solutions Overview"><link rel="next" href="chap-quickstart.html" title="Chapter&nbsp;3.&nbsp;Getting Started"><link rel="copyright" href="legalnotice.html" title="Legal Notice"><link rel="shortcut icon" href="https://assets-cdn.github.com/favicon.ico">
+</head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="3" align="center">Chapter&nbsp;2.&nbsp;How OpenIG Works</th></tr><tr><td width="20%" align="left"><a accesskey="p" href="chap-overview.html">Prev</a>&nbsp;</td><th width="60%" align="center">&nbsp;</th><td width="20%" align="right">&nbsp;<a accesskey="n" href="chap-quickstart.html">Next</a></td></tr></table><hr></div><div lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a name="chap-howitworks"></a>Chapter&nbsp;2.&nbsp;How OpenIG Works</h1></div></div></div><div class="toc"><div class="toc-title">Table of Contents</div><dl class="toc"><dt><span class="section"><a href="chap-howitworks.html#how-it-works-short">2.1. How It Works In A Nutshell</a></span></dt><dt><span class="section"><a href="chap-howitworks.html#how-it-works-detail">2.2. How It Works In Detail</a></span></dt></dl></div><a class="indexterm" name="d0e261"></a><p>This chapter provides a detailed look at OpenIG's components and how
+ they work together.</p><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="how-it-works-short"></a>2.1.&nbsp;How It Works In A Nutshell</h2></div></div></div><p>The underlying core of ForgeRock Open Identity Gateway is based on a
+  <a class="link" href="http://en.wikipedia.org/wiki/Reverse_proxy" target="_blank">reverse proxy architecture</a>. All HTTP traffic to each protected
+  application is routed through OpenIG, enabling close inspection,
+  transformation and filtering of each request.  By inspecting the traffic,
+  OpenIG is able to intercept requests that would normally require the user to
+  authenticate, obtain the user's login credentials, and send the necessary
+  HTTP request to the target application, thereby logging in the user without
+  modifying or installing anything on the application.  In its simplest form
+  and basic configuration, OpenIG is a Java-based reverse proxy which runs as
+  a web application.  Enable the Form-Filter replay module and OpenIG
+  automatically log users in when a timeout or authentication page is detected.
+  Additionally, enable the SAML2 service and OpenIG becomes a SAML2
+  endpoint. In this mode of operation, OpenIG receives
+  and verifies the SAML2 request and then logs the user directly
+  into the target application.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="how-it-works-detail"></a>2.2.&nbsp;How It Works In Detail</h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="section"><a href="chap-howitworks.html#d0e279">2.2.1. OpenIG Core (Reverse Proxy)</a></span></dt><dt><span class="section"><a href="chap-howitworks.html#d0e284">2.2.2. Exchange</a></span></dt><dt><span class="section"><a href="chap-howitworks.html#d0e292">2.2.3. Dispatcher</a></span></dt><dt><span class="section"><a href="chap-howitworks.html#d0e297">2.2.4. Chain</a></span></dt><dt><span class="section"><a href="chap-howitworks.html#d0e308">2.2.5. Handlers</a></span></dt><dt><span class="section"><a href="chap-howitworks.html#d0e329">2.2.6. Filters</a></span></dt><dt><span class="section"><a href="chap-howitworks.html#d0e393">2.2.7. Configuration</a></span></dt><dt><span class="section"><a href="chap-howitworks.html#d0e398">2.2.8. Heaplets</a></span></dt><dt><span class="section"><a href="chap-howitworks.html#d0e403">2.2.9. Services</a></span></dt><dt><span class="section"><a href="chap-howitworks.html#d0e408">2.2.10. Federation Service (Federation Gateway)</a></span></dt></dl></div><p>The following modules make up OpenIG.</p><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="d0e279"></a>2.2.1.&nbsp;OpenIG Core (Reverse Proxy)</h3></div></div></div><p>OpenIG core is a standard Java EE servlet implementation of a reverse
+   proxy. The main function of OpenIG core is to act as a reverse proxy to the
+   target application. When deployed in its base configuration, OpenIG can be
+   used as a pure reverse proxy. The power of the OpenIG core comes in its
+   ability to search, transform, and process HTTP traffic to and from the
+   target application. This enables OpenIG to recognize login pages, submit
+   login forms, transform or filter content, and even function as a Federation
+   endpoint for the application.  All these features are possible without
+   making any changes to the application's deployment container or the
+   application itself.</p></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="d0e284"></a>2.2.2.&nbsp;Exchange</h3></div></div></div><p>The <a href="../../reference/index/Exchange.html" class="link">Exchange</a> is a
+   wrapper around the HTTP request and response objects that pass through
+   OpenIG. Every request or response being processed in OpenIG can be accessed
+   or modified through the Exchange object.  In addition, arbitrary data can
+   be set in the Exchange to facilitate the passing of data and state between
+   filters and handlers.</p></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="d0e292"></a>2.2.3.&nbsp;Dispatcher</h3></div></div></div><p>The Dispatcher may be thought of as the internal router of OpenIG.
+   Every request that comes into OpenIG is analyzed and forwarded on to the
+   configured processing chain of filters and handlers. A request may be
+   forwarded based on the target host, URL, URL parameters, headers, cookies,
+   or any other component of the request.</p></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="d0e297"></a>2.2.4.&nbsp;Chain</h3></div></div></div><p>A <a href="../../reference/index/Chain.html" class="link">Chain</a> is a
+   combination of one or more Filters and a handler that process an incoming
+   request from the Dispatcher. For example, the Dispatcher can process an
+   incoming request with a URL parameter of <code class="literal">action=login</code>
+   and forward the request to the Login Chain. The Login Chain executes a list
+   of Filters and then calls a Handler. The Handler sends the request on to
+   the target application or to another Chain for further processing.</p></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="d0e308"></a>2.2.5.&nbsp;Handlers</h3></div></div></div><p>The final processing of every Chain ends in a call to a Handler. A
+   Handler can simply call another Chain or it can send the request on to the
+   target application. The following Handlers are shipped with OpenIG:</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p><a href="../../reference/index/ClientHandler.html" class="link">ClientHandler</a>:
+     Sends the final request to the target application.</p></li><li class="listitem"><p><a href="../../reference/index/StaticResponseHandler.html" class="link">StaticResponseHandler</a>: Used to send a response, such as a
+     redirect, to a client during request processing.</p></li><li class="listitem"><p><a href="../../reference/index/StaticResponseHandler.html" class="link">SequenceHandler</a>:
+     Links together multiple handlers or chains during request
+     processing.</p></li></ul></div></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="d0e329"></a>2.2.6.&nbsp;Filters</h3></div></div></div><p>Filters are responsible for processing HTTP requests in OpenIG.
+   Filters can be chained together to act on the input stream coming from the
+   browser, or the  output stream returned back from the target application.
+   A filter can do something as simple as logging the input and output stream
+   or something more complex, such as processing login pages, fetching user
+   attributes, or transforming content. There are multiple Filters shipped with
+   OpenIG that can be combined in chains to provide very extensible request and
+   response processing features. Custom filters can also be written using the
+   Java SPIs. The following is a list of Filters shipped with OpenIG:</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p><a href="../../reference/index/CookieFilter.html" class="link">CookieFilter</a>:
+     The default behavior of OpenIG is to accept and forward all cookies.
+     Since this is not always the desirable behavior, the CookieFilter, when
+     configured, allows you to suppress, manage, and relay cookies.</p></li><li class="listitem"><p><a href="../../reference/index/CaptureFilter.html" class="link">CaptureFilter</a>:
+     Captures the HTTP requests being processed by OpenIG. Capture can be used
+     for audit purposes and may also be very useful when analyzing an
+     application or troubleshooting a misbehaving OpenIG. Logs are written to
+     a flat file on the OpenIG host.</p></li><li class="listitem"><p><a href="../../reference/index/HeaderFilter.html" class="link">HeaderFilter</a>:
+     The default behavior of OpenIG is to accept and forward all headers.
+     The HeaderFilter can be configured to add additional headers or remove
+     headers on both the HTTP request and the response. It can also be
+     configured to parse and set header values in OpenIG context to allow
+     filters access to the header attributes. This feature is used most
+     commonly when OpenIG is integrated with OpenAM and being fronted by a
+     policy agent.</p></li><li class="listitem"><p><a href="../../reference/index/AssignmentFilter.html" class="link">AssignmentFilter</a>:
+     Sets values in the HTTP request and response.</p></li><li class="listitem"><p><a href="../../reference/index/StaticRequestFilter.html" class="link">StaticRequestFilter</a>: Creates and sends HTTP GET and POST requests.
+     The request can be formed using parameters from previous processing or
+     statically configured values.</p></li><li class="listitem"><p><a href="../../reference/index/EntityExtractFilter.html" class="link">EntityExtractFilter</a>: Searches for specific content with the body
+     of the requests. For example, it can be used to extract hidden form
+     parameters in a login page, which are needed in the login request.</p></li><li class="listitem"><p><a href="../../reference/index/ExceptionFilter.html" class="link">ExceptionFilter</a>:
+     Sends users to configured URLs when errors or exceptions occur during
+     request processing or user interactions.</p></li><li class="listitem"><p><a href="../../reference/index/SwitchFilter.html" class="link">SwitchFilter</a>:
+     Conditionally diverts the exchange to another handler.</p></li><li class="listitem"><p><a href="../../reference/index/HttpBasicAuthFilter.html" class="link">HttpBasicAuthFilter</a>: Performs HTTP basic authentication to the
+     target application per <a class="link" href="http://www.ietf.org/rfc/rfc2617.txt" target="_blank">RFC 2617</a>.</p></li><li class="listitem"><p><a href="../../reference/index/FileAttributesFilter.html" class="link">FileAttributesFilter</a>: Looks up attributes in a flat file with the
+     specified key. The attributes are added to the exchange to be used by
+     subsequent filters or handlers.</p></li><li class="listitem"><p><a href="../../reference/index/SqlAttributesFilter.html" class="link">SqlAttributesFilter</a>: Executes an SQL prepared statement with
+     configured parameters. The result is added to the exchange to be used by
+     subsequent filters or handlers.</p></li></ul></div></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="d0e393"></a>2.2.7.&nbsp;Configuration</h3></div></div></div><p>The configuration of OpenIG was designed to be very modular and
+   self-contained. Each module within OpenIG stores its configuration in JSON
+   representation, which is stored in flat files. The
+   features of OpenIG can be configured by directly manipulating the JSON flat
+   files.</p></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="d0e398"></a>2.2.8.&nbsp;Heaplets</h3></div></div></div><p>Every OpenIG module which has JSON configuration also has a Heaplet
+   associated with it. Each module's Heaplet is responsible for reading the
+   JSON configuration and creating that module's configuration in OpenIG's
+   runtime heap. Each module can then read its configuration from the heap as
+   well as make shared configuration information available to other
+   modules.</p></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="d0e403"></a>2.2.9.&nbsp;Services</h3></div></div></div><p>The Services model was designed to allow the integration of value
+   added features, such as Federation, without requiring them to be tightly
+   bound to the OpenIG implementation. SAML2 is the add on 
+   service shipping with OpenIG today.</p></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="d0e408"></a>2.2.10.&nbsp;Federation Service (Federation Gateway)</h3></div></div></div><p>When the Federation Service is enabled, OpenIG acts as the
+   Service Provider in a Circle of Trust with a SAML2 compliant Identity
+   Provider. The Federation service supports both IDP and SP initiated SAML2
+   profiles. The Federation Gateway may be a Service Provider in the classic
+   Federation use case where the IDP and SP are different companies or domains.
+   The OpenIG SP can also be a standards based alternative to an OpenAM policy
+   agent for internal enterprise applications that want to move away from
+   installing agents with web and web application servers.</p></div></div></div><div class="navfooter"><hr><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="chap-overview.html">Prev</a>&nbsp;</td><td width="20%" align="center">&nbsp;</td><td width="40%" align="right">&nbsp;<a accesskey="n" href="chap-quickstart.html">Next</a></td></tr><tr><td width="40%" align="left" valign="top">Chapter&nbsp;1.&nbsp;Solutions Overview&nbsp;</td><td width="20%" align="center"><a accesskey="h" href="index.html">Home</a></td><td width="40%" align="right" valign="top">&nbsp;Chapter&nbsp;3.&nbsp;Getting Started</td></tr></table></div>
+</html>

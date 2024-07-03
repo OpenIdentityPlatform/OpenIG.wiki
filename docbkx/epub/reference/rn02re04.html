@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>HandlerServlet</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="refentry"><a id="HandlerServlet"/><div class="titlepage"/><div class="refnamediv"><h2>Name</h2><p>HandlerServlet — translate and marshal request to a handler</p></div><div class="refsect1"><a id="d0e538"/><h2>Description</h2><a id="d0e541" class="indexterm"/><p>Services a servlet request by translating it and marshaling to a
+  handler.</p></div><div class="refsect1"><a id="d0e548"/><h2>Usage</h2><pre class="programlisting">{
+     "name": string,
+     "type": "HandlerServlet",
+     "config": {
+         "handler": string,
+         "baseURI": string
+     }
+}</pre></div><div class="refsect1"><a id="d0e554"/><h2>Properties</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="code">"handler"</code>: <span class="emphasis"><em>string, required</em></span></span></dt><dd><p>The name of the handler heap object to dispatch the exchange
+     to.</p></dd><dt><span class="term"><code class="code">"baseURI"</code>: <span class="emphasis"><em>string, optional</em></span></span></dt><dd><p>Overrides request URLs constructed by container, making requests
+     relative to a new base URI. Only scheme, host and port are used in the
+     supplied URI. Default: use container URL.</p></dd></dl></div></div><div class="refsect1"><a id="d0e578"/><h2>Javadoc</h2><p><a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/servlet/HandlerServlet.html" target="_blank">org.forgerock.openig.servlet.HandlerServlet</a></p></div></div></body></html>

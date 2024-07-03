@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Patterns</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="refentry"><a id="Patterns"/><div class="titlepage"/><div class="refnamediv"><h2>Name</h2><p>Patterns — regular expression patterns</p></div><div class="refsect1"><a id="d0e3144"/><h2>Description</h2><a id="d0e3147" class="indexterm"/><p>Patterns in configuration parameters and expressions use the standard
+  Java regular expression <a class="link" href="http://download.oracle.com/javase/6/docs/api/java/util/regex/Pattern.html" target="_blank">Pattern</a> class. For more information on regular expressions, see
+  Oracle's <a class="link" href="http://download.oracle.com/javase/tutorial/essential/regex/index.html" target="_blank">tutorial on Regular Expressions</a>.</p></div><div class="refsect1"><a id="d0e3160"/><h2>Pattern Templates</h2><p>A regular expression pattern template expresses a transformation to be
+  applied for a matching regular expression pattern. It may contain references
+  to <a class="link" href="http://download.oracle.com/javase/6/docs/api/java/util/regex/Pattern.html#cg" target="_blank">capturing groups</a> within the match result. Each occurrence of
+  <code class="literal">$g</code> (where <em class="replaceable"><code>g</code></em> is an integer value)
+  is substituted by the indexed capturing group in a match result. Capturing
+  group zero <code class="literal">"$0"</code> denotes the entire pattern match. A dollar
+  sign or numeral literal immediately following a capture group reference can
+  be included as a literal in the template by preceding it with a backslash (
+  <code class="literal">\</code> ). Backslash itself must be also escaped in this
+  manner.</p></div><div class="refsect1"><a id="d0e3180"/><h2>See Also</h2><p>Java <a class="link" href="http://download.oracle.com/javase/6/docs/api/java/util/regex/Pattern.html" target="_blank">Pattern</a> class</p><p><a class="link" href="http://download.oracle.com/javase/tutorial/essential/regex/index.html" target="_blank">Regular Expressions tutorial</a></p></div></div></body></html>

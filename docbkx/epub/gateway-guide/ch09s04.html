@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>9.4. Config.json Sample</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="federation-config-json"/>9.4. Config.json Sample</h1></div></div></div><p>The following sample configuration is from the tutorial on federating
+  WordPress. The sample configuration receives a SAML assertion from OpenAM
+  and then logs the user into WordPress using the user name and password from
+  the assertion.</p><p>The following excerpt of the Federation Service JSON is from the OpenIG
+  <code class="filename">config.json</code> file. All fields are mandatory except
+  <code class="literal">logoutURI</code>. The <code class="literal">logoutURI</code> is only
+  necessary if your configuration uses the single logout feature.</p><pre class="programlisting">{
+    "name": "FederationServlet",
+    "type": "org.forgerock.openig.saml.FederationServlet",
+    "config": {
+        "assertionMapping": {
+            "userName":"uid",
+            "password":"userPassword" 
+        },
+        "subjectMapping":"subjectName",
+        "sessionIndexMapping":"sessionIndex",
+        "redirectURI":"/login",
+        "logoutURI":"/logout"
+        "assertionConsumerEndpoint":"fedletapplication",
+        "SPinitiatedSSOEndpoint":"SPInitiatedSSO",
+        "singleLogoutEndpoint":"fedletSlo"
+   }
+}</pre><div class="variablelist"><dl class="variablelist"><dt><span class="term">name</span></dt><dd><p>Name of the Federation Service within the OpenIG runtime.
+     This value should not be modified.</p></dd><dt><span class="term">type</span></dt><dd><p>Classname of the Federation Servlet. This value should not be
+     modified.</p></dd><dt><span class="term">asertionMapping</span></dt><dd><p>The <code class="literal">assertionMapping</code> defines how to transform the
+     attributes from the incoming assertion to attribute value pairs in the
+     session. Each entry in the <code class="literal">assertionMapping</code> is of the
+     form <code class="literal"><em class="replaceable"><code>attributeName</code></em>:<em class="replaceable"><code>assertionName</code></em></code>. The
+     <em class="replaceable"><code>attributeName</code></em> represents the name of the
+     attribute set in the session. The <em class="replaceable"><code>assertionName</code></em>
+     is used to fetch the value from the incoming assertion, which becomes the
+     value in the session. The following statements correspond to the sample
+     shown above.</p><p>If the incoming assertion contains the statement:</p><pre class="literallayout">uid = jojo</pre><pre class="literallayout">userPassword = 123456789</pre><p>Then the following values are set in the session:</p><pre class="literallayout">userName = jojo</pre><pre class="literallayout">password = 123456789</pre><p>Notice that you must also modify attributeMap in the
+     <code class="filename">$HOME_DIR/.ForgeRock/SAML/sp-extended.xml</code> to match
+     the assertion mapping configured in the IDP metadata.</p></dd><dt><span class="term">subjectMapping</span></dt><dd><p>The value contained in the assertion subject is set as the value of
+     the attribute <code class="literal">subjectName</code> in the session.</p></dd><dt><span class="term">redirectURI</span></dt><dd><p>The <code class="literal">redirectURI</code> should be set to the page the
+     Form-Filter recognizes as the login page for the target application.
+     This is how OpenIG and the Federation service work together to provide
+     single sign-on. When OpenIG detects the target application's login page,
+     it redirects to the Federation Service. Once the Federation Service
+     validates the SAML exchanges with the IDP and sets the required session
+     attributes, it redirect back to the target application's login page.
+     This allows the Form-Filter to finish the job of logging in the user by
+     retrieving the necessary user data from the session and creating a login
+     form for the application.</p></dd><dt><span class="term">logoutURI</span></dt><dd><p>The <code class="literal">logoutURI</code> should be set to the URI which logs
+     the user out of  the target application. This attribute is only needed if
+     your application uses the single log-out feature of the Identity
+     Provider.</p></dd><dt><span class="term">assertionConsumerEndpoint</span></dt><dd><p>The default value of <code class="literal">fedletapplication</code> is the same
+     as the Fedlet. If you modify this attribute you must change the metadata
+     to match.</p></dd><dt><span class="term">SPinitiatedSSOEndpoint</span></dt><dd><p>The default value is <code class="literal">SPInitiatedSSO</code>. If you
+     modify this attribute you must change the metadata to match.</p></dd><dt><span class="term">singleLogoutEndpoint</span></dt><dd><p>The default value of <code class="literal">fedletSLO</code> is the same as the
+     Fedlet. If you modify this attribute you must change the metadata to
+     match.</p></dd></dl></div></div></body></html>

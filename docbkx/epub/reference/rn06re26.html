@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Expressions</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="refentry"><a id="Expressions"/><div class="titlepage"/><div class="refnamediv"><h2>Name</h2><p>Expressions — expression configuration parameter values</p></div><div class="refsect1"><a id="d0e2545"/><h2>Description</h2><a id="d0e2548" class="indexterm"/><p>Expressions are specified as configuration parameter values for a
+  number of built-in objects. Such expressions conform to the Universal
+  Expression Language as specified in <a class="link" href="http://www.jcp.org/en/jsr/detail?id=245" target="_blank">JSR-245</a>.</p></div><div class="refsect1"><a id="d0e2558"/><h2>General Syntax</h2><p>All expressions follow standard Universal Expression Language syntax:
+  <code class="literal">${expression}</code>. The expression can be a simple reference to
+  a value, a function call, and/or arbitrarily complex arithmetic, logical,
+  relational and conditional operations. When supplied within a configuration
+  parameter, an expression is always a string enclosed in quotation marks, for
+  example: <code class="literal">"${exchange.request.method}"</code>.</p></div><div class="refsect1"><a id="d0e2569"/><h2>Value Expressions</h2><p>A value expression references a value relative to the scope supplied to
+  the expression. In the current version of the gateway, the supplied scope is
+  always the HTTP <span class="olink">exchange object</span>. For example
+  <code class="literal">"${exchange.request.method}"</code> references the method of an
+  incoming HTTP request in the exchange scope. A
+  <em class="firstterm">lvalue-expression</em> is a specific type of value
+  expression, which references a value to be written. For example,
+  <code class="literal">"${exchange.session.gotoURL}"</code> specifies a session
+  attribute named <code class="literal">gotoURL</code> to write a value to. Attempts to
+  write values to read-only values are ignored.</p></div><div class="refsect1"><a id="d0e2589"/><h2>Indexed Properties</h2><p>Properties of values are accessed using the <code class="literal">.</code> and
+  <code class="literal">[]</code> operators, and can be nested arbitrarily. The value
+  expressions <code class="literal">"${exchange.request}"</code> and
+  <code class="literal">"${exchange['request']}"</code> are equivalent. In the case of
+  arrays, the index of an element in the array is expressed as a number in
+  brackets, for example
+  <code class="literal">"${exchange.request.headers['Content-Type'][0]}"</code>
+  references the first <code class="literal">Content-Type</code> header value in a
+  request. If a property does not exist, then the index reference yields a
+  <code class="literal">null</code> (empty) value.</p></div><div class="refsect1"><a id="d0e2615"/><h2>Operations</h2><p>Universal Expression Language supports arbitrarily complex arithmetic,
+  logical, relational and conditional operations. They are, in order of
+  precedence:</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p>Index property value: <code class="literal">[]</code>,
+    <code class="literal">.</code></p></li><li class="listitem"><p>Change precedence of operation: <code class="literal">()</code></p></li><li class="listitem"><p>Unary negative: <code class="literal">-</code></p></li><li class="listitem"><p>Logical operations: <code class="literal">not</code>, <code class="literal">!</code>,
+    <code class="literal">empty</code></p></li><li class="listitem"><p>Arithmetic operations: <code class="literal">*</code>, <code class="literal">/</code>,
+    <code class="literal">div</code>, <code class="literal">%</code>, <code class="literal">mod</code></p></li><li class="listitem"><p>Binary arithmetic operations: <code class="literal">+</code>,
+    <code class="literal">-</code></p></li><li class="listitem"><p>Relational operations: <code class="literal">&lt;</code>,
+    <code class="literal">&gt;</code>, <code class="literal">&lt;=</code>, <code class="literal">&gt;=</code>,
+    <code class="literal">lt</code>, <code class="literal">gt</code>, <code class="literal">le</code>,
+    <code class="literal">ge</code>, <code class="literal">==</code>, <code class="literal">!=</code>,
+    <code class="literal">eq</code>, <code class="literal">ne</code></p></li><li class="listitem"><p>Logical operations: <code class="literal">&amp;&amp;</code>,
+    <code class="literal">and</code>, <code class="literal">||</code>, <code class="literal">or</code></p></li><li class="listitem"><p>Conditional operations: <code class="literal">?</code>,
+    <code class="literal">:</code></p></li></ul></div></div><div class="refsect1"><a id="d0e2735"/><h2>Functions</h2><p>A number of <span class="olink">built-in functions</span> can be called within an expression. Syntax is
+  <code class="literal">${function(param, ...)}</code>, where zero or more parameters
+  are supplied to the function. For example,
+  <code class="literal">"${toLowerCase(exchange.request.method)}"</code> yields the
+  method of the request, converted to lower case. Functions can be operands
+  for operations, and can yield parameters for other function calls.</p></div><div class="refsect1"><a id="d0e2749"/><h2>Examples</h2><p>Lines are folded for readability in these example. In your JSON, keep
+  the values on one line.</p><pre class="programlisting">
+"${exchange.request.uri.path == '/wordpress/wp-login.php' and
+ exchange.request.form['action'][0] != 'logout'}"
+
+"${exchange.request.uri.host 'wiki.example.com'}"
+
+"${exchange.request.cookies[keyMatch(exchange.request.cookies,'^SESS.*')][0]
+ .value}"
+
+"${toString(exchange.request.uri)}"
+
+"${exchange.request.uri.value}"
+
+"${exchange.request.method 'POST' and exchange.request.uri.path
+ '/wordpress/wp-login.php'}"
+
+"${exchange.request.method 'GET'}"
+
+"${exchange.request.headers['cookie'][0]}"
+
+"${exchange.request.uri.scheme 'http'}"
+
+"${not (exchange.response.status 302 and not empty exchange.session.gotoURL)}"
+
+"${exchange.response.headers['Set-Cookie'][0]}"
+
+"${exchange.request.headers['host'][0]}"</pre></div><div class="refsect1"><a id="d0e2757"/><h2>See Also</h2><p><span class="olink">Exchange</span></p><p><span class="olink">Functions</span></p></div></div></body></html>

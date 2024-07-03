@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>5.2. Jetty</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="jetty"/>5.2. Jetty</h1></div></div></div><a id="d0e796" class="indexterm"/><div class="itemizedlist"><p>Jetty reference links:</p><ul class="itemizedlist"><li class="listitem"><p><a class="link" href="http://wiki.eclipse.org/Jetty/Starting" target="_blank">Jetty
+    Documentation</a></p></li><li class="listitem"><p><a class="link" href="http://wiki.eclipse.org/Jetty/Howto/Port80" target="_blank">Running Jetty on
+    port 80</a></p></li><li class="listitem"><p><a class="link" href="http://wiki.eclipse.org/Jetty/Howto/Deploy_Web_Applications" target="_blank">Deploying Web Applications</a></p></li></ul></div><p>Download and install <a class="link" href="http://www.oracle.com/technetwork/java/javase/downloads/jdk6-jsp-136632.html" target="_blank">Sun Java SE JDK 6 Update 21</a> or later. At this time these are the only
+  versions of any JDK supported with OpenIG.</p><p>Download and install <a class="link" href="http://wiki.eclipse.org/Jetty/Starting/Downloads" target="_blank">Jetty</a>.
+  The install directory is referred to as <code class="literal">$JETTY_HOME</code>
+  from now on.</p><p>Configure Jetty to listen on the same port and protocol of the
+  application you are protecting with OpenIG. If you are configuring OpenIG for
+  the samples you do not have to modify the Jetty port configuration since
+  the default for Jetty is 8080 and the samples use port 8080.</p><p>To configure Jetty to use a port other than 8080 you must modify
+  the default <code class="filename">$JETTY_HOME/etc/jetty.xml</code>. The quickest way
+  to do that is to search for the default value of 8080 and replace it with the
+  new port number. The simplest way to get Jetty running on ports below 1024 is
+  to run the Jetty process as root. This is only appropriate for sample
+  purposes. Do not run Jetty as root in production.</p><p>If the application your are protecting is configured on an HTTPS port,
+  you must configure Jetty for HTTPS as well.</p><p>If you are managing multiple applications in one domain you will need
+  to turn on domain cookies in Jetty. This can be done by adding the following
+  property to <code class="filename">$JETTY_HOME/contexts/root.xml</code> or to
+  <code class="filename">$JETTY_HOME/etc/jetty.xml</code>. Note that any changes to
+  <code class="filename">jetty.xml</code> impact all web applications running in the
+  container.</p><pre class="programlisting">&lt;Get name="sessionHandler"&gt;
+    &lt;Get name="sessionManager"&gt;
+        &lt;Set name="sessionDomain"&gt;example.com&lt;Set&gt;
+    &lt;Get&gt;
+&lt;Get&gt;</pre><p>If OpenIG accesses an SQL database you must <a class="link" href="http://wiki.eclipse.org/Jetty/Feature/JNDI" target="_blank">configure Jetty for
+  JNDI</a> or use the <a class="link" href="http://docs.codehaus.org/display/JETTY/Hightide+Documentation" target="_blank">Jetty Hightide distribution</a>, which comes pre-configured for JNDI.
+  Once you have Jetty configured you must add the jar for the database, and set
+  up a JNDI data source and a reference to that data source in your web
+  application. The following steps are for the MySQL Connector/J.</p><p>Download the <a class="link" href="http://dev.mysql.com/downloads/connector/j" target="_blank">MySQL JDBC Driver
+  Connector/J</a> Add it to the Jetty class path by copying it to
+  <code class="filename">$JETTY_HOME/lib/jndi</code>.</p><p>Add a JNDI data source for your MySQL server and database in
+  <code class="filename">$JETTY_HOME/etc/jetty.xml</code>.</p><pre class="programlisting">&lt;New id="jdbc/forgerock" class="org.eclipse.jetty.plus.jndi.Resource"&gt;
+  &lt;Arg&gt;&lt;Arg&gt;
+  &lt;Arg&gt;jdbc/forgerock&lt;Arg&gt;
+  &lt;Arg&gt;
+    &lt;New class="com.mysql.jdbc.jdbc2.optional.MysqlConnectionPoolDataSource"&gt;
+      &lt;Set name="Url"&gt;jdbc:mysql://localhost:3306/databasename&lt;Set&gt;
+      &lt;Set name="User"&gt;mysqladmin&lt;Set&gt;
+      &lt;Set name="Password"&gt;11111111&lt;Set&gt;
+    &lt;New&gt;
+  &lt;Arg&gt;
+&lt;New&gt;</pre><p>Add a resource reference to the data source in
+  <code class="filename">$JETTY_HOME/etc/webdefault.xml</code>.</p><pre class="programlisting">&lt;resource-ref&gt;
+    &lt;description&gt;My DataSource Reference&lt;description&gt;
+    &lt;res-ref-name&gt;jdbc/forgerock&lt;res-ref-name&gt;
+    &lt;res-type&gt;javax.sql.DataSource&lt;res-type&gt;
+    &lt;res-auth&gt;Container&lt;res-auth&gt;
+ &lt;resource-ref&gt;</pre></div></body></html>

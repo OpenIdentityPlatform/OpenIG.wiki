@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>12.6. Sample Filter</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="custom-sample-filter"/>12.6. Sample Filter</h1></div></div></div><p>The following sample filter sets an arbitrary header in the incoming
+  request and outgoing response.</p><pre class="programlisting">package com.example.filter;
+
+// Java Standard Edition
+import java.io.IOException;
+
+// OpenIG Core Library
+import org.forgerock.openig.filter.Chain;
+import org.forgerock.openig.filter.GenericFilter;
+import org.forgerock.openig.handler.HandlerException;
+import org.forgerock.openig.heap.HeapException;
+import org.forgerock.openig.heap.NestedHeaplet;
+import org.forgerock.openig.http.Exchange;
+import org.forgerock.openig.model.ModelException;
+
+public class HelloWorldFilter extends GenericFilter {
+
+    public String name;
+    public String value;
+
+    @Override
+    public void filter(Exchange exchange, Chain chain)
+            throws HandlerException, IOException {
+        exchange.request.headers.put(name, value); // set header in request
+        chain.handle(exchange); // pass to remaining filters &amp; handler in chain
+        exchange.response.headers.put(name, value); // set header in response
+    }
+
+    public static class Heaplet extends NestedHeaplet {
+
+        @Override
+        public Object create() throws HeapException, ModelException {
+            HelloWorldFilter filter = new HelloWorldFilter();
+            filter.name = config.get("name").required().asString(); // required
+            filter.value = config.get("value").required().asString(); // req'd
+            return filter;
+        }
+    }
+}</pre><p>The corresponding heap object configuration is as follows.</p><pre class="programlisting">{
+     "name": "HelloWorldFilter",
+     "type": "com.example.filter.HelloWorldFilter",
+     "config": {
+         "name": "X-Hello",
+         "value": "World" 
+     }
+}</pre></div></body></html>

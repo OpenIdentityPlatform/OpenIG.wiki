@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>TemporaryStorage</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="refentry"><a id="TemporaryStorage"/><div class="titlepage"/><div class="refnamediv"><h2>Name</h2><p>TemporaryStorage — cache streamed content</p></div><div class="refsect1"><a id="d0e2458"/><h2>Description</h2><a id="d0e2461" class="indexterm"/><p>Allocates temporary buffers for caching streamed content during request
+  processing. Initially uses memory; when the memory limit is exceeded, switches
+  to a temporary file.</p></div><div class="refsect1"><a id="d0e2468"/><h2>Usage</h2><pre class="programlisting">{
+     "name": string,
+     "type": "TemporaryStorage",
+     "config": {
+         "initialLength": number,
+         "memoryLimit": number,
+         "fileLimit": number,
+         "directory": string
+     }
+}</pre></div><div class="refsect1"><a id="d0e2474"/><h2>Properties</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="code">"initialLength"</code>: <span class="emphasis"><em>number,
+    optional</em></span></span></dt><dd><p>The initial length of memory buffer byte array. Default: 8192
+     (8 KiB).</p></dd><dt><span class="term"><code class="code">"memoryLimit"</code>: <span class="emphasis"><em>number,
+    optional</em></span></span></dt><dd><p>The length limit of the memory buffer. Exceeding this limit results
+     in promotion from memory to file. Default: 65536 (64 KiB).</p></dd><dt><span class="term"><code class="code">"fileLimit"</code>: <span class="emphasis"><em>number, optional</em></span></span></dt><dd><p>The length limit of the file buffer. Exceeding this limit results in
+     a thrown exception. Default: 1048576 (1 MiB).</p></dd><dt><span class="term"><code class="code">"directory"</code>: <span class="emphasis"><em>string, optional</em></span></span></dt><dd><p>The directory where temporary files are created. If omitted, then
+     the system-dependent default temporary directory is used (typically
+     <code class="literal">"/tmp"</code> on Unix systems). Default: use system-dependent
+     default.</p></dd></dl></div></div><div class="refsect1"><a id="d0e2521"/><h2>Javadoc</h2><p><a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/io/TemporaryStorage.html" target="_blank">org.forgerock.openig.io.TemporaryStorage</a></p></div></div></body></html>

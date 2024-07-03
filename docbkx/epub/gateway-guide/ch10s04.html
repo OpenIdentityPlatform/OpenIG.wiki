@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>10.4. Trying It Out</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="fed-tutorial-testing"/>10.4. Trying It Out</h1></div></div></div><p>For IDP initiated SSO <a class="link" href="http://www.idp.com:8888/openam/idpssoinit?NameIDFormat=urn:oasis:names:tc:SAML:2.0:nameid-format:transient&amp;metaAlias=/idp&amp;spEntityID=gateway&amp;binding=urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST" target="_blank">click this link</a>
+  </p><p>For SP initiated SSO either browse to <a class="link" href="http://demo.forgerock.com:8080/wordpress/" target="_blank">http://demo.forgerock.com:8080/wordpress/</a> and click the login link,
+  or <a class="link" href="http://demo.forgerock.com:8080/saml/SPInitiatedSSO?metaAlias=/sp&amp;idpEntityID=http://www.idp.com:8888/openam&amp;binding=urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST" target="_blank">click this link</a>
+  </p><p>To understand what is happening behind the scenes, take a look at
+  <code class="filename">$HOME/.ForgeRock/OpenIG/config.json</code>. The HandlerServlet
+  is no longer the entry point to OpenIG processing. If you look for the
+  servletObject at the end of the file you see the HandlerServlet has been
+  replaced by the DispatchServlet. The DispatchServlet provides an internal
+  routing mechanism based on the incoming URI. The DispatchServlet looks at
+  the incoming URI and dispatches to the FederationServlet when the SAML URI
+  is found, otherwise it dispatches to the HandlerServlet as in the previous
+  sample. This allows the FederationServlet to process the incoming assertion,
+  set the attributes from the assertion in the HTTPSession, which then allows
+  the normal chain of filter processing, through the HandlerServlet, to pick up
+  the credentials and log the user into the target application.</p></div></body></html>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>SwitchFilter</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="refentry"><a id="SwitchFilter"/><div class="titlepage"/><div class="refnamediv"><h2>Name</h2><p>SwitchFilter — divert exchange to other handler</p></div><div class="refsect1"><a id="d0e2262"/><h2>Description</h2><a id="d0e2265" class="indexterm"/><p>Conditionally diverts the exchange to another handler. If a
+  <code class="literal">condition</code> evaluates to <code class="literal">true</code>, then the
+  exchange is dispatched to the associated <code class="literal">handler</code> with no
+  further processing by the switch filter.</p></div><div class="refsect1"><a id="d0e2281"/><h2>Usage</h2><pre class="programlisting">{
+     "name": string,
+     "type": "SwitchFilter",
+     "config": {
+         "onRequest": [
+             {
+                 "condition": expression,
+                 "handler": string,
+             }, ...
+         ],
+         "onResponse": [
+             {
+                 "condition": expression,
+                 "handler": string,
+             }, ...
+         ]
+     }
+}</pre></div><div class="refsect1"><a id="d0e2287"/><h2>Properties</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="code">"onRequest"</code>: <span class="emphasis"><em>array of objects,
+    optional</em></span></span></dt><dd><p>Conditions to test (and handler to dispatch to, if
+     <code class="literal">true</code>) before the exchange is handled.</p></dd><dt><span class="term"><code class="code">"onResponse"</code>: <span class="emphasis"><em>array of objects,
+    optional</em></span></span></dt><dd><p>Conditions to test (and handler to dispatch to, if
+     <code class="literal">true</code>) after the exchange is handled.</p></dd><dt><span class="term"><code class="code">"condition"</code>: <span class="emphasis"><em><span class="olink">expression</span>,
+    optional</em></span></span></dt><dd><p>Condition to evaluate to determine if exchange should be dispatched
+     to handler. Default: unconditional dispatch to handler.</p></dd><dt><span class="term"><code class="code">"handler"</code>: <span class="emphasis"><em>string, required</em></span></span></dt><dd><p>The name of the handler heap object to dispatch to if condition
+     yields <code class="literal">true</code>.</p></dd></dl></div></div><div class="refsect1"><a id="d0e2342"/><h2>Example</h2><p>This example intercepts the response if it is equal to 200 and executes
+  the LoginRequestHandler. This filter might be used in a login flow where the
+  request for the login page must go through to the target, but the response
+  should be intercepted in order to send the login form to the application.
+  This is typical for scenarios where there is a hidden value or cookie
+  returned in the login page which must be sent in the login form:</p><pre class="programlisting">{
+     "name": "SwitchFilter",
+     "type": "SwitchFilter",
+     "config": {
+         "onResponse": [
+             {
+                 "condition": "${exchange.response.status == 200}",
+                 "handler": "LoginRequestHandler" 
+             }
+         ]
+     }
+}</pre></div><div class="refsect1"><a id="d0e2350"/><h2>Javadoc</h2><p><a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/filter/SwitchFilter.html" target="_blank">org.forgerock.openig.filter.SwitchFilter</a></p></div></div></body></html>

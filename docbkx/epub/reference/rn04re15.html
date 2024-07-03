@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>EntityExtractFilter</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="refentry"><a id="EntityExtractFilter"/><div class="titlepage"/><div class="refnamediv"><h2>Name</h2><p>EntityExtractFilter — extract pattern from message entity</p></div><div class="refsect1"><a id="d0e1409"/><h2>Description</h2><a id="d0e1412" class="indexterm"/><p>Extracts regular expression patterns from a message entity. The
+  extraction results are stored in a <code class="literal">target</code> object. For a
+  given matched <span class="olink">pattern</span>, the value
+  stored in the object is either the result of applying
+  its associated pattern template (if specified) or the match result itself
+  otherwise.</p></div><div class="refsect1"><a id="d0e1425"/><h2>Usage</h2><pre class="programlisting">{
+     "name": string,
+     "type": "EntityExtractFilter",
+     "config": {
+         "messageType": string,
+         "charset": string,
+         "target": lvalue-expression,
+         "bindings": [
+             {
+                 "key": string,
+                 "pattern": regex-pattern,
+                 "template": pattern-template
+             }, ...
+         ]
+     }
+}</pre></div><div class="refsect1"><a id="d0e1431"/><h2>Properties</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="code">"messageType"</code>: <span class="emphasis"><em>string,
+    required</em></span></span></dt><dd><p>The message type in the exchange to extract patterns from. Must be
+     one of: <code class="literal">"REQUEST"</code>, <code class="literal">"RESPONSE"</code>.</p></dd><dt><span class="term"><code class="code">"charset"</code>: <span class="emphasis"><em>string, optional</em></span></span></dt><dd><p>Overrides the character set encoding specified in message. Default:
+     the message encoding is used.</p></dd><dt><span class="term"><code class="code">"target"</code>: <span class="emphasis"><em><span class="olink">lvalue-expression</span>,
+    required</em></span></span></dt><dd><p>Expression that yields the target object that contains the
+     extraction results.</p></dd><dt><span class="term"><code class="code">"key"</code>: <span class="emphasis"><em>string, required</em></span></span></dt><dd><p>Name of element in target object to contain an extraction
+     result.</p></dd><dt><span class="term"><code class="code">"pattern"</code>: <span class="emphasis"><em><span class="olink">pattern</span>,
+    required</em></span></span></dt><dd><p>The regular expression pattern to find in the entity.</p></dd><dt><span class="term"><code class="code">"template"</code>: <span class="emphasis"><em><span class="olink">pattern-template</span>,
+    optional</em></span></span></dt><dd><p>The template to apply to the pattern and store in the named target
+     element. Default: store the match result itself.</p></dd></dl></div></div><div class="refsect1"><a id="d0e1507"/><h2>Examples</h2><p>Extracts a nonce from the response, which is typically a login page,
+  and sets its value in the exchange to be used by the downstream filter
+  posting the login form. The nonce value would be accessed using the following
+  expression <code class="literal">${exchange.wikiNonce.wpLoginToken}</code>. The pattern
+  is finding all matches in the HTTP body of the form
+  <code class="literal">wpLogintoken value="abc"</code>. Setting the template to
+  <code class="literal">$1</code> assigns the value <code class="literal">abc</code> to
+  <code class="literal">exchange.wikiNonce.wpLoginToken</code>:</p><pre class="programlisting">{
+    "name": "WikiNoncePageExtract",
+    "type": "EntityExtractFilter",
+    "config": {
+        "messageType": "response",
+        "target": "${exchange.wikiNonce}",
+        "bindings": [
+            {
+                "key": "wpLoginToken",
+                "pattern": "wpLoginToken\"\s.*value=\"(.*)\"",
+                "template": "$1" 
+            }
+        ]
+    }
+}</pre><p>Reads the response looking for the OpenAM login page. When found it
+  sets <code class="literal">loginPage.found = true</code> to be used in a SwitchFilter
+  to post the login credentials:</p><pre class="programlisting">{
+    "name": "FindLoginPage",
+    "type": "EntityExtractFilter",
+    "config": {
+        "messageType": "response",
+        "target": "${exchange.isLoginPage}",
+        "bindings": [
+             {
+                 "key": "found",
+                 "pattern": "OpenAM\s\(Login\)",
+                 "template": "true"
+             }
+         ]
+    }
+}</pre></div><div class="refsect1"><a id="d0e1538"/><h2>Javadoc</h2><p><a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/filter/EntityExtractFilter.html" target="_blank">org.forgerock.openig.filter.EntityExtractFilter</a></p></div></div></body></html>

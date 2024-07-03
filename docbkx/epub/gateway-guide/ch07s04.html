@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>7.4. Configuring the Browser Host</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="d0e1266"/>7.4. Configuring the Browser Host</h1></div></div></div><p>With OpenIG running, configure the browser to go through OpenIG to
+  get to the Portal. To do this we need to modify DNS or
+  <code class="filename">/etc/hosts</code> so <code class="literal">demo.forgerock.com</code>
+  points to the IP address of the host running OpenIG. If you are using
+  <code class="filename">/etc/hosts</code> be sure to check that the naming services
+  for your host check checking files before DNS. On UNIX systems this is
+  configured in <code class="filename">/etc/nsswitch.conf</code>. Assuming OpenIG
+  is running on 10.0.1.1, the <code class="filename">/etc/hosts</code> entry should be
+  the following:</p><pre class="literallayout">10.0.1.1   demo.forgerock.com</pre><p>Before continuing please verify your name to IP address changes are
+  working properly. The simplest way to do this is to ping
+  <code class="literal">demo.forgerock.com</code>. You should see the following if you
+  have properly configured your name to IP mapping:</p><pre class="screen">$ ping demo.forgerock.com
+ping demo.forgerock.com
+PING demo.forgerock.com (10.0.1.1): 56 data bytes
+64 bytes from 10.0.1.1: icmp_seq=0 ttl=64 time=0.053 ms</pre><p>If the ping command returns the actual address of
+  <code class="literal">demo.forgerock.com</code>, you need to recheck your
+  settings.</p></div></body></html>

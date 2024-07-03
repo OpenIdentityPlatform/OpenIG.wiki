@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>StaticRequestFilter</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="refentry"><a id="StaticRequestFilter"/><div class="titlepage"/><div class="refnamediv"><h2>Name</h2><p>StaticRequestFilter — create new request within exchange object</p></div><div class="refsect1"><a id="d0e2144"/><h2>Description</h2><a id="d0e2147" class="indexterm"/><p>Creates a new request within the exchange object. It replaces any
+  request that may already be present in the exchange. The request can include
+  a form, specified in the <code class="literal">form</code> parameter, which is included
+  in an entity encoded in <code class="literal">application/x-www-form-urlencoded</code>
+  format if request method is <code class="literal">POST</code>, or otherwise as
+  (additional) query parameters in the URI.</p></div><div class="refsect1"><a id="d0e2163"/><h2>Usage</h2><pre class="programlisting">{
+     "name": string,
+     "type": "StaticRequestFilter",
+     "config": {
+         "method": string,
+         "uri": string,
+         "version": string,
+         "headers": {
+             name: [ expression, ... ], ...
+         },
+         "form": {
+             field: [ expression, ... ], ...
+         }
+     }
+}</pre></div><div class="refsect1"><a id="d0e2169"/><h2>Properties</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="code">"method"</code>: <span class="emphasis"><em>string, required</em></span></span></dt><dd><p>The HTTP method to be performed on the resource (for example,
+     <code class="literal">"GET"</code>).</p></dd><dt><span class="term"><code class="code">"uri"</code>: <span class="emphasis"><em>string, required</em></span></span></dt><dd><p>The fully-qualified URI of the resource to access (for example,
+     <code class="literal">"http://www.example.com/resource.txt"</code>).</p></dd><dt><span class="term"><code class="code">"version"</code>: <span class="emphasis"><em>string, optional</em></span></span></dt><dd><p>Protocol version. Default: <code class="literal">"HTTP/1.1"</code>.</p></dd><dt><span class="term"><code class="code">"headers"</code>: <span class="emphasis"><em>array of objects,
+    required</em></span></span></dt><dd><p>Header fields to set in the request. The <code class="literal">name</code>
+     specifies the header name, with an associated array of expressions to
+     evaluate as values.</p></dd><dt><span class="term"><code class="code">"form"</code>: <span class="emphasis"><em>array of objects,
+    required</em></span></span></dt><dd><p>A form to include in the request. The <code class="literal">field</code>
+     specifies the field name, with an associated array of expressions to
+     evaluate as values.</p></dd></dl></div></div><div class="refsect1"><a id="d0e2238"/><h2>Example</h2><pre class="programlisting">{
+     "name": "LoginRequestFilter",
+     "type": "StaticRequestFilter",
+     "config": {
+         "method": "POST",
+         "uri": "http://10.10.0.2:8080/wp-login.php",
+         "form": {
+             "log": [ "george" ],
+             "pwd": [ "bosco" ],
+             "rememberme": [ "forever" ],
+             "redirect_to": [ "http://portal.example.com:8080/wp-admin/" ],
+             "testcookie": [ "1" ]
+         }
+     }
+}</pre></div><div class="refsect1"><a id="d0e2244"/><h2>Javadoc</h2><p><a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/filter/StaticRequestFilter.html" target="_blank">org.forgerock.openig.filter.StaticRequestFilter</a></p></div></div></body></html>

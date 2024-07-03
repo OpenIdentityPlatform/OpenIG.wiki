@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>11.8. OpenAM Integration With Headers</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="template-am-integration-headers"/>11.8. OpenAM Integration With Headers</h1></div></div></div><p>Logs the user into the target application using the headers passed down
+  from an OpenAM policy agent. This template assumes the user name and
+  password are passed down by the OpenAM policy agent as headers. If the
+  header passed in contains only a user name or subject and requires a lookup to
+  an external data source, you must add an attribute filter to the chain to
+  retrieve the credentials.</p><pre class="programlisting">{
+  "heap": {
+    "objects": [
+    {
+        "name": "HandlerServlet",
+        "comment": "Entry point that transforms Servlet request to handler request.",
+        "type": "HandlerServlet",
+        "config": {
+            "handler": "DispatchHandler",
+            "baseURI":"http://TARGETIP"
+        }
+    },
+    {       
+        "name": "DispatchHandler",
+        "type": "DispatchHandler",
+        "config": {
+            "bindings": [   
+                {                       
+                    "condition": "${exchange.request.uri.path == '/login'}",
+                    "handler": "LoginChain",
+                }, 
+                {                       
+                    "handler": "OutgoingChain",
+                }, 
+            ]   
+        }   
+    },
+    {
+        "name": "LoginChain",
+        "type": "Chain",
+        "config": {
+            "filters": ["LoginRequest"],
+            "handler": "OutgoingChain" 
+        }   
+    },
+    {   
+        "name": "LoginRequest",
+        "type": "StaticRequestFilter",
+        "config": {
+            "method": "POST",
+            "uri": "https://TARGETIP/login",
+            "form": {
+                "USER": ["${exchange.request.headers['username'][0]}"],
+                "PASSWORD": ["${exchange.request.headers['password'][0]}"],
+            }   
+        }   
+    },
+    {
+        "name": "OutgoingChain",
+        "type": "Chain",
+        "config": {
+            "filters": ["CaptureFilter"],
+            "handler": "ClientHandler" 
+        }   
+    },
+    {   
+        "name": "CaptureFilter",
+        "type": "CaptureFilter",
+        "config": {
+            "captureEntity": false,
+            "file": "/tmp/gateway.log",
+        }       
+    },
+    {
+        "name": "ClientHandler",
+        "comment": "Responsible for sending all requests to remote servers.",
+        "type": "ClientHandler",
+        "config": {
+            }
+        }
+    ]
+  },
+  "servletObject": "HandlerServlet",
+}
+</pre></div></body></html>

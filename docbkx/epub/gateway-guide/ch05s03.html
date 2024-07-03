@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>5.3. JBoss</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="jboss"/>5.3. JBoss</h1></div></div></div><a id="d0e887" class="indexterm"/><div class="itemizedlist"><p>JBoss reference links:</p><ul class="itemizedlist"><li class="listitem"><p><a class="link" href="http://www.jboss.org/jbossas/docs/5-x" target="_blank">JBOSS 5
+    Documentation</a></p></li><li class="listitem"><p><a class="link" href="http://www.jboss.org/jbossas/docs/6-x" target="_blank">JBOSS 6
+    Documentation</a></p></li><li class="listitem"><p><a class="link" href="http://www.jboss.org/jbossas/docs/5-x/admin-console-quick-start.html" target="_blank">Admin Console Quick Start Guide</a></p></li></ul></div><p>Download and install <a class="link" href="http://www.oracle.com/technetwork/java/javase/downloads/jdk6-jsp-136632.html" target="_blank">Sun Java SE JDK 6 Update 21</a> or later. At this time these are the only
+  versions of any JDK supported with OpenIG.</p><p>Download and install the community version of <a class="link" href="http://sourceforge.net/projects/jboss/files/JBoss/JBoss-5.1.0.GA" target="_blank">JBoss 5.1</a>. $JBOSS_HOME refers to the location you have installed
+  JBoss. The assumption in this chapter is that you run the default server
+  configuration.</p><p>Configure JBoss to listen on the same port and protocol of the
+  application you are protecting with OpenIG. If your application listens on
+  both an HTTP and an HTTPS port you must configure JBoss to do so as well. If
+  you are installing to run the samples you do not have to modify the JBoss
+  port configuration since both the Joss default and the samples use port
+  8080.</p><p>To configure JBoss to use a port other than 8080 modify
+  <code class="filename">server.xml</code> under your server configuration. For example,
+  if you are using the default server configuration,
+  <code class="filename">server.xml</code> is
+  <code class="filename">$JBOSS_HOME/server/default/deploy/jbossweb.sar/server.xml</code>.
+  The quickest way to do this is to search for the default value of 8080 and
+  replace it with the new port number.</p><p>If OpenIG accesses an SQL database you must configure JBoss for JNDI.
+  Once you have JBOSS configured you must add the jar  for the database, and
+  set up a JNDI data source and a reference to that data source in your web
+  application. The following steps are for the MySQL Connector/J.</p><p>Download the <a class="link" href="http://dev.mysql.com/downloads/connector/j" target="_blank">MySQL JDBC Driver
+  Connector/J</a> Add it to the JBoss class path by copying it to
+  <code class="filename">$JBOSS_HOME/server/default/lib</code>.</p><p>Add a JNDI data source for your MySQL server and database in
+  <code class="filename">$JBOSS_HOME/server/default/deploy/mysql-ds.xml</code>.</p><pre class="programlisting">&lt;datasources&gt;
+  &lt;local-tx-datasource&gt;
+    &lt;jndi-name&gt;jdbc/forgerock&lt;jndi-name&gt;
+    &lt;connection-url&gt;jdbc:mysql://localhost:3306/databasename&lt;connection-url&gt;
+    &lt;driver-class&gt;com.mysql.jdbc.Driver&lt;driver-class&gt;
+    &lt;user-name&gt;admin&lt;user-name&gt;
+    &lt;password&gt;11111111&lt;password&gt;
+    &lt;min-pool-size&gt;5&lt;min-pool-size&gt;
+    &lt;max-pool-size&gt;20&lt;max-pool-size&gt;
+    &lt;idle-timeout-minutes&gt;5&lt;idle-timeout-minutes&gt;
+    &lt;exception-sorter-class-name&gt;
+com.mysql.jdbc.integration.jboss.ExtendedMysqlExceptionSorter
+    &lt;exception-sorter-class-name&gt;
+    &lt;valid-connection-checker-class-name&gt;
+com.mysql.jdbc.integration.jboss.MysqlValidConnectionChecker
+    &lt;valid-connection-checker-class-name&gt;
+  &lt;local-tx-datasource&gt;
+&lt;datasources&gt;</pre><p>Add a resource reference to the data source in
+  <code class="filename">$JBOSS_HOME/server/default/deployers/jbossweb.deployer/web.xml</code>.</p><pre class="programlisting">&lt;resource-ref&gt;
+    &lt;description&gt;MySQL Connection&lt;description&gt;
+    &lt;res-ref-name&gt;jdbc/forgerock&lt;res-ref-name&gt;
+    &lt;res-type&gt;javax.sql.DataSource&lt;res-type&gt;
+    &lt;res-auth&gt;Container&lt;res-auth&gt;
+&lt;resource-ref&gt;</pre></div></body></html>

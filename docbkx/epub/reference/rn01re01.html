@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Gateway Servlet</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="refentry"><a id="gateway-servlet"/><div class="titlepage"/><div class="refnamediv"><h2>Name</h2><p>Gateway Servlet — entry point for all incoming requests</p></div><div class="refsect1"><a id="d0e235"/><h2>Description</h2><a id="d0e238" class="indexterm"/><p>The gateway servlet is the entry point for all incoming requests. It
+  is responsible for initializing a <span class="olink">heap of objects</span>, and
+  dispatching all requests to a configured servlet (which is itself a heap
+  object). The configuration of the gateway servlet is loaded from a
+  JSON-encoded configuration file, typically located at
+  <code class="filename">~/.ForgeRock/OpenIG/config.json</code>.</p></div><div class="refsect1"><a id="d0e251"/><h2>Usage</h2><pre class="programlisting">{
+     "heap": { <em class="replaceable"><code>heap-configuration object</code></em> },
+     "servletObject": string
+}</pre></div><div class="refsect1"><a id="d0e260"/><h2>Properties</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="code">"heap"</code>: <span class="emphasis"><em>object, required</em></span></span></dt><dd><p>The <span class="olink">heap object</span>
+     configuration.</p></dd><dt><span class="term"><code class="code">"servletObject"</code>: <span class="emphasis"><em>string, required</em></span></span></dt><dd><p>The name of the servlet heap object to dispatch all requests to.</p></dd></dl></div></div><div class="refsect1"><a id="d0e287"/><h2>Javadoc</h2><p><a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/gateway/GatewayServlet.html" target="_blank">org.forgerock.openig.gateway.GatewayServlet</a></p></div></div></body></html>

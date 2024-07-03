@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>11.3. Login Form With Cookie From Login Page</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="template-login-cookie"/>11.3. Login Form With Cookie From Login Page</h1></div></div></div><a id="d0e2197" class="indexterm"/><p>For applications that expect a cookie from the login page to be sent
+  in the login request form. This templates allows the login page request to
+  go through to the target, intercepts the response, then creates the login
+  form and adds the intercepted cookie to the POST.</p><pre class="programlisting">{
+  "heap": {
+    "objects": [
+    {
+        "name": "HandlerServlet",
+        "comment": "Entry point that transforms Servlet request to handler request.",
+        "type": "HandlerServlet",
+        "config": {
+            "handler": "DispatchHandler",
+            "baseURI":"http://TARGETIP"
+        }
+    },
+    {       
+        "name": "DispatchHandler",
+        "type": "DispatchHandler",
+        "config": {
+            "bindings": [   
+                {                       
+                    "condition": "${exchange.request.uri.path == '/eum/login'}",
+                    "handler": "LoginChain",
+                }, 
+                {                       
+                    "handler": "OutgoingChain",
+                }, 
+            ]   
+        }   
+    },
+    {
+        "name": "LoginChain",
+        "type": "Chain",
+        "config": {
+            "filters": ["SwitchFilter"],
+            "handler": "OutgoingChain" 
+        }   
+    },
+    {
+        "name": "SwitchFilter",
+        "type": "SwitchFilter",
+        "config": {
+            "onResponse": [
+                {
+                    "handler": "LoginRequestHandler"
+                }
+            ]
+        }
+    },
+    {
+        "name": "LoginRequestHandler",
+        "type": "Chain",
+        "config": {
+            "filters": ["LoginRequest"],
+            "handler": "OutgoingChain" 
+        }   
+    },
+    {   
+        "name": "LoginRequest",
+        "type": "StaticRequestFilter",
+        "config": {
+            "method": "POST",
+            "uri": "https://TARGETIP/login",
+            "form": {
+                "USER": ["myusername"],
+                "PASSWORD": ["mypassword"],
+            }   
+            "headers": {
+                "cookie": ["${exchange.response.headers['Set-Cookie'][0]}"],
+            }   
+        }   
+    },
+    {
+        "name": "OutgoingChain",
+        "type": "Chain",
+        "config": {
+            "filters": ["CaptureFilter"],
+            "handler": "ClientHandler" 
+        }   
+    },
+    {   
+        "name": "CaptureFilter",
+        "type": "CaptureFilter",
+        "config": {
+            "captureEntity": false,
+            "file": "/tmp/gateway.log",
+        }       
+    },
+    {
+        "name": "ClientHandler",
+        "comment": "Responsible for sending all requests to remote servers.",
+        "type": "ClientHandler",
+        "config": {
+            }
+        }
+    ]
+  },
+  "servletObject": "HandlerServlet",
+}
+</pre></div></body></html>

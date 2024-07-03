@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>CookieFilter</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="refentry"><a id="CookieFilter"/><div class="titlepage"/><div class="refnamediv"><h2>Name</h2><p>CookieFilter — manage, suppress, relay cookies</p></div><div class="refsect1"><a id="d0e1314"/><h2>Description</h2><a id="d0e1317" class="indexterm"/><p>Manages, suppresses and relays cookies. Managed cookies are intercepted
+  by the cookie filter itself and stored in the gateway session; managed cookies
+  are not transmitted to the user agent. Suppressed cookies are removed from
+  both request and response. Relayed cookies are transmitted freely between user
+  agent and remote server and vice-versa.</p><p>If a cookie does not appear in one of the three action parameters, then
+  the default action is performed, controlled by setting the
+  <code class="literal">defaultAction</code> parameter. If unspecified, the default
+  action is to manage all cookies. In the event a cookie appears in more than
+  one configuration parameter, then it will be selected in the order of
+  precedence: managed, suppressed, relayed.</p></div><div class="refsect1"><a id="d0e1329"/><h2>Usage</h2><pre class="programlisting">{
+     "name": string,
+     "type": "CookieFilter",
+     "config": {
+         "managed": [ string, ... ],
+         "suppressed": [ string, ... ],
+         "relayed": [ string, ... ],
+         "defaultAction": string
+     }
+}</pre></div><div class="refsect1"><a id="d0e1335"/><h2>Properties</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="code">"managed"</code>: <span class="emphasis"><em>array of strings,
+    optional</em></span></span></dt><dd><p>A list of the names of cookies to be managed.</p></dd><dt><span class="term"><code class="code">"suppressed"</code>: <span class="emphasis"><em>array of strings,
+    optional</em></span></span></dt><dd><p>A list of the names of cookies to be suppressed.</p></dd><dt><span class="term"><code class="code">"relayed"</code>: <span class="emphasis"><em>array of strings,
+    optional</em></span></span></dt><dd><p>A list of the names of cookies to be relayed.</p></dd><dt><span class="term"><code class="code">"defaultAction"</code>: <span class="emphasis"><em>string,
+    optional</em></span></span></dt><dd><p>Action to perform for cookies that do not match an action set. Must
+     be one of: <code class="literal">"MANAGE"</code>, <code class="literal">"RELAY"</code>,
+     <code class="literal">"SUPPRESS"</code>. Default: <code class="literal">"MANAGE"</code>.</p></dd></dl></div></div><div class="refsect1"><a id="d0e1391"/><h2>Javadoc</h2><p><a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/filter/CookieFilter.html" target="_blank">org.forgerock.openig.filter.CookieFilter</a></p></div></div></body></html>

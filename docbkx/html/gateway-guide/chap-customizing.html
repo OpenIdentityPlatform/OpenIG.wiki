@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html><head>
+
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <title>Chapter&nbsp;12.&nbsp;Customizing OpenIG</title><link rel="stylesheet" type="text/css" href="coredoc.css"><link rel="stylesheet" type="text/css" href="css/coredoc.css"><link rel="stylesheet" type="text/css" href="sh/css/shCore.css"><link rel="stylesheet" type="text/css" href="sh/css/shCoreEclipse.css"><link rel="stylesheet" type="text/css" href="sh/css/shThemeEclipse.css"><script src="http://code.jquery.com/jquery-1.11.0.min.js" type="text/javascript"></script><script src="uses-jquery.js" type="text/javascript"></script><script src="sh/js/shCore.js" type="text/javascript"></script><script src="sh/js/shBrushAci.js" type="text/javascript"></script><script src="sh/js/shBrushBash.js" type="text/javascript"></script><script src="sh/js/shBrushCsv.js" type="text/javascript"></script><script src="sh/js/shBrushHttp.js" type="text/javascript"></script><script src="sh/js/shBrushJava.js" type="text/javascript"></script><script src="sh/js/shBrushJScript.js" type="text/javascript"></script><script src="sh/js/shBrushLDIF.js" type="text/javascript"></script><script src="sh/js/shBrushPlain.js" type="text/javascript"></script><script src="sh/js/shBrushProperties.js" type="text/javascript"></script><script src="sh/js/shBrushXml.js" type="text/javascript"></script><script src="sh/js/shAll.js" type="text/javascript"></script><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"><link rel="home" href="index.html" title="Guide to OpenIG"><link rel="up" href="index.html" title="Guide to OpenIG"><link rel="prev" href="chap-gateway-templates.html" title="Chapter&nbsp;11.&nbsp;Configuration Templates"><link rel="next" href="chap-troubleshooting.html" title="Chapter&nbsp;13.&nbsp;Troubleshooting"><link rel="copyright" href="legalnotice.html" title="Legal Notice"><link rel="shortcut icon" href="https://assets-cdn.github.com/favicon.ico">
+</head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="3" align="center">Chapter&nbsp;12.&nbsp;Customizing OpenIG</th></tr><tr><td width="20%" align="left"><a accesskey="p" href="chap-gateway-templates.html">Prev</a>&nbsp;</td><th width="60%" align="center">&nbsp;</th><td width="20%" align="right">&nbsp;<a accesskey="n" href="chap-troubleshooting.html">Next</a></td></tr></table><hr></div><div lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a name="chap-customizing"></a>Chapter&nbsp;12.&nbsp;Customizing OpenIG</h1></div></div></div><div class="toc"><div class="toc-title">Table of Contents</div><dl class="toc"><dt><span class="section"><a href="chap-customizing.html#extension-points">12.1. Key Extension Points</a></span></dt><dt><span class="section"><a href="chap-customizing.html#custom-filter">12.2. Implementing a Filter</a></span></dt><dt><span class="section"><a href="chap-customizing.html#custom-handler">12.3. Implementing a Handler</a></span></dt><dt><span class="section"><a href="chap-customizing.html#custom-heap-config">12.4. Heap Object Configuration</a></span></dt><dt><span class="section"><a href="chap-customizing.html#custom-servlets-filters">12.5. Including Servlets and Servlet Filters</a></span></dt><dt><span class="section"><a href="chap-customizing.html#custom-sample-filter">12.6. Sample Filter</a></span></dt></dl></div><p>OpenIG includes a complete, stable <a class="link" href="http://openig.forgerock.org/apidocs/index.html" target="_blank">application
+ programming interface</a>, designed to allow you to customize OpenIG
+ as required. Customizing OpenIG can be necessary if you need to perform
+ complex server interactions or intensive data transformations, and stock
+ handlers, filters and <a href="../../reference/index/Expressions.html" class="link">expressions</a> provided
+ by the gateway are too basic to meet the task.</p><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="extension-points"></a>12.1.&nbsp;Key Extension Points</h2></div></div></div><a class="indexterm" name="d0e2356"></a><p>The two primary extension points are the interfaces: <a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/filter/Filter.html" target="_blank">Filter</a> (for processing a request and/or response en
+  route) and <a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/handler/Handler.html" target="_blank">Handler</a> (for generating responses from requests).
+  These interfaces are similar to the Java Enterprise Edition
+  <code class="literal">Filter</code> and <code class="literal">Servlet</code> interfaces, with
+  some differences in the semantics of messages. While you can simply implement
+  these interfaces, there are also included convenience classes: <a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/filter/GenericFilter.html" target="_blank">GenericFilter</a> and <a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/handler/GenericHandler.html" target="_blank">GenericHandler</a> that you can use if you intend to make
+  your extensions configurable through the OpenIG configuration
+  resource.</p><p>OpenIG also allows standard Java Enterprise Edition servlets and
+  servlet filters to be embedded in the gateway, with initialization parameters
+  supplied through through the OpenIG configuration resource.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="custom-filter"></a>12.2.&nbsp;Implementing a Filter</h2></div></div></div><a class="indexterm" name="d0e2386"></a><p>The <code class="literal">Filter</code> interface exposes a <a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/filter/Filter.html#filter(org.forgerock.openig.http.Exchange,%20org.forgerock.openig.handler.Handler)" target="_blank">filter</a> method, which takes an <a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/http/Exchange.html" target="_blank">Exchange</a> object and the <a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/filter/Chain.html" target="_blank">Chain</a> of remaining filters and handler to dispatch to. Initially,
+  <a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/http/Exchange.html#request" target="_blank">exchange.request</a> contains the request to be filtered. To pass the
+  request to the next filter or handler in the chain, the filter calls
+  <a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/filter/Chain.html#handle(org.forgerock.openig.http.Exchange)" target="_blank">chain.handle(exchange)</a>. After this call, <a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/http/Exchange.html#response" target="_blank">exchange.response</a> contains the response that can be filtered.</p><p>A filter might elect not to pass the request to the next filter or
+  handler, and instead handle the request itself. It can achieve this by
+  merely avoiding a call to <code class="literal">chain.handle(exchange)</code> and
+  creating its own response object in the exchange. The filter is also at
+  liberty to replace a response with another of its own. A filter can exist in
+  more than one chain, therefore should make no assumptions or correlations
+  using the chain it is supplied. The only valid use of a chain by a filter
+  is to call its <code class="literal">handle</code> method to dispatch the exchange to
+  the rest of the chain.</p><div class="note"><h3 class="title">Note</h3><p>If an existing response exists in the exchange object and the filter
+   intends to replace it with its own, it must first check to see if the
+   existing response has an <a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/http/Message.html#entity" target="_blank">entity</a>, and if it does, must call its <a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/io/BranchingInputStream.html#close()" target="_blank">close</a> method in order to signal that the processing of the response
+   from a remote server is complete.</p></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="custom-handler"></a>12.3.&nbsp;Implementing a Handler</h2></div></div></div><a class="indexterm" name="d0e2434"></a><p>The <code class="literal">Handler</code> interface exposes a <a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/handler/Handler.html#handle(org.forgerock.openig.http.Exchange)" target="_blank">handle</a> method, which takes an <a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/http/Exchange.html#response" target="_blank">Exchange</a> object. It processes the request in
+  <a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/http/Exchange.html#request" target="_blank">exchange.request</a> and produces a response in <a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/http/Exchange.html#response" target="_blank">exchange.response</a>. A handler can elect to dispatch the exchange to
+  another handler or chain.</p><div class="note"><h3 class="title">Note</h3><p>If an existing response exists in the exchange object and the filter
+   intends to replace it with its own, it must first check to see if the
+   existing response has an <a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/http/Message.html#entity" target="_blank">entity</a>, and if it does, must call its <a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/io/BranchingInputStream.html#close()" target="_blank">close</a> method in order to signal that the processing of the response
+   from a remote server is complete.</p></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="custom-heap-config"></a>12.4.&nbsp;Heap Object Configuration</h2></div></div></div><a class="indexterm" name="d0e2468"></a><p>Objects are added to the heap and supplied with configuration artifacts
+  at initialization time. To be integrated with the configuration, a class must
+  have an accompanying implementation of the <a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/heap/Heaplet.html" target="_blank">Heaplet</a> interface. The easiest and most common way of exposing the
+  heaplet is to extend the <a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/heap/NestedHeaplet.html" target="_blank">NestedHeaplet</a> class in a nested class in the class you want to create
+  and initialize and implementing its <a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/heap/GenericHeaplet.html#create()" target="_blank">create</a> method.</p><p>Within the <code class="literal">create</code> method, you can access the
+  object's configuration through the <a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/heap/GenericHeaplet.html#config" target="_blank">config</a> field.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="custom-servlets-filters"></a>12.5.&nbsp;Including Servlets and Servlet Filters</h2></div></div></div><a class="indexterm" name="d0e2495"></a><p>A servlet or servlet filter can be added as a heap object by including
+  it in the classpath, and identifying it in the OpenIG heap configuration as
+  an <a href="../../reference/index/Servlet.html" class="link">javax.servlet.http.HttpServlet</a> or <a href="../../reference/index/ServletFilter.html" class="link">javax.servlet.Filter</a> type, providing any appropriate initialization
+  parameters. A servlet can be dispatched directly by the <a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/gateway/GatewayServlet.html" target="_blank">gateway servlet</a>, and servlets and filters can be flexibly dispatched
+  to through a <a class="link" href="http://openig.forgerock.org/apidocs/org/forgerock/openig/servlet/DispatchServlet.html" target="_blank">DispatchServlet</a>.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="custom-sample-filter"></a>12.6.&nbsp;Sample Filter</h2></div></div></div><p>The following sample filter sets an arbitrary header in the incoming
+  request and outgoing response.</p><pre class="brush: java;">package com.example.filter;
+
+// Java Standard Edition
+import java.io.IOException;
+
+// OpenIG Core Library
+import org.forgerock.openig.filter.Chain;
+import org.forgerock.openig.filter.GenericFilter;
+import org.forgerock.openig.handler.HandlerException;
+import org.forgerock.openig.heap.HeapException;
+import org.forgerock.openig.heap.NestedHeaplet;
+import org.forgerock.openig.http.Exchange;
+import org.forgerock.openig.model.ModelException;
+
+public class HelloWorldFilter extends GenericFilter {
+
+    public String name;
+    public String value;
+
+    @Override
+    public void filter(Exchange exchange, Chain chain)
+            throws HandlerException, IOException {
+        exchange.request.headers.put(name, value); // set header in request
+        chain.handle(exchange); // pass to remaining filters &amp; handler in chain
+        exchange.response.headers.put(name, value); // set header in response
+    }
+
+    public static class Heaplet extends NestedHeaplet {
+
+        @Override
+        public Object create() throws HeapException, ModelException {
+            HelloWorldFilter filter = new HelloWorldFilter();
+            filter.name = config.get("name").required().asString(); // required
+            filter.value = config.get("value").required().asString(); // req'd
+            return filter;
+        }
+    }
+}</pre><p>The corresponding heap object configuration is as follows.</p><pre class="brush: plain;">{
+     "name": "HelloWorldFilter",
+     "type": "com.example.filter.HelloWorldFilter",
+     "config": {
+         "name": "X-Hello",
+         "value": "World" 
+     }
+}</pre></div></div><div class="navfooter"><hr><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="chap-gateway-templates.html">Prev</a>&nbsp;</td><td width="20%" align="center">&nbsp;</td><td width="40%" align="right">&nbsp;<a accesskey="n" href="chap-troubleshooting.html">Next</a></td></tr><tr><td width="40%" align="left" valign="top">Chapter&nbsp;11.&nbsp;Configuration Templates&nbsp;</td><td width="20%" align="center"><a accesskey="h" href="index.html">Home</a></td><td width="40%" align="right" valign="top">&nbsp;Chapter&nbsp;13.&nbsp;Troubleshooting</td></tr></table></div>
+</html>

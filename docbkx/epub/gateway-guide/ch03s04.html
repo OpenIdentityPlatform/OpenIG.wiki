@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>3.4. Try It Out</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="d0e564"/>3.4. Try It Out</h1></div></div></div><p><a class="link" href="http://demo.forgerock.com:8080/wordpress/">http://demo.forgerock.com:8080/wordpress</a> should take you to the
+  WordPress portal hosted at ForgeRock. When you click the login link, you are
+  automatically logged in by OpenIG with the user name
+  <code class="literal">george</code>.</p><p>What's happening behind the scenes?</p><p>When your browser goes to
+  <code class="literal">http://demo.forgerock.com:8080/wordpress/</code>, it is actually
+  connecting to OpenIG deployed on Jetty. OpenIG is configured to proxy all
+  traffic it receives to the target application at
+  <code class="literal">http://demo.forgerock.com:8080/wordpress/</code>. For this
+  example, OpenIG is watching for the login page from WordPress. When it sees
+  the login page, it creates and POSTs the login form for WordPress on behalf
+  of the user. Since this is just a sample, the credentials for the user are
+  hard coded in the gateway configuration file. In a real deployment, the
+  credentials may come from a database, directory, flat file, HTTP headers,
+  SAML assertion,or an OpenAM policy agent.</p></div></body></html>

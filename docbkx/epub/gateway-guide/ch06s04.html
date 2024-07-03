@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>6.4. Federation Gateway IDP Initiated SAML2 SSO</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="idp-initiated-sso"/>6.4. Federation Gateway IDP Initiated SAML2 SSO</h1></div></div></div><a id="d0e1086" class="indexterm"/><p>The figure below illustrates the Federation Gateway providing SAML2
+  endpoint features acting as a Service Provider in a IDP initiated single
+  sign-on configuration.</p><div class="mediaobject" style="text-align: center"><a id="figure-idp-initiated-sso"/><img src="images/idp-initiated-sso.png" style="text-align: middle" height="360" alt="Federation Gateway IDP Initiated SAML2 SSO"/></div><div class="orderedlist"><ol class="orderedlist"><li class="listitem"><p>User clicks the HR link on the company portal and is redirected to
+    the company IDP for authentication.</p></li><li class="listitem"><p>IDP sends an AuthN Response to the HR application.</p></li><li class="listitem"><p>Federation Gateway receives the POST, validates the assertion, and
+    makes the attributes available to the OpenIG login chain.
+    </p></li><li class="listitem"><p>OpenIG login chain retrieves the user credentials and POSTs the login
+    form to the myHR application.</p></li><li class="listitem"><p>HR application validates the credentials and redirects to the main
+    page of the application.</p></li></ol></div></div></body></html>
