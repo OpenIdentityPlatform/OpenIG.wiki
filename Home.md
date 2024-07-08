@@ -1,7 +1,7 @@
  ### [README](https://github.com/OpenIdentityPlatform/OpenIG/blob/master/README.md)
 * [OpenIG License](https://github.com/OpenIdentityPlatform/OpenIG/blob/master/LICENSE.md)
 * [OpenIG Downloads](https://github.com/OpenIdentityPlatform/OpenIG/releases) 
-* [OpenIG Support](https://github.com/OpenIdentityPlatform/OpenIG/blob/master/README.md#support-and-mailing-list-information)
+* [OpenIG Support](https://github.com/OpenIdentityPlatform/OpenIG/blob/master/README.md#support)
 * [OpenIG Bug tracking](https://github.com/OpenIdentityPlatform/OpenIG/issues)
 * [OpenIG Contributing](https://github.com/OpenIdentityPlatform/OpenIG/pulls)
 
