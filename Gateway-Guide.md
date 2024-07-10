@@ -1,3 +1,4 @@
+Guide to OpenIG https://doc.openidentityplatform.org/openig/gateway-guide
 > [pdf](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenIG/docbkx/pdf/OpenIG-Gateway-Guide.pdf), [epub](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenIG/docbkx/epub/OpenIG-Gateway-Guide.epub), [html](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenIG/docbkx/html/gateway-guide.zip), [xhtml](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenIG/docbkx/xhtml/gateway-guide.zip),  [webhelp](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenIG/docbkx/webhelp/gateway-guide.zip)
 
 OpenIG 4.5 Gateway Guide https://github.com/OpenIdentityPlatform/OpenIG/wiki/old/OpenIG-4.5-Gateway-Guide.pdf
