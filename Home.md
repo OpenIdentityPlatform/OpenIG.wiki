@@ -21,3 +21,5 @@
 * [How to Protect WebSocket Connection with OpenAM and OpenIG](https://github.com/OpenIdentityPlatform/OpenIG/wiki/How-to-Protect-WebSocket-Connection-with-OpenAM-and-OpenIG)
 * [[How to Setup API Throughput Control (Throttling)]]
 * [Setup Tracing with OpenTelemetry and Jaeger](https://github.com/OpenIdentityPlatform/OpenAM/wiki/Setup-Tracing-with--OpenTelemetry-and-Jaeger)
+* [[Convert OpenAM token to OpenID Connect (JWT)]]
+* [[OpenIG HTTP client]]
