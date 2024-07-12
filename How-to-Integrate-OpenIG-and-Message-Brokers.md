@@ -385,7 +385,7 @@ Open IBM MQ web console [https://localhost:9443/ibmmq/console/](https://localhos
 
 ### Send IBM MQ Messages to HTTP Endpoint
 
-Add IBM MQ producer handler to the heap in OpenIG configuration file
+Add IBM MQ comsumer handler to the heap in OpenIG configuration file
 
 `config.json`
 
@@ -454,4 +454,4 @@ In the sample-service log you should see the following record:
 2022-04-21 08:32:35.007 DEBUG 1 --- [nio-8080-exec-1] o.s.w.f.CommonsRequestLoggingFilter      : After request [POST /mq2http, headers=[jms_ibm_character_set:"UTF-8", jms_ibm_encoding:"273", jms_ibm_format:"MQSTR", jms_ibm_msgtype:"8", jms_ibm_putappltype:"6", jms_ibm_putdate:"20220421", jms_ibm_puttime:"08323434", jmsxappid:"com.ibm.mq.webconsole", jmsxdeliverycount:"1", jmsxuserid:"unknown", content-length:"16", host:"sample-service:8080", connection:"Keep-Alive", user-agent:"Apache-HttpAsyncClient/4.1.4 (Java/1.8.0_212)"], payload={"data": "test"}]
 ```
 
-If you have any additional questions, [feel free to ask us](https://github.com/OpenIdentityPlatform/OpenIG/discussions){:target="_blank"}!
+If you have any additional questions, [feel free to ask us](https://github.com/OpenIdentityPlatform/OpenIG/discussions)
