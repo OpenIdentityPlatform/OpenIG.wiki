@@ -381,7 +381,7 @@ $ curl -v -X PUT --data '{"data": "test"}' -H 'Content-Type: application/json' '
 ```
 Open IBM MQ web console [https://localhost:9443/ibmmq/console/](https://localhost:9443/ibmmq/console/#/), in the `DEV.QUEUE.1` you should see new message in the console:
 
-![IBM MQ DEV.QUEUE1](images/openig-message-brokers/ibm-mq-console-queue1.png)
+![IBM MQ DEV.QUEUE1](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenIG/images/openig-message-brokers/ibm-mq-console-queue1.png)
 
 ### Send IBM MQ Messages to HTTP Endpoint
 
@@ -446,7 +446,7 @@ Add OpenIG route to `routes` folder to process IBM MQ messages:
 
 Log in to the IBM MQ console, and create a message for DEV.QUEUE.2 topic
 
-![IBM MQ DEV.QUEUE1](images/openig-message-brokers/ibm-mq-console-create-message.png)
+![IBM MQ DEV.QUEUE1](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenIG/images/openig-message-brokers/ibm-mq-console-create-message.png)
 
 In the sample-service log you should see the following record:
 
