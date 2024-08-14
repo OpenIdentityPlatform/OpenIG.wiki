@@ -1,0 +1,1 @@
+see https://github.com/OpenIdentityPlatform/OpenIG/wiki#how-to-guides
