@@ -1,4 +1,5 @@
 //Auto generated index for searching by xsl-webhelpindexer for DocBook Webhelp.# Kasun Gajasinghe, University of Moratuwa
+w["openig-6"]="7*1";
 w["openig."]="12*1,15*1";
 w["oper"]="3*2,4*1";
 w["org"]="3*2,6*1";
@@ -37,7 +38,6 @@ w["saa"]="7*1";
 w["se"]="15*1";
 w["see"]="1*1,5*1";
 w["send"]="1*1";
-w["september 20"]="14*1";
 w["server"]="14*1";
 w["session"]="14*1";
 w["set"]="5*1";
