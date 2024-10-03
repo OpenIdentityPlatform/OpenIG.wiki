@@ -1,4 +1,3 @@
-OpenIG Reference https://doc.openidentityplatform.org/openig/reference
-> [pdf](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenIG/docbkx/pdf/OpenIG-Reference.pdf), [epub](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenIG/docbkx/epub/OpenIG-Reference.epub), [html](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenIG/docbkx/html/reference.zip), [xhtml](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenIG/docbkx/xhtml/reference.zip),  [webhelp](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenIG/docbkx/webhelp/reference.zip)
+OpenIG Reference https://doc.openidentityplatform.org/openig/reference ([pdf](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenIG/asciidoc/pdf/Configuration_Reference.pdf))
 
 OpenIG 4.5 Reference Guide https://github.com/OpenIdentityPlatform/OpenIG/wiki/old/OpenIG-4.5-Reference.pdf
