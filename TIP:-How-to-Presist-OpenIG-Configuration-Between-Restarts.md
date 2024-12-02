@@ -21,3 +21,6 @@ docker run -h openig-01.domain.com \
     -v ./openig-config:/usr/local/openig-config/config \
     openidentityplatform/openig
 ```
+
+See also
+ * [[How To Protect Web Services with OpenIG]]
