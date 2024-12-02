@@ -23,3 +23,4 @@
 * [Setup Tracing with OpenTelemetry and Jaeger](https://github.com/OpenIdentityPlatform/OpenAM/wiki/Setup-Tracing-with--OpenTelemetry-and-Jaeger)
 * [[Convert OpenAM token to OpenID Connect (JWT)]]
 * [[OpenIG HTTP client]]
+* [[TIP: How to Persist OpenIG Configuration Between Restarts]]
