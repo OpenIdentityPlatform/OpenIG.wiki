@@ -9,3 +9,5 @@
 [![Code size in bytes](https://img.shields.io/github/languages/code-size/OpenIdentityPlatform/OpenIG.svg)](https://github.com/OpenIdentityPlatform/OpenIG)
 
 The Open Identity Gateway (OpenIG) is a high-performance reverse proxy server with specialized session management and credential replay functionality.
+
+[![Sponsors](https://opencollective.com/OpenIG/sponsors.svg?width=891)](https://opencollective.com/OpenIG)
