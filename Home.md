@@ -24,3 +24,4 @@
 * [[Convert OpenAM token to OpenID Connect (JWT)]]
 * [[OpenIG HTTP client]]
 * [[TIP: How to Persist OpenIG Configuration Between Restarts]]
+* [[Prompt Injection Mitigation in AI Systems Using API Gateway]]
