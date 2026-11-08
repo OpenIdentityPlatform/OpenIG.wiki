@@ -11,7 +11,6 @@
 
 ### How-To Guides
 
-[Browse all How-To guides](https://doc.openidentityplatform.org/openig/how-to/index).
 * [Build OpenIG from source](https://github.com/OpenIdentityPlatform/OpenIG/blob/master/README.md#how-to-build)
 * [Run OpenIG from Docker](https://hub.docker.com/r/openidentityplatform/openig/)
 * [How to Integrate OpenIG and Message Brokers](https://doc.openidentityplatform.org/openig/how-to/how-to-integrate-openig-and-message-brokers)
