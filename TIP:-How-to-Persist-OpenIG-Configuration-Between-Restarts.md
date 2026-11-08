@@ -1,26 +1,5 @@
-OpenIG stores its configuration data in `/usr/local/openig-config` directory. If you need to customize OpenIG configuration and need OpenIG Docker contaner to load it, mount your local folder to the OpenIG docker image
+# How to Persist OpenIG Configuration Between Restarts
 
-With `docker-compose.yaml` file
+This article has moved to [How to Persist OpenIG Configuration Between Restarts](https://doc.openidentityplatform.org/openig/how-to/how-to-persist-openig-configuration-between-restarts).
 
-```yaml
-services:
-  openig:
-    image: openidentityplatform/openig:latest
-    volumes:
-      - ./openig-config:/usr/local/openig-config/config
-    ports:  
-      - "8080:8080"
-```
-
-With `docker run` command:
-
-```
-docker run -h openig-01.domain.com \
-    -p 8080:8080 \
-    --name openig-01 \
-    -v ./openig-config:/usr/local/openig-config/config \
-    openidentityplatform/openig
-```
-
-See also
- * [[How To Protect Web Services with OpenIG]]
+The section links below preserve bookmarks to the former wiki page.
